@@ -7,7 +7,10 @@ namespace ScriptTool
     static class PreProcessStrings
     {
         private static string date_command_str = "\\date";
-        private static DateTime currentTime = DateTime.UtcNow;
+        // SOURCE_DATE_EPOCH makes builds reproducible, so a build can be checked byte for byte.
+        private static DateTime currentTime = Environment.GetEnvironmentVariable("SOURCE_DATE_EPOCH") is string epoch
+            ? DateTimeOffset.FromUnixTimeSeconds(long.Parse(epoch)).UtcDateTime
+            : DateTime.UtcNow;
 
         public static string PrepareMainText(string m12Strings)
         {

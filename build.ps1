@@ -18,6 +18,11 @@ $includes_asm_file  = "m12-includes.asm"    # implicitly rooted in working_dir
 $hack_asm_file      = "m2-hack.asm"         # implicitly rooted in src_dir
 $file_hack_asm_file = "src/m2-file.asm"
 $file_inc_asm_file  = "working/m2-file.asm"
+$m1_patch_file      = "src/m1/mother12-english-v1.01.ips"
+
+# Tomato's records below the MOTHER 1 area are his intro card and MOTHER 2 menus, which this build replaces.
+$m1_area_start      = 0xF00000
+$m1_shared_records  = 0xFC424, 0xFC460    # the shared speed/level menu text
 
 $input_c_files =
     "src/c/ext.c",
@@ -502,6 +507,25 @@ $text_section = $sections[".text"]
 $linked_bytes = [IO.File]::ReadAllBytes($linked_obj_file)
 $rom_bytes = [IO.File]::ReadAllBytes($output_rom_file)
 [System.Array]::Copy($linked_bytes, $text_section.Offset, $rom_bytes, $text_section.Address - 0x8000000, $text_section.Size)
+
+# ------------------- APPLY THE MOTHER 1 TRANSLATION ----------------
+"Applying the MOTHER 1 part of $m1_patch_file..."
+$patch_bytes = [IO.File]::ReadAllBytes($m1_patch_file)
+$i = 5
+while ([Text.Encoding]::ASCII.GetString($patch_bytes, $i, 3) -ne "EOF")
+{
+    $offset = ([int]$patch_bytes[$i] -shl 16) -bor ([int]$patch_bytes[$i + 1] -shl 8) -bor $patch_bytes[$i + 2]
+    $size = ([int]$patch_bytes[$i + 3] -shl 8) -bor $patch_bytes[$i + 4]
+    if ($size -eq 0) { Write-Host "Error: RLE records aren't supported in $m1_patch_file"; exit -1 }
+    $i += 5
+
+    if ($offset -ge $m1_area_start -or $m1_shared_records -contains $offset)
+    {
+        [System.Array]::Copy($patch_bytes, $i, $rom_bytes, $offset, $size)
+    }
+    $i += $size
+}
+
 [IO.File]::WriteAllBytes($output_rom_file, $rom_bytes)
 
 # -------------------------- GENERATE SYMBOLS -----------------------
