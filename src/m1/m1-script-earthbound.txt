@@ -4,6 +4,8 @@
 // @ADDRESS: text   written in place in the ROM, with no terminator (add [END] where the game expects one)
 // [BREAK] ends a line and [PAUSE] a page; other [xx yy] are raw control codes (src/m1/m1-char-table.txt has the names).
 // Dialogue windows hold 27 characters per line and 3 lines per page; the small windows hold 19.
+// A Goods-Keeper's conversation stays in the small window its first line opens, so every slot the keepers
+// print holds 19 too (09C 20D 212 234 236-238 240 249 323-325 36A 3BD 3C7 3DC-3DE).
 // Some text starts with a space that counts (the ailment names); keep your editor from trimming it.
 // The two-choice rows (265, 322, 332, 337, 338, 3A2, 3BE) sit under a cursor with fixed spots on the text's last row:
 // two leading spaces, the second choice at column 12, no @ and no [BREAK].
@@ -453,7 +455,7 @@
 206: @Hey! [03 11]!...[BREAK][PAUSE]@Now is the time you must[BREAK]fight for yourself.[BREAK]
 207: @Come on, children, what do[BREAK]you need?[BREAK]
 208: @MY NAME IS EVE.[BREAK][PAUSE]@I HAVE BEEN[BREAK][PAUSE]@WAITING FOR YOU.[BREAK][PAUSE]@MY CREATOR WAS[BREAK][PAUSE]@GEORGE...[BREAK][PAUSE]@HE WAS TAKEN TO[BREAK][PAUSE]@THE END OF THE[BREAK][PAUSE]@UNIVERSE...[BREAK][PAUSE]@THEN BROUGHT BACK[BREAK][PAUSE]@LATER.[BREAK][PAUSE]@I AM HERE TO[BREAK][PAUSE]@PROTECT YOU.[BREAK][PAUSE]@THAT IS MY PURPOSE.[BREAK]
-20D: @Those bags must weigh heavy[BREAK]on your shoulders.[BREAK]
+20D: @Those bags must[BREAK]weigh heavy on[BREAK]your shoulders.[BREAK]
 20E: @[03 10]! [03 10]!..[BREAK][PAUSE]@You seem to be worn out[BREAK]from fighting. One more[BREAK]time?[BREAK]
 20F: @With his strength[BREAK]regained...[BREAK][PAUSE]@[03 10] returned once more[BREAK]to the fighting scene.[BREAK][PAUSE]@Do your best, [03 10]![BREAK]
 210: @[03 10] realized that it had[BREAK]only been a bad dream.[BREAK][PAUSE]@Do your best, [03 10]![BREAK]
@@ -485,9 +487,9 @@
 230: @Which one would you like me[BREAK]to keep?[BREAK]
 232: @The Dragon was in a deep,[BREAK]deep, sleep.[BREAK]
 233= @([03 3E] looked over the[BREAK]sheet music.)[BREAK]
-234: @What can I do for you?[BREAK]
+234: @What can I do[BREAK]for you?[BREAK]
 236: @Yes, I will keep[BREAK][03 1D] with[BREAK]utmost care.[BREAK][PAUSE]@Anything else you[BREAK]want me to keep?[BREAK]
-237: @See you later, and[BREAK]brother... You take care![BREAK]
+237: @See you later, and[BREAK]brother...[BREAK]You take care![BREAK]
 238: @You want to take[BREAK][03 1D]?[BREAK][PAUSE]@OK! Anything else[BREAK]you'd like to take[BREAK]with you?[BREAK]
 239: @There was a rock-slide near[BREAK]Union Station.[BREAK][PAUSE]@The train can't get through[BREAK]until it has been removed.[BREAK]
 23A: @You mean [03 1D]?[BREAK]
@@ -495,14 +497,14 @@
 23D: @Oh? You don't seem to have[BREAK]enough money.[BREAK]
 23E: @Oh? You seem to have too[BREAK]much to carry.[BREAK]
 23F: @You don't have enough[BREAK]money. Come back when you[BREAK]do.[BREAK]
-240: @Good bye! Be careful.[BREAK]
+240: @Good bye![BREAK]Be careful.[BREAK]
 242: @You can't carry anything[BREAK]more. See you later...[BREAK]
 243: @Here is your medicine.[BREAK]
 244: @Hope you sleep well.[BREAK]
 246: @How much would you like to[BREAK]withdraw?[BREAK]
 247: @How much would you like to[BREAK]deposit?[BREAK]
 248: @Now, let's go back to town.[BREAK]
-249: @Sorry, but I am afraid you[BREAK]can't carry all of them.[BREAK]
+249: @Sorry, but I am[BREAK]afraid you can't[BREAK]carry all of them.[BREAK]
 24A: @You can't carry it? What a[BREAK]shame![BREAK]
 24B: @If you can't carry it, come[BREAK]back some other time.[BREAK]
 24D: @Which flightplan would you[BREAK]like?[BREAK]
@@ -695,8 +697,8 @@
 320: @However... Nothing was[BREAK]there.[BREAK]
 322:   Leave     Take
 323: @You have nothing.[BREAK]
-324: @You haven't left anything[BREAK]with me.[BREAK]
-325: @Just a moment...[BREAK][PAUSE]@The closet is full. I can't[BREAK]keep any more for you now.[BREAK]
+324: @You haven't left[BREAK]anything with me.[BREAK]
+325: @Just a moment...[BREAK][PAUSE]@The closet is full.[BREAK]I can't keep any[BREAK]more for you now.[BREAK]
 326: @Can I help you?[BREAK]
 327: @Your balance is[BREAK]insufficient.[BREAK]
 329: @There isn't enough money.[BREAK]
@@ -760,7 +762,7 @@
 367: @The lock was broken. [03 3E][BREAK]opened the door.[BREAK]
 368: @Hi! [03 13]! How are you[BREAK]doin'?[BREAK]
 369: @Let [03 13] come back fast![BREAK]
-36A: @No, no. I can't keep[BREAK][03 1D] with me.[BREAK][PAUSE]@I must go my own way,[BREAK]whatever you say.[BREAK]
+36A: @No, no. I can't[BREAK]keep [03 1D][BREAK]with me.[BREAK][PAUSE]@I must go my own[BREAK]way, whatever you[BREAK]say.[BREAK]
 36B: @[03 10]'s faithful and loyal[BREAK]servant,[BREAK][PAUSE]@The brave soldier, Flying[BREAK]Man, rests here in peace.[BREAK]
 36C: @[03 10]'s strong and[BREAK]powerful ally,[BREAK][PAUSE]@The brave soldier, Flying[BREAK]Man, rests here in peace.[BREAK]
 36D: @[03 10]'s benevolent buddy,[BREAK][PAUSE]@The brave soldier, Flying[BREAK]Man, rests here in peace.[BREAK]
