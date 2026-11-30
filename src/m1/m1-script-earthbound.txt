@@ -693,7 +693,7 @@
 31E: @Why aren't you going to[BREAK]spend the night here?[BREAK][PAUSE]@Dad may not be home, but[BREAK]it's alright, trust me.[BREAK]
 31F: @Tickets please, you must[BREAK]have a Ticket to get in.[BREAK]
 320: @However... Nothing was[BREAK]there.[BREAK]
-322:   Leave     Take out
+322:   Leave     Take
 323: @You have nothing.[BREAK]
 324: @You haven't left anything[BREAK]with me.[BREAK]
 325: @Just a moment...[BREAK][PAUSE]@The closet is full. I can't[BREAK]keep any more for you now.[BREAK]

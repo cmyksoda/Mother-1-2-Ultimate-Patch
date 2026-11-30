@@ -25,18 +25,21 @@ namespace M1Script
             try
             {
                 byte[] rom = File.ReadAllBytes(args[0]);
+                if (rom.Length < TextLimit)
+                    throw new InvalidOperationException($"{args[0]} is {rom.Length} bytes, too short for MOTHER 1's script (it needs 0x{TextLimit:X})");
                 ScriptFile script = ScriptFile.Load(args[1]);
                 CharTable table = CharTable.Load(args[2]);
 
                 int textEnd = InsertEntries(rom, script, table);
                 foreach (var item in script.InPlace)
-                    InsertInPlace(rom, item.Key, table.Compile(item.Value));
+                    InsertInPlace(rom, item.Key, Compile(table, item.Value, $"The string at 0x{item.Key:X6}"));
 
                 File.WriteAllBytes(args[0], rom);
                 Console.WriteLine($"Inserted {script.Entries.Count} script entries up to 0x{textEnd:X} and {script.InPlace.Count} in-place strings");
                 return 0;
             }
-            catch (Exception e) when (e is FormatException || e is OverflowException || e is ArgumentException || e is InvalidOperationException || e is IOException)
+            catch (Exception e) when (e is FormatException || e is OverflowException || e is ArgumentException || e is InvalidOperationException ||
+                                      e is IOException || e is UnauthorizedAccessException)
             {
                 Console.WriteLine($"Error: {e.Message}");
                 return -1;
@@ -54,7 +57,7 @@ namespace M1Script
             int cursor = TextStart;
             foreach (var entry in script.Entries)
             {
-                byte[] bytes = table.Compile(entry.Value);
+                byte[] bytes = Compile(table, entry.Value, $"Slot {entry.Key:X3}");
                 if (bytes.Length == 0)
                     continue;
                 if (entry.Key >= PointerCount)
@@ -72,8 +75,9 @@ namespace M1Script
 
             for (int slot = 0; slot < PointerCount; slot++)
             {
-                uint pointer = BitConverter.ToUInt32(rom, PointerTable + 4 * slot);
-                bool inText = pointer >= RomBase + TextStart && pointer < RomBase + TomatoTextEnd;
+                // The patch maker's blank ROMs keep 0x00 or 0xFF in a pointer's top byte, so only the low 24 bits are tested.
+                uint pointer = BitConverter.ToUInt32(rom, PointerTable + 4 * slot) & 0x00FFFFFF;
+                bool inText = pointer >= TextStart && pointer < TomatoTextEnd;
                 if (inText && !written.Contains(slot))
                     throw new InvalidOperationException($"Slot {slot:X3} is missing or empty in the script, but the ROM had text for it");
             }
@@ -84,6 +88,8 @@ namespace M1Script
         // on a ROM of zeros and one of 0xFF, so blank means either.
         static void InsertInPlace(byte[] rom, int address, byte[] bytes)
         {
+            if (bytes.Length == 0)
+                throw new InvalidOperationException($"The string at 0x{address:X6} is empty");
             if (address >= rom.Length)
                 throw new InvalidOperationException($"The string at 0x{address:X6} is past the end of the ROM");
 
@@ -95,6 +101,18 @@ namespace M1Script
             if (address + bytes.Length > end)
                 throw new InvalidOperationException($"The string at 0x{address:X6} is {bytes.Length} bytes, but the old text leaves room for {end - address}");
             Array.Copy(bytes, 0, rom, address, bytes.Length);
+        }
+
+        static byte[] Compile(CharTable table, string text, string where)
+        {
+            try
+            {
+                return table.Compile(text);
+            }
+            catch (FormatException e)
+            {
+                throw new FormatException($"{where}: {e.Message}");
+            }
         }
 
         static void WritePointer(byte[] rom, int slot, uint pointer)

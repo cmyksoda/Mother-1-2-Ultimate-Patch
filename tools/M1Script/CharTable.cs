@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -72,12 +73,19 @@ namespace M1Script
         {
             string[] parts = code.Split(' ');
             if (parts[0].Length == 2)
-                return parts.Select(part => Convert.ToByte(part, 16)).ToArray();
+                return parts.Select(part => ParseHexByte(part, code)).ToArray();
             if (parts[0].ToUpperInvariant() == "PAUSE")
                 return new[] { PauseCode, PauseArgument };
             if (names.TryGetValue(parts[0], out byte value))
                 return new[] { value };
             throw new FormatException($"Unknown control code [{code}]");
+        }
+
+        static byte ParseHexByte(string part, string code)
+        {
+            if (part.Length != 2 || !byte.TryParse(part, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out byte value))
+                throw new FormatException($"Control code [{code}] has \"{part}\", which is not two hex digits");
+            return value;
         }
     }
 }

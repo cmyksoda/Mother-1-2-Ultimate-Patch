@@ -14,7 +14,7 @@ TILES_PER_ROW = 32           # 2D OBJ mapping
 
 OUTLINE, FILL = 1, 2
 LINES = ["GIYGAS", "STRIKES BACK!"]
-RIGHT, GAP = 222, 2          # right edge of the widest line; blank rows between lines
+GAP = 2                      # blank rows between the two lines
 FIRST_TILE = 256             # free tiles; the text image is 9 tiles wide and 4 tall from here
 IMAGE_WIDTH, IMAGE_HEIGHT = 72, 32
 JAPANESE_SUBTITLE_TILES = [t for row in (192, 224) for t in range(row, row + 7)]  # the (R) keeps 199, 200
