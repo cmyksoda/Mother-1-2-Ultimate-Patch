@@ -1,0 +1,105 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+
+namespace M1Script
+{
+    // Rewrites MOTHER 1's main script in a ROM that already has Tomato's MOTHER 1 patch applied.
+    class Program
+    {
+        const int PointerTable = 0xF27A90;
+        const int PointerCount = 0x87C;
+        const int TextStart = 0xF7EA00;
+        const int TomatoTextEnd = 0xF92320;
+        const int TextLimit = 0xFE0000; // the ARM code stub starts here
+        const uint RomBase = 0x08000000;
+
+        static int Main(string[] args)
+        {
+            if (args.Length != 3)
+            {
+                Console.WriteLine("Usage: M1Script <rom> <script> <char table>");
+                return -1;
+            }
+
+            try
+            {
+                byte[] rom = File.ReadAllBytes(args[0]);
+                ScriptFile script = ScriptFile.Load(args[1]);
+                CharTable table = CharTable.Load(args[2]);
+
+                int textEnd = InsertEntries(rom, script, table);
+                foreach (var item in script.InPlace)
+                    InsertInPlace(rom, item.Key, table.Compile(item.Value));
+
+                File.WriteAllBytes(args[0], rom);
+                Console.WriteLine($"Inserted {script.Entries.Count} script entries up to 0x{textEnd:X} and {script.InPlace.Count} in-place strings");
+                return 0;
+            }
+            catch (Exception e) when (e is FormatException || e is OverflowException || e is ArgumentException || e is InvalidOperationException || e is IOException)
+            {
+                Console.WriteLine($"Error: {e.Message}");
+                return -1;
+            }
+        }
+
+        // Entries are packed from TextStart in slot order. A slot the script leaves out or blanks keeps its old
+        // pointer, so none of those may point into Tomato's erased text.
+        static int InsertEntries(byte[] rom, ScriptFile script, CharTable table)
+        {
+            for (int i = TextStart; i < TomatoTextEnd; i++)
+                rom[i] = 0xFF;
+
+            var written = new HashSet<int>();
+            int cursor = TextStart;
+            foreach (var entry in script.Entries)
+            {
+                byte[] bytes = table.Compile(entry.Value);
+                if (bytes.Length == 0)
+                    continue;
+                if (entry.Key >= PointerCount)
+                    throw new InvalidOperationException($"Slot {entry.Key:X3} is past the last slot, {PointerCount - 1:X3}");
+                if (cursor + bytes.Length + 1 > TextLimit)
+                    throw new InvalidOperationException($"The script does not fit: slot {entry.Key:X3} ends past 0x{TextLimit:X}");
+
+                uint pointer = RomBase + (uint)cursor;
+                WritePointer(rom, entry.Key, pointer);
+                written.Add(entry.Key);
+                Array.Copy(bytes, 0, rom, cursor, bytes.Length);
+                rom[cursor + bytes.Length] = 0;
+                cursor += bytes.Length + 1;
+            }
+
+            for (int slot = 0; slot < PointerCount; slot++)
+            {
+                uint pointer = BitConverter.ToUInt32(rom, PointerTable + 4 * slot);
+                bool inText = pointer >= RomBase + TextStart && pointer < RomBase + TomatoTextEnd;
+                if (inText && !written.Contains(slot))
+                    throw new InvalidOperationException($"Slot {slot:X3} is missing or empty in the script, but the ROM had text for it");
+            }
+            return cursor;
+        }
+
+        // An in-place string may replace the old string and the blank bytes after its terminator. The patch maker builds
+        // on a ROM of zeros and one of 0xFF, so blank means either.
+        static void InsertInPlace(byte[] rom, int address, byte[] bytes)
+        {
+            if (address >= rom.Length)
+                throw new InvalidOperationException($"The string at 0x{address:X6} is past the end of the ROM");
+
+            int terminator = Array.IndexOf(rom, (byte)0, address);
+            int end = terminator < 0 ? rom.Length : terminator + 1;
+            while (end < rom.Length && (rom[end] == 0x00 || rom[end] == 0xFF))
+                end++;
+
+            if (address + bytes.Length > end)
+                throw new InvalidOperationException($"The string at 0x{address:X6} is {bytes.Length} bytes, but the old text leaves room for {end - address}");
+            Array.Copy(bytes, 0, rom, address, bytes.Length);
+        }
+
+        static void WritePointer(byte[] rom, int slot, uint pointer)
+        {
+            Array.Copy(BitConverter.GetBytes(pointer), 0, rom, PointerTable + 4 * slot, 4);
+        }
+    }
+}

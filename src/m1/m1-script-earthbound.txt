@@ -1,0 +1,1629 @@
+// MOTHER 1 script for the default edition: the official EarthBound Beginnings text, fitted to the GBA.
+// NNN: text   slot NNN (hex) from the EarthBound Beginnings script, adapted to the GBA's control codes and windows
+// NNN= text   slot NNN in Tomato's English, because EarthBound Beginnings has no matching line
+// @ADDRESS: text   written in place in the ROM, with no terminator (add [END] where the game expects one)
+// [BREAK] ends a line and [PAUSE] a page; other [xx yy] are raw control codes (src/m1/m1-char-table.txt has the names).
+// Dialogue windows hold 27 characters per line and 3 lines per page; the small windows hold 19.
+// Some text starts with a space that counts (the ailment names); keep your editor from trimming it.
+// The two-choice rows (265, 322, 332, 337, 338, 3A2, 3BE) sit under a cursor with fixed spots on the text's last row:
+// two leading spaces, the second choice at column 12, no @ and no [BREAK].
+// The ending pages (6FF-707) are drawn straight on the picture: four lines of up to 28 characters, no @ and no [PAUSE].
+
+// Dialogue
+000= System Error![BREAK]
+001: @Brother, I'm so scared! The[BREAK]lamp seems to be alive![BREAK]
+002: @Oh my! Brother, our house[BREAK]is falling apart![BREAK]
+003: @Boo hoo![BREAK]
+004: @Brother, here's some juice.[BREAK][PAUSE]@You are thirsty, aren't[BREAK]you?[BREAK]
+005: @Spooky!! The doll walks by[BREAK]itself![BREAK]
+006: @I was scared to death!![BREAK][PAUSE]@Oh wow! CHECK out what's[BREAK]hidden inside the doll.[BREAK]
+008: @No, I'm Mimmie, don't[BREAK]confuse me with Minnie.[BREAK]
+009: @[03 10]. Are you alright?[BREAK][PAUSE]@Egad! What is happening to[BREAK]our house?[BREAK][PAUSE]@I wish your Dad were here[BREAK]now. Maybe...[BREAK]
+00A: @Son of mine, you are braver[BREAK]than I thought.[BREAK][PAUSE]@I can't let you go on a[BREAK]journey so famished.[BREAK]
+00B: @Oh, you have been wounded.[BREAK]
+00C: @Well, the next level[BREAK]requires...[BREAK]
+00D: @When you want to eat[BREAK][03 15] again, just come[BREAK]back here.[BREAK]
+00E: @Well... It seems like a[BREAK]poltergeist.[BREAK][PAUSE]@I'm not exactly sure how[BREAK]to...[BREAK][PAUSE]@But, your[BREAK]great-grand-father studied[BREAK]PSI.[BREAK][PAUSE]@You might find something in[BREAK]the basement to help.[BREAK][PAUSE]@But, I left the Basement[BREAK]Key someplace...[BREAK][PAUSE]@...can't remember exactly[BREAK]where...[BREAK][PAUSE]@Anyhow, son, you are my[BREAK]only hope.[BREAK][PAUSE]@It's time for you to go on[BREAK]a little adventure,[BREAK][PAUSE]@and explore the potential[BREAK]of your powers.[BREAK][PAUSE]@Powers not be taken[BREAK]lightly.[BREAK][PAUSE]@[03 10], go for it!![BREAK][PAUSE]@But remember to come back[BREAK]and check on our family.[BREAK][PAUSE]@Bye.[BREAK][PAUSE]@Oh... phone me, and I will[BREAK]SAVE your progress.[BREAK][PAUSE]@Call me whenever you want.[BREAK]
+013: @Slam.[BREAK]
+014: @This is your Dad.[BREAK]
+015: @I've transferred $[03 18][BREAK]into your account.[BREAK][PAUSE]@After the amount you've[BREAK]spent,[BREAK][PAUSE]@the balance is $[03 19].[BREAK][PAUSE]@Spend your money wisely.[BREAK]
+016: @Now son, it's not my[BREAK]business, but why not rest?[BREAK]
+017: @I see. I'll SAVE your[BREAK]progress.[BREAK]
+018: @I see. I know, the Earth[BREAK]faces a crisis.[BREAK]
+01B: @OK...But, I was thinking of[BREAK]going to sleep now.[BREAK][PAUSE]@I've SAVEd your progress,[BREAK]so far.[BREAK][PAUSE]@Good night.[BREAK]
+01C: @See you later![BREAK][PAUSE]@Remember, push in and hold[BREAK]RESET,[BREAK][PAUSE]@while turning the POWER[BREAK]off. OK?[BREAK]
+01D: @Just like your Mom, you[BREAK]never want to stop.[BREAK][PAUSE]@Please don't push yourself[BREAK]so hard.[BREAK]
+01E: @By the way, do you want to[BREAK]SAVE?[BREAK]
+021: @Good luck.[BREAK]
+023: @I want to thank you again[BREAK]for your help.[BREAK][PAUSE]@Pippi is fine now.[BREAK]
+024: @Don't tell me you've been[BREAK]south to the cemetery![BREAK]
+025: @You are terrific.[BREAK]
+026: @Be honest, you're a zombie.[BREAK][PAUSE]@Aren't you?[BREAK]
+027: @There is no cure for[BREAK]zombies! AAAAAAAHHH![BREAK]
+028: @Are you really a human?[BREAK]
+029: @It's amazing you came here.[BREAK]
+02A: @You see...[BREAK]
+02B: @Don't tell anyone, but I'm[BREAK]so scared, I wet my pants.[BREAK]
+02C: @It was dreadful...[BREAK]
+02D: @Zombie![BREAK]
+02E: @Ha-ha... You shall become a[BREAK]Zombieeee![BREAK]
+02F: @Someone must be controlling[BREAK]the dead.[BREAK]
+030: @Young man, you did well.[BREAK]
+031: @Zombies may be anywhere in[BREAK]this town.[BREAK]
+032: @Did that Canary Chick come[BREAK]from Canary Village?[BREAK]
+033: @Hum.[BREAK]
+034: @The chicks at the Canary[BREAK]Village have lovely voices.[BREAK]
+035: @The gentleman in Canary[BREAK]Village is my idol.[BREAK]
+036: @The Town Mayor is looking[BREAK]for a brave man.[BREAK]
+037: @Has the little girl who[BREAK]strayed[BREAK][PAUSE]@into the cemetery been[BREAK]rescued?[BREAK]
+038: @You... Are you really going[BREAK]to the cemetery?[BREAK]
+039: @I thought you were a[BREAK]sensible child.[BREAK]
+03A: @The animals went mad and[BREAK]out of control.[BREAK][PAUSE]@The dead became zombies and[BREAK]began attacking people.[BREAK][PAUSE]@What can be done?[BREAK]
+03B: @You are super![BREAK]
+03D: @Did a poltergeist visit[BREAK]your house?[BREAK][PAUSE]@It tore mine apart.[BREAK]
+03E: @The animals went mad and[BREAK]began to escape,[BREAK][PAUSE]@so the Zoo was locked.[BREAK]
+03F: @To EAT, you'll find Bread[BREAK]stale,[BREAK][PAUSE]@but, with its Crumbs you[BREAK]can mark your trail.[BREAK][PAUSE]@Do you think I talk too[BREAK]much? Well do I?[BREAK]
+040: @Citizen, I know you would[BREAK]like to help your town.[BREAK]
+041: @Well... A child has strayed[BREAK]into the cemetery.[BREAK][PAUSE]@And... I'm up for[BREAK]re-election soon.[BREAK][PAUSE]@You must help! Please help[BREAK]me![BREAK]
+042: @Oh!? You will go there and[BREAK]save her?[BREAK]
+043: @Is she the lost girl,[BREAK]Pippi?[BREAK][PAUSE]@Well that's just great.[BREAK][PAUSE]@I knew that you could[BREAK]fulfill your civic duty.[BREAK][PAUSE]@Applause, applause...[BREAK][PAUSE]@Now pretty Pippi, don't[BREAK]forget...[BREAK][PAUSE]@to tell your Mom that the[BREAK]Mayor saved you.[BREAK][PAUSE]@Here, I will give [03 16] a[BREAK]prize of [03 1E].[BREAK]
+046: @By the way hero,[BREAK][PAUSE]@maybe you'd like to go see[BREAK]what's up at the Zoo?[BREAK]
+047: @Yes, you'll go? Great,[BREAK]great great![BREAK][PAUSE]@Now make sure to get a Key[BREAK]from my assistant, Abbott.[BREAK]
+048: @This Key will open the[BREAK]Zoo's gate. Now don't lose[BREAK]it.[BREAK]
+049: @Return her to me alive, and[BREAK]surely I'll be a hero...[BREAK][PAUSE]@Er, umh, I mean you'll be a[BREAK]hero.[BREAK]
+04A: @Why if it's not our hero[BREAK][03 16],[BREAK][PAUSE]@You have tiger droppings on[BREAK]your clothes.[BREAK][PAUSE]@Ha-ha, just joking. Now run[BREAK]along kid.[BREAK]
+04B: @I've heard a rumor about a[BREAK]wonder girl.[BREAK][PAUSE]@She will help you on your[BREAK]trip.[BREAK]
+04C: @Zoo Keys are a dime a[BREAK]dozen, have another.[BREAK]
+04D: @Look for yourself, all the[BREAK]animals have escaped.[BREAK]
+04E: @Only this Canary Chick is[BREAK]left. Want to buy it?[BREAK]
+04F: @Well, how about $[03 1E]?[BREAK]
+050: @OK kid, it's a free[BREAK]country, you know.[BREAK]
+051: @Take care of it. Come see[BREAK]us again![BREAK]
+052: @If it's free, do you want[BREAK]it? Then take it![BREAK]
+053: @How's the Canary?[BREAK]
+054: @I think something is[BREAK]controlling the animals.[BREAK]
+055: @Ah... cute pets aren't[BREAK]they?[BREAK]
+056: @Hmmm.[BREAK]
+057: @You stupid jerk![BREAK]
+058: @How may I help? Do you have[BREAK]some-thing to return?[BREAK]
+059: @Wait.. A voice is speaking[BREAK]into [03 16]'s mind.[BREAK]
+05A: @Good.[BREAK]
+05B: @Thank you for shopping with[BREAK]us today.[BREAK]
+05C: @It's convenient that the[BREAK]cash machine is[BREAK][PAUSE]@next to the Service[BREAK]Counter,[BREAK][PAUSE]@but, why should I care. I[BREAK]don't have a card for it.[BREAK]
+05E: @It's fine weather today.[BREAK]But, I don't care.[BREAK]
+05F: @Wow! That Canary is the[BREAK]baby of singing Laura.[BREAK][PAUSE]@Will you return her baby to[BREAK]her.[BREAK]
+060: @Wait...[BREAK][PAUSE]@You just missed something[BREAK]very important.[BREAK]
+061: @Where is Laura?...[BREAK]
+062: @Laura remembered her song,[BREAK]and began to sing once[BREAK]more.[BREAK][PAUSE]@Did you learn the melody?[BREAK]
+063: @That's no good.[BREAK]
+064: @The truth is... There is[BREAK]power in song.[BREAK]
+065: @Hi! I am Pippi, and I'm[BREAK]lost.[BREAK][PAUSE]@What a brave boy you are to[BREAK]have found me.[BREAK]
+066: @Don't get so swell headed.[BREAK]Ha-ha-ha.[BREAK]
+067: @You're brave. I hope we can[BREAK]meet again sometime.[BREAK]
+068: @I'm so happy! To show my[BREAK]gratitude take my gift.[BREAK][PAUSE]@This shiny Badge will guard[BREAK]you. Keep it![BREAK]
+069: @You probably already have[BREAK]someone special,[BREAK]
+06A: @Now, it's time to say[BREAK]good-bye.[BREAK][PAUSE]@Please come by my house,[BREAK]I'll be waiting there to[BREAK][PAUSE]@see you again. By the[BREAK]way...[BREAK][PAUSE]@Do you think my hair needs[BREAK]styling?[BREAK]
+06C: @You didn't have to answer,[BREAK]cutie.[BREAK]
+06D: @EEE, EE EEK, EEK EEK![BREAK]
+06E: @[03 16] felt this question[BREAK]enter his mind.[BREAK][PAUSE]@"Who has lost his tail?"[BREAK]
+06F: @My! What strange clothing[BREAK]you wear![BREAK][PAUSE]@Surely monsters will come[BREAK]after those clothes!![BREAK]
+071: @Are you bothered that[BREAK]unhappiness and[BREAK][PAUSE]@misfortune search you out?[BREAK]
+072: @If you desire to never find[BREAK]trouble...[BREAK][PAUSE]@STAY HOME!![BREAK]
+073: @Is that right? Trouble[BREAK]searches after you?[BREAK][PAUSE]@Hmm, that's too bad.[BREAK]
+074: @Then, you admit I have good[BREAK]taste.[BREAK][PAUSE]@Huh? You want a cool[BREAK]nickname, too?[BREAK]
+075: @OK, I've got it! From now[BREAK]on, you are Noodlenoggin![BREAK][PAUSE]@Sounds pretty cool, doesn't[BREAK]it?[BREAK]
+076: @Is that right? That's too[BREAK]bad.[BREAK]
+077: @Hello, there! Noodlenoggin[BREAK][03 16].[BREAK]
+078: @Have you ever met the man[BREAK]who practices philosophy?[BREAK]
+079: @He is so good at[BREAK]nicknaming.[BREAK][PAUSE]@He uses such... good taste[BREAK]in it.[BREAK]
+07A: @In the first place, if we[BREAK]have not met[BREAK][PAUSE]@we cannot part![BREAK]
+07B: @Have you met a man who[BREAK]says, that you cannot part,[BREAK][PAUSE]@with someone you have not[BREAK]met?[BREAK]
+07C: @I tend to think the same[BREAK]way, too.[BREAK]
+07D: @You should meet him.[BREAK]
+07E: @I regained my strength at[BREAK]Queen Mary's fountain.[BREAK]
+07F: @The bad thing about Queen[BREAK]Mary's fountain is...[BREAK][PAUSE]@that it is so far away, and[BREAK]so hard to find.[BREAK]
+080: @I am taking this broken[BREAK]earring to the fountain.[BREAK][PAUSE]@I'll bet it'll change into[BREAK]a magic earring.[BREAK]
+081: @The mysterious sound of the[BREAK]fountain soothes.[BREAK]
+082: @More to the south. Are you[BREAK]lost?[BREAK][PAUSE]@Sorry...I was directing you[BREAK]to the rest room.[BREAK][PAUSE]@Queen Mary's Fountain is[BREAK]west of the castle.[BREAK]
+084: @I bent my spoon and it's[BREAK]hard to use like this.[BREAK][PAUSE]@Do you think somehow you[BREAK]could fix it for me?[BREAK]
+085: @Please fix it right away.[BREAK][PAUSE]@([03 10] fixed the spoon[BREAK]with PSI-Power.)[BREAK][PAUSE]@Thanks a million! Munch,[BREAK]munch...[BREAK][PAUSE]@Hey, would you like to[BREAK]spend the night here?[BREAK]
+086: @Why not? You can fix it[BREAK]without any physical[BREAK]effort![BREAK]
+087: @You're a strange person...[BREAK][PAUSE]@but for some reason, I like[BREAK]you.[BREAK]
+088: @That's good.[BREAK]
+089: @Boo hoo hoo... You should[BREAK]accept kindness graciously.[BREAK]
+08A: @Oh, traveller! Why don't[BREAK]you enjoy a meal at our[BREAK]house?[BREAK][PAUSE]@Well.... Today's special.[BREAK]Can you guess what it is?[BREAK]
+08B: @Why not!? You sound so[BREAK]suspicious![BREAK]
+08C: @Yes, it's [03 15].[BREAK][PAUSE]@I knew you liked[BREAK][03 15]. Do you want[BREAK]some?[BREAK]
+08F: @This was to be a musical[BREAK]instrument store,[BREAK][PAUSE]@but the Ocarina that we[BREAK]ordered never arrived.[BREAK][PAUSE]@So I've given up.[BREAK]
+090: @Is that so?[BREAK]
+091: @Thanks. Your bed is ready.[BREAK]Please sleep well.[BREAK]
+092: @Please feel free to use our[BREAK]bed anytime.[BREAK]
+093: @Stranger, I can tell you're[BREAK]not from this place.[BREAK]
+094: @The Ocarina of Hope is[BREAK]finally completed.[BREAK][PAUSE]@Its melody can now flow out[BREAK]from it.[BREAK][PAUSE]@Do you want it?[BREAK]
+096: @You're a pretty straight[BREAK]looking dude, Go ahead.[BREAK][PAUSE]@Ha ha ha.[BREAK]
+097: @It's quite obvious that you[BREAK]want it. Ha ha ha.[BREAK][PAUSE]@Go ahead, take it.[BREAK]
+098: @Hey, kid! How are you[BREAK]doing?[BREAK]
+099: @There is no exit from a[BREAK]place like Magicant.[BREAK][PAUSE]@Ha ha ha...[BREAK]
+09A: @Outside? A world outside?[BREAK]What do you mean?[BREAK]
+09B: @I am so embarrassed! I wish[BREAK]I could crawl into a hole.[BREAK]
+09C: @I am the Mysterious[BREAK]Goods-Keeper.[BREAK][PAUSE]@You have a need?[BREAK]
+09D: @I am the Mysterious[BREAK]Mimicker.[BREAK]
+09E: @There are a great many[BREAK]holes east of town.[BREAK][PAUSE]@The sound of another world[BREAK]can be heard from one.[BREAK]
+0A1: @Pull out a Red Weed and[BREAK]place it into the fountain,[BREAK][PAUSE]@it will turn into the Magic[BREAK]Herb.[BREAK]
+0A2: @Would you like me to give[BREAK]you the Big Bag?[BREAK]
+0A3: @Can I borrow your Cash Card[BREAK]for a while?[BREAK]
+0A4: @It holds 30 Magic Herbs.[BREAK]
+0A5: @Thank you, sure, sure I'll[BREAK]return it to you.[BREAK][PAUSE]@I thought that it looked[BREAK]pretty cool.[BREAK]
+0A6: @You don't trust anyone.[BREAK][PAUSE]@That may be a good[BREAK]attitude, possibly...[BREAK]
+0A7: @Oh that's right, I have to[BREAK]return your Cash Card![BREAK]
+0A8: @The Queen isn't feeling[BREAK]very well.[BREAK]
+0A9: @Suspicious man.... I'll let[BREAK]you pass,[BREAK][PAUSE]@if you solve this riddle...[BREAK]
+0AA: @That's right. The answer is[BREAK]"two alligators".[BREAK][PAUSE]@Although I haven't come up[BREAK]with the riddle yet.[BREAK]
+0AB: @See you later![BREAK]
+0AD: @I wish I could hear the[BREAK]Queen sing again.[BREAK]
+0AE: @Hello! I didn't hear you[BREAK]come in.[BREAK][PAUSE]@That guitar playing is so[BREAK]loud...[BREAK][PAUSE]@I can't even think.[BREAK][PAUSE]@What? I was playing the[BREAK]guitar myself!?[BREAK][PAUSE]@I should have known.[BREAK][PAUSE]@..........[BREAK][PAUSE]@The story I tell to you now[BREAK]is a real secret.[BREAK][PAUSE]@When you become really[BREAK]strong, come see me.[BREAK][PAUSE]@You had better write this[BREAK]down so you don't forget.[BREAK][PAUSE]@I know if I don't write[BREAK]things down, I forget.[BREAK]
+0B0: @You tried to ignore me,[BREAK]didn't you?[BREAK][PAUSE]@I'm so lonesome out here,[BREAK]all by myself.[BREAK][PAUSE]@I will do anything I can.[BREAK]Here![BREAK]
+0B1: @How happy I am that you[BREAK]came to see me.[BREAK][PAUSE]@I know what you would like[BREAK]me to do. Here![BREAK]
+0B2: @Listen to my song! Oh[BREAK]music-loving adventurer[BREAK][03 16]![BREAK][PAUSE]@Why do you cry, oh[BREAK]Cupid-Doll?[BREAK][PAUSE]@Canary sings so sadly.[BREAK][PAUSE]@Monkey sings, Piano plays,[BREAK][PAUSE]@maybe there is a ghost?[BREAK][PAUSE]@Desert Cactus so alone,[BREAK][PAUSE]@every night his sad, sad[BREAK]tone.[BREAK][PAUSE]@The Dragon sleeps, the note[BREAK]remains.[BREAK][PAUSE]@Eve's last song has no[BREAK]refrain.[BREAK][PAUSE]@On the Mount named Itoi,[BREAK][PAUSE]@you must climb high young[BREAK]boy.[BREAK][PAUSE]@See the XX Stone, for the[BREAK]last tone,[BREAK][PAUSE]@then do not leave Queen[BREAK]Mary alone![BREAK][PAUSE]@La la lullaby... Strange[BREAK]lullaby...[BREAK][PAUSE]@Bye bye bye... Good-bye.[BREAK][PAUSE]@Sure is a nice song, isn't[BREAK]it?[BREAK]
+0B3: @Deep in the woods, is a[BREAK]guitar player who is a[BREAK]hermit.[BREAK][PAUSE]@Not that bad looking of a[BREAK]man...[BREAK][PAUSE]@Best of all, he's quite a[BREAK]poet.[BREAK]
+0B4: @Someone told me about a man[BREAK]that[BREAK][PAUSE]@everyone forgot about. But,[BREAK]I don't remember who.[BREAK]
+0B5: @Believe it or not,[BREAK]I am a Healer.[BREAK][PAUSE]@I can charge your[BREAK]PP, and can cure[BREAK]stone-illness.[BREAK]
+0B6: @...I thought so...[BREAK]
+0B7: @Don't carry so much money[BREAK]with you.[BREAK]
+0B8: @Of course I am a[BREAK]non-singing monkey.[BREAK][PAUSE]@Normal monkeys don't sing.[BREAK]So, any questions?[BREAK]
+0B9: @Anyhow... questions are so[BREAK]ridiculous.[BREAK]
+0BA: @Good, I worried that you[BREAK]would ask a difficult one.[BREAK][PAUSE]@You look so much like Queen[BREAK]Mary.[BREAK][PAUSE]@I wonder why?[BREAK]
+0BB: @I just had to tell you[BREAK]about it as soon as I saw[BREAK]you.[BREAK][PAUSE]@The rails are fixed, and[BREAK]the train is on time.[BREAK]
+0BC: @I wish I could go into the[BREAK]castle to see Queen Mary.[BREAK]
+0BD: @Queen Mary often has[BREAK]nightmares.[BREAK][PAUSE]@As if scolding a naughty[BREAK]child, she cries out,[BREAK][PAUSE]@"I am scared! I am scared!"[BREAK][PAUSE]@And then she starts to[BREAK]sing... just a little bit.[BREAK][PAUSE]@Then she forgets the tune,[BREAK]and wakes in a sweat.[BREAK][PAUSE]@I wonder what sad[BREAK]experience has done this to[BREAK]Queen Mary?[BREAK]
+0BE: @I only give this to girls.[BREAK]
+0BF: @Zzzzzzzzzzzz...[BREAK]
+0C1: @You liar![BREAK]
+0C2: @All of us know you don't[BREAK]belong here,[BREAK][PAUSE]@but we consider you one of[BREAK]us.[BREAK][PAUSE]@With the Onyx Hook, you can[BREAK]warp back here anytime.[BREAK]
+0C3: @Promise me, that if you[BREAK]need help, you will return.[BREAK][PAUSE]@Everyone loves you, [03 16].[BREAK]
+0C4: @Welcome, [03 16].[BREAK][PAUSE]@Here in Magicant, everyone[BREAK]is your friend.[BREAK][PAUSE]@You can have as much as you[BREAK]like,[BREAK][PAUSE]@of whatever you want.[BREAK][PAUSE]@What? You want to listen to[BREAK]my song?[BREAK][PAUSE]@Sorry, I don't know why,[BREAK]but I just can't sing.[BREAK][PAUSE]@I beg you to learn the[BREAK]melody. It is only 8 notes[BREAK]long.[BREAK][PAUSE]@When you learn them all,[BREAK]return and sing for me.[BREAK][PAUSE]@If I only could hear that[BREAK]song...[BREAK]
+0CA: @......[BREAK]
+0CB: @Please SING to me the[BREAK]melodies that you have[BREAK]learned.[BREAK]
+0CC: @Yes... that's right. That[BREAK]is the song.[BREAK]
+0CD: @Oh! Giegue![BREAK]
+0CF: @In a bad dream, Magicant[BREAK]vanished into thin air.[BREAK][PAUSE]@My heart is still pounding[BREAK]so hard.[BREAK]
+0D1: @Yes, I am the cat who swims[BREAK]on the ground.[BREAK][PAUSE]@Guess what is in my hand.[BREAK]
+0D2: @Do you know what I have in[BREAK]my hand?[BREAK][PAUSE]@That is right. A Ribbon...[BREAK][PAUSE]@This Magic Ribbon will give[BREAK]strength...[BREAK]
+0D3: @Magic Ribbons are only for[BREAK]girls.[BREAK]
+0D4: @I am a Swimming cat.[BREAK][PAUSE]@Have you heard of a Magic[BREAK]Candy that gives strength[BREAK][PAUSE]@and power to a helpless[BREAK]child?[BREAK]
+0D5: @I see, but you are not[BREAK]helpless, so you don't need[BREAK]it.[BREAK]
+0D6: @The boy with glasses can[BREAK]surely use the Candy.[BREAK]
+0D8: @Was the Candy good?[BREAK]
+0D9: @If you need the benevolent[BREAK]old man,[BREAK][PAUSE]@go to Queen Mary's Fountain[BREAK]for his help.[BREAK][PAUSE]@He will hear your soulful[BREAK]cry and come to help.[BREAK][PAUSE]@Soulful cry, remember,[BREAK]soulful cry![BREAK]
+0DB: @(The crowd becomes restless[BREAK]and upset.)[BREAK][PAUSE]@What in the world is that[BREAK]stone with a hat on![BREAK]
+0DC: @Did you call me up?[BREAK]
+0DD: @Is that right? Bye![BREAK]
+0DE: @You need money, don't you?[BREAK]
+0DF: @Has it been helpful to you?[BREAK]
+0E0: @Well, your balance is[BREAK]$[03 19].[BREAK][PAUSE]@How much do you want to[BREAK]withdraw?[BREAK]
+0E1: @Here... Take it with you.[BREAK]
+0E2: @Ouch, there is not that[BREAK]much money left in your[BREAK]account.[BREAK]
+0E3: @I am a forgotten man. I'm[BREAK]not really here.[BREAK][PAUSE]@You didn't have to notice[BREAK]me....[BREAK][PAUSE]@Please ignore me.[BREAK]
+0E4: @I am a man who does not[BREAK]exist.[BREAK][PAUSE]@You talk so kindly, I don't[BREAK]know what to do.[BREAK][PAUSE]@If I miss people, I cannot[BREAK]live alone anymore.[BREAK]
+0E5: @My conversation is always a[BREAK]monologue.[BREAK][PAUSE]@I've been alone from the[BREAK]moment I was born...[BREAK]
+0E6: @Lucky, unlucky... It makes[BREAK]no difference to me.[BREAK][PAUSE]@Sometimes, even breathing[BREAK]becomes too much.[BREAK]
+0E7: @Why do you insist on[BREAK]talking to me?[BREAK][PAUSE]@Are you a forgotten man,[BREAK]too?[BREAK]
+0E8: @Don't give me that garbage.[BREAK]Just leave me alone.[BREAK]
+0E9: @That's right. That is[BREAK]right, right?[BREAK][PAUSE]@Go ahead, ignore me, like[BREAK]everyone else.[BREAK]
+0EA: @That's right. Thank you.[BREAK]
+0EB: @Your load is too great for[BREAK]more. Why not come back?[BREAK]
+0EC: @I heard about some weird[BREAK]things over in Podunk.[BREAK]
+0ED: @Heard a zombie was[BREAK]kidnapped...[BREAK][PAUSE]@animals roamed the city[BREAK]streets...[BREAK][PAUSE]@all kinds of crazy stuff.[BREAK]
+0EE: @Welcome to Merrysville!![BREAK][PAUSE]@Cheap, fast and handsome.[BREAK][PAUSE]@The best doctor is Old[BREAK]Sawbones Benny.[BREAK][PAUSE]@Take advantage of specially[BREAK]priced treatments now!![BREAK][PAUSE]@Whether dead or alive,[BREAK]protect your life.[BREAK]
+0F1: @First show me your money.[BREAK]Then I'll treat you.[BREAK][PAUSE]@Well... In your case, I'll[BREAK]have to bill[BREAK][PAUSE]@$[03 1E] for your treatment.[BREAK][PAUSE]@This special price was set[BREAK]just for you.[BREAK]
+0F3: @Thanks for the $[03 1E].[BREAK][PAUSE]@You are now cured.[BREAK][PAUSE]@Go get hurt again and come[BREAK]back soon. He-he-hee![BREAK]
+0F4: @Fine, die all on your own.[BREAK]I'll phone a mortician.[BREAK]
+0F5: @Until the curfew is lifted,[BREAK]no one can cross.[BREAK][PAUSE]@That is by order of the[BREAK]Town Mayor.[BREAK][PAUSE]@Psst... by the way kid,[BREAK][PAUSE]@they might let you cross[BREAK]the bridge northeast of The[BREAK]Zoo.[BREAK]
+0F6: @What happened to school?[BREAK]You have school, don't you?[BREAK]
+0F7: @I got this from Duncan's[BREAK]factory in the north.[BREAK]
+0F8: @This factory is Mr.[BREAK]Duncan's private property.[BREAK][PAUSE]@Let's see your Pass![BREAK]
+0F9: @This Pass has expired. You[BREAK]must have stolen it![BREAK][PAUSE]@Suspicious creature.[BREAK][PAUSE]@Look me in the eye!![BREAK]
+0FB: @An awful creature beat me[BREAK]up.[BREAK][PAUSE]@If you're going to the[BREAK]station, watch out![BREAK]
+0FD: @I heard the curfew in[BREAK]Podunk has been lifted.[BREAK][PAUSE]@You know what that means,[BREAK]don't you?[BREAK][PAUSE]@We can cross the bridge[BREAK]once more![BREAK]
+100: @I was picking on that[BREAK]weakling, [03 11].[BREAK][PAUSE]@But he got away.[BREAK]
+101: @Hey, [03 11]! You weakling![BREAK]
+102: @We've been picking on that[BREAK]weakling [03 11], right?[BREAK]
+103: @Just teasing.[BREAK]
+104: @I saw [03 11] steal[BREAK]explosives!![BREAK][PAUSE]@I'm afraid of what Mr.[BREAK]Teacher will say.[BREAK]
+105: @Your glasses have slipped[BREAK]off your nose.[BREAK]
+106: @I am Suzy. I'm Miss[BREAK]Merrysville.[BREAK][PAUSE]@Aren't I gorgeous?[BREAK]
+107: @You look cute too.[BREAK]
+108: @You are ugly! You remind me[BREAK]of a noodlenoggin![BREAK]
+109: @It's too bad that the door[BREAK]to the roof is locked.[BREAK][PAUSE]@Maybe you'd like to join[BREAK]me...[BREAK][PAUSE]@I was going to sneak out[BREAK]and play with my Game Boy.[BREAK]
+10A: @You don't talk very much,[BREAK]do you?[BREAK]
+10B: @The gym teacher made me do[BREAK]extra push-ups again.[BREAK][PAUSE]@I'd rather do sit-ups[BREAK]though.[BREAK]
+10C: @How can you get lost in a[BREAK]schoolyard?[BREAK][PAUSE]@I just can't believe it.[BREAK]
+10D: @Of course the door to the[BREAK]roof is locked![BREAK][PAUSE]@We can't have students[BREAK]sneaking out to play games,[BREAK][PAUSE]@when they should be[BREAK]studying, you know![BREAK]
+10F: @Then, when she does get up,[BREAK]she goes shopping.[BREAK][PAUSE]@Luckily, I hid the credit[BREAK]cards from that woman![BREAK][PAUSE]@Don't you think she's a[BREAK]terrible wife.[BREAK]
+110: @Kids don't know the sorrows[BREAK]of real life...[BREAK]
+111: @How dare you talk about my[BREAK]wife like that, scram![BREAK]
+112: @When she was young, she was[BREAK]very pretty,[BREAK][PAUSE]@come to think of it, she's[BREAK]not that bad after all.[BREAK][PAUSE]@Would you like some tea?[BREAK]
+114: @You are a pretty good kid.[BREAK][PAUSE]@You say you need to go up[BREAK]to the roof? Follow me.[BREAK]
+115: @When you're old you'll wish[BREAK]that young punks[BREAK][PAUSE]@would respect you![BREAK]
+116: @That's dangerous, what are[BREAK]doing with that thing?[BREAK][PAUSE]@I will keep this for you.[BREAK]
+117: @Please, please have some[BREAK]tea.[BREAK]
+118: @Don't run in the hall![BREAK]
+119: @Wait a minute, I don't[BREAK]believe I've seen you[BREAK]before.[BREAK][PAUSE]@You must not be from around[BREAK]here, are you?[BREAK]
+11A: @I see. Just don't run in[BREAK]the hall.[BREAK]
+11B: @Show me what you have.[BREAK][PAUSE]@You don't have anything[BREAK]dangerous, do you?[BREAK]
+11D: @Who are you?! I won't come[BREAK]out.[BREAK][PAUSE]@If I do, everyone will pick[BREAK]on me.[BREAK]
+11E: @You want to be my friend?[BREAK][PAUSE]@Don't tell anyone, but I[BREAK]stole some explosives.[BREAK]
+11F: @I'm coming out now.[BREAK]
+120: @Hi, I am [03 11]. I wanted[BREAK]to fly the Bottle Rockets[BREAK][PAUSE]@that the Sweet-Little[BREAK]Factory was producing.[BREAK]
+121: @You must be tired. Why[BREAK]don't you stay here[BREAK]tonight?[BREAK]
+123: @Wow! This Bottle Rocket is[BREAK]sure to cause a bang.[BREAK][PAUSE]@We may be able to make some[BREAK]more on our own.[BREAK][PAUSE]@Come with me to the lab.[BREAK]
+124: @([03 11]) Aim on the rock...[BREAK]OK! 1-2-3 Fire!![BREAK]
+125: @([03 11]) Now it is the[BREAK]weakling's turn.[BREAK][PAUSE]@You stay here and wait![BREAK]
+126: @I'm the Mysterious Teacher.[BREAK]Secretly I live here.[BREAK][PAUSE]@I need money for research.[BREAK]Care to buy an invention?[BREAK]
+128: @Well, please take a look at[BREAK]the price list.[BREAK]
+129: @You must have some money[BREAK]for candy, or such, eh?[BREAK]
+12B: @Please drop in anytime,[BREAK][PAUSE]@I'm always working on a new[BREAK]invention.[BREAK]
+12C: @I haven't made any progress[BREAK]since your last visit.[BREAK][PAUSE]@Would you like to look at[BREAK]the old list?[BREAK]
+12D: @I heard on the radio that[BREAK]it's a mess everywhere.[BREAK][PAUSE]@At all costs I will protect[BREAK]this station.[BREAK]
+12F: @Well, I don't know how far[BREAK]the train goes through,[BREAK][PAUSE]@but, you need a ticket to[BREAK]ride. Care to buy one?[BREAK]
+130: @([03 16]'s weapon was[BREAK]confiscated.)[BREAK]
+134: @Then, it's [03 1E] dollars.[BREAK]
+137: @Hey, that Hat you're[BREAK]carrying looks just like[BREAK][PAUSE]@the one that [03 12] of[BREAK]Snowman lost.[BREAK][PAUSE]@If you return it to her,[BREAK]she just may reward you.[BREAK]
+138: @May you live a long life.[BREAK]
+139: @I was on my way to[BREAK]Youngtown to look for my[BREAK]wife.[BREAK][PAUSE]@But, without the train[BREAK]running, how can I get[BREAK]there?[BREAK]
+13A: @Go ahead, poke your nose[BREAK]into other people's[BREAK][PAUSE]@business. It's what makes[BREAK]playing the game so fun.[BREAK]
+13C: @Here it is![BREAK]
+13D: @Did you see the man with[BREAK]the slick mustache?[BREAK]
+13E: @Must have lost him.[BREAK]Couldn't help it...[BREAK][PAUSE]@Anyhow, I must go check for[BREAK]parking violations now.[BREAK]
+13F: @He's a swindler! Please let[BREAK]me know if you see him.[BREAK]
+140: @Hey Kid! Just hold onto[BREAK]this money for me.[BREAK][PAUSE]@Don't tell the cops or[BREAK]anyone about it![BREAK]
+141: @Don't run away with it![BREAK]
+142: @Just do what I tell you![BREAK]
+143: @Leave me alone! Can't you[BREAK]see I'm incognito?[BREAK]
+144: @Have you seen the woman[BREAK]with a big belly?[BREAK]
+145: @Must have lost her.[BREAK]Couldn't help it...[BREAK][PAUSE]@Anyway, I'm going to check[BREAK]for speeders instead.[BREAK]
+146: @She ate 5 [03 15]s,[BREAK][PAUSE]@then ran away without[BREAK]paying.[BREAK][PAUSE]@If you see her, let me[BREAK]know![BREAK]
+147: @Oh, I'm so full!![BREAK]
+148: @This town has become[BREAK]dangerous![BREAK][PAUSE]@But it's still a much[BREAK]better place than Ellay.[BREAK]
+149: @Oh yeah? Are you ready?[BREAK]All-right!![BREAK]
+14A: @Hey!! Wanna hear my song!?[BREAK]
+14B: @Fine, be that way.[BREAK]
+14C: @It's time to say[BREAK]good-bye...[BREAK]
+14E: @Did you hear the Dragon's[BREAK]lullaby?[BREAK]
+14F: @Somewhere in the town of[BREAK]Spookane...[BREAK][PAUSE]@I heard that there's a[BREAK][PAUSE]@gh...[BREAK][PAUSE]@gho..[BREAK][PAUSE]@ghost.. Ghost house!![BREAK][PAUSE]@Don't you ever dare to go[BREAK]there!![BREAK]
+151: @Give me something. Whatever[BREAK]it is, just give it to me.[BREAK][PAUSE]@Gimme gimme.[BREAK][PAUSE]@Please, give me.[BREAK][PAUSE]@Why won't you give it to[BREAK]me? I said please?[BREAK]
+152: @I promise, I'll give you[BREAK]something in return.[BREAK]
+153: @I'm thinking of something[BREAK]nice to give you.[BREAK]
+154: @What are you going to give[BREAK]me?[BREAK]
+155: @Thanks a lot. To show my[BREAK]gratitude I'll[BREAK][PAUSE]@give you this Flea Bag.[BREAK]Please take it.[BREAK]
+156: @There's a flu going around[BREAK]here. Cough, cough.[BREAK]
+157: @High in the mountains,[BREAK]lives an old man.[BREAK][PAUSE]@Legends say he hasn't had a[BREAK]cold in 300 years.[BREAK]
+158: @Mmm, hmm meh heh, hmm, heh[BREAK]mehah, hmmm, heh hmmumm![BREAK]
+159: @I can't understand a word[BREAK]the old man says either.[BREAK]
+15A: @So nice to have my Dentures[BREAK]back once more. Your[BREAK]reward?[BREAK][PAUSE]@With you I'll share my[BREAK]secret to long, long, life.[BREAK][PAUSE]@Gargle often. Gargle proud.[BREAK]Gargle strong.[BREAK][PAUSE]@And if you catch a cold,[BREAK]gargling will help.[BREAK][PAUSE]@Here is a Mouth-wash I[BREAK]concocted myself. Take it![BREAK]
+15C: @Mouthwash again? Here it[BREAK]is. Go ahead, take it.[BREAK][PAUSE]@But, I have to charge you[BREAK]$[03 1E] this time.[BREAK][PAUSE]@Gargle gargle gargle...[BREAK]Splash![BREAK]
+15D: @I heard someone died from a[BREAK]cold. Just a cold![BREAK]
+15E: @Have you heard that their[BREAK]is a ghost house in[BREAK]Spookane?[BREAK]
+15F: @I heard a spooky tale about[BREAK]that vacant house...[BREAK][PAUSE]@they say that the piano[BREAK]still plays a haunting[BREAK]melody.[BREAK]
+160: @Hey kid, what you don't[BREAK]know will never hurt you![BREAK]
+161: @Ahh - Ha ha ha...[BREAK]
+162: @Nobody's here. Hee hee[BREAK]hee...[BREAK]
+163: @This is your worst[BREAK]nightmare. You cannot get[BREAK]away![BREAK][PAUSE]@Hee hee hee...[BREAK]
+164: @T U R N B A C K[BREAK]
+165: @Aaagghhhhhhhhhh....[BREAK]
+166: @You'll never make it... Hee[BREAK]hee hee hee.[BREAK]
+167: @I'm just an ordinary mouse.[BREAK][PAUSE]@The room with the piano...[BREAK]Hee hee hee...[BREAK]
+168: @The owners of the ghost[BREAK]house were the Rosemarys.[BREAK]
+169: @A ghost appeared at my[BREAK]house too.[BREAK][PAUSE]@But, he didn't stay long.[BREAK][PAUSE]@He thought my room was too[BREAK]small.[BREAK]
+16A: @I'm not a resident of this[BREAK]town. I am your assistant.[BREAK][PAUSE]@Maybe you forgot to write[BREAK]something down?[BREAK][PAUSE]@I will sell you a hint for[BREAK]only [03 1E] dollars?[BREAK]
+16C: @Oh, you don't need anyone's[BREAK]help, do you?[BREAK][PAUSE]@Fine and dandy, you can[BREAK]color me gone.[BREAK]
+16D: @I can sell only 3 hints.[BREAK]Discover the rest yourself.[BREAK]
+16E: @I am the only clown in[BREAK]Spookane.[BREAK][PAUSE]@Everyone else is so[BREAK]serious.[BREAK]
+16F: @Truth is, by nature I'm not[BREAK]a jolly guy.[BREAK]
+170: @Is that right?[BREAK][PAUSE]@I may be the true pessimist[BREAK]myself.[BREAK]
+171: @My house is filled with[BREAK]monsters, mostly ghosts.[BREAK][PAUSE]@That's why we live life in[BREAK]the great outdoors now.[BREAK]
+172: @([03 11]) Your Bottle Rocket[BREAK]and my...[BREAK][PAUSE]@great, isn't it...[BREAK]Whaaaaat!?[BREAK]
+174: @Oh, the darkness is so[BREAK]thick...[BREAK][PAUSE]@Can't see you very well..[BREAK][PAUSE]@But could it be?...[BREAK][PAUSE]@Is it the little girl from[BREAK]Snowman?[BREAK][PAUSE]@[03 12], I believe it was...[BREAK][PAUSE]@Brace yourself, your mom is[BREAK]locked in a room in back.[BREAK][PAUSE]@Do not try to rescue us[BREAK]now.[BREAK][PAUSE]@First, the Mother Ship must[BREAK]be destroyed.[BREAK]
+175: @Oops! It's gone into orbit.[BREAK][PAUSE]@A success...[BREAK][PAUSE]@sort of.[BREAK]
+176: @Oh, you are such a charming[BREAK]boy...[BREAK][PAUSE]@Just looking at you makes[BREAK]me feel so confident.[BREAK][PAUSE]@I'm sure you'll bring that[BREAK]house into control.[BREAK][PAUSE]@Here is the Key to it.[BREAK]
+177: @Hi there, my name is[BREAK][03 10].[BREAK][PAUSE]@It used to be Buggerror[BREAK]Rosemary.[BREAK]
+178: @[03 10]! Get your grubby[BREAK]little...[BREAK][PAUSE]@No cutie, I was talking to[BREAK]my boy.[BREAK]
+179: @The ghosts aren't gone yet,[BREAK]but...[BREAK][PAUSE]@what a brave boy you are![BREAK][PAUSE]@I've renamed my son [03 10],[BREAK]after you.[BREAK]
+17A: @This is Snowman Terminal.[BREAK]
+17B: @I heard everyone in[BREAK]Youngtown has disappeared.[BREAK]
+17C: @Mom left for Youngtown.[BREAK][PAUSE]@We haven't heard from her[BREAK]for days now.[BREAK][PAUSE]@Dad and I are going there[BREAK]to look for her.[BREAK]
+17D: @Have you been to the ghost[BREAK]house in Spookane?[BREAK]
+17E: @Later you can tell me the[BREAK]whole story...[BREAK][PAUSE]@I love to listen to horror[BREAK]stories.[BREAK]
+17F: @I don't want you to go, but[BREAK]do so if you must.[BREAK]
+180: @It's freezing here in[BREAK]Snowman.[BREAK][PAUSE]@Don't catch your death of[BREAK]cold.[BREAK][PAUSE]@Brush your teeth, too.[BREAK][PAUSE]@Hack hack wheez...[BREAK]
+182: @Life is a game. But[BREAK]sometimes you have to rest.[BREAK]
+183: @[03 12] hasn't been to[BREAK]school lately, I'm so[BREAK]worried.[BREAK]
+184: @I'm concerned about [03 12].[BREAK][PAUSE]@I am so worried I can't[BREAK]sleep.[BREAK]
+186: @You don't have enough[BREAK]money.[BREAK]
+187: @Oh my, your nose is[BREAK]running.[BREAK]
+188: @Excuse me, I need to see[BREAK]the person playing this[BREAK]game.[BREAK]
+189: @I have some very important[BREAK]things to talk about.[BREAK]
+18A: @Hello there...[BREAK][PAUSE]@I appreciate your kindness[BREAK]to [03 10].[BREAK][PAUSE]@I am the boy's Dad...[BREAK][PAUSE]@Could you please let me[BREAK]know your name?[BREAK][PAUSE]@Thank you for your[BREAK]cooperation.[BREAK]
+18B: @Thank you for spending your[BREAK]time with me.[BREAK][PAUSE]@I too have urgent things to[BREAK]do, so I'd better go now.[BREAK]
+18C: @Are you [03 16]?[BREAK]
+18D: @Don't get silly on me now.[BREAK]
+18E: @I must go on a trip to find[BREAK]my Mom, and...[BREAK][PAUSE]@I needed your help...[BREAK][PAUSE]@So I've been waiting for[BREAK]you, [03 16].[BREAK][PAUSE]@First let's go see what is[BREAK]happening in Youngtown.[BREAK]
+18F: @You have appeared. Just[BREAK]like in my dream...[BREAK][PAUSE]@The boy in my dream looked[BREAK]just like you.[BREAK]
+190: @[03 10].... Please stay with[BREAK]me.[BREAK]
+191: @No!! Stay with me,[BREAK]Please!...[BREAK]
+192: @Silence falls... Would you[BREAK]like to dance?[BREAK]
+193: @You're right. Now isn't the[BREAK]time. I wasn't thinking.[BREAK]
+194: @[03 10]?... Do you love me?[BREAK]
+195: @What's the matter, [03 11]?[BREAK]
+196: @The Dragon sleeps.[BREAK][PAUSE]@[03 16]'s Psychic Power is[BREAK]short of waking the Dragon.[BREAK]
+197: @Feeling [03 16]'s presence,[BREAK]the Dragon awoke.[BREAK][PAUSE]@You must defeat me to earn[BREAK]my musical note.[BREAK]
+199: @My daughter, [03 12] has[BREAK]never been a brave girl,[BREAK][PAUSE]@but, she is kind of heart,[BREAK]and has a secret strength.[BREAK]
+19A: @I know success will be[BREAK]yours in the end.[BREAK][PAUSE]@Surely, our pleas will be[BREAK]heard in the near future.[BREAK][PAUSE]@For now, just have a[BREAK]peaceful sleep.[BREAK]
+19B: @[03 3E] found a Pass that[BREAK]someone had left behind.[BREAK]
+19C: @They climbed into the[BREAK]rocket.[BREAK]
+19D: @My grandfather lives in[BREAK]Yucca Desert.[BREAK][PAUSE]@If you see him, please say[BREAK]hello for me.[BREAK]
+19E: @I am just a pile of bones[BREAK]now.[BREAK][PAUSE]@I used to be a nice guy[BREAK]before.[BREAK][PAUSE]@So, don't worry, I won't[BREAK]attack you.[BREAK]
+19F: @I could make a good[BREAK]signpost, don't you think?[BREAK]
+1A0: @Conversing with a corpse?[BREAK]What a brave kid![BREAK]
+1A1: @I'm the bones of a camel.[BREAK][PAUSE]@Want to know how to walk[BREAK]when in the desert?[BREAK]
+1A2: @Move your left foot before[BREAK]your right foot sinks.[BREAK][PAUSE]@Move your right foot before[BREAK]your left foot sinks.[BREAK][PAUSE]@It took me 100 years to[BREAK]figure that out.[BREAK]
+1A3: @I'd very much like to tell[BREAK]you.[BREAK][PAUSE]@Wouldn't you like to know?[BREAK]
+1A4: @Yucca Desert is the most[BREAK]boring part of this game.[BREAK][PAUSE]@But, stay on your toes,[BREAK]this desert has been mined.[BREAK]
+1A5: @See the Yucca Desert.[BREAK][PAUSE]@Charter flights available[BREAK]by arrangement.[BREAK]
+1A6: @During the last war, I laid[BREAK]mines in this desert.[BREAK][PAUSE]@I removed all but one of[BREAK]them, so watch your step.[BREAK]
+1A7: @Oh, you want a ride on the[BREAK]plane?[BREAK]
+1A8: @The airfare is $[03 1E] for[BREAK]that flight.[BREAK][PAUSE]@Save your Ticket Stubs.[BREAK][PAUSE]@After you get 10 stubs, you[BREAK]can take the tank.[BREAK][PAUSE]@You look so happy about[BREAK]that. Ha ha ha...[BREAK]
+1A9: @Well, it is quite[BREAK]expensive... I don't blame[BREAK]you.[BREAK]
+1AA: @Great! I see you saved 10[BREAK]stubs. Take my tank.[BREAK][PAUSE]@You sure look happy. Ha ha[BREAK]ha...[BREAK]
+1AB: @You broke my tank, it was[BREAK]my most prized possession.[BREAK][PAUSE]@Now you'll have to pay[BREAK]$[03 1E] for the repairs.[BREAK][PAUSE]@Will you make restitution[BREAK]right now?[BREAK]
+1AD: @Thank you, and good-bye.[BREAK]
+1AE: @I am so angry. Arrrrrrrrr!![BREAK]
+1B0: @Where is my Mommy? Where is[BREAK]my Daddy?[BREAK]
+1B1: @Halt, who goes there?[BREAK]
+1B2: @Suspicious guys. I will[BREAK]stop you. Arrghh![BREAK]
+1B3: @Something's very strange[BREAK]with the Garrickson baby.[BREAK][PAUSE]@Something very strange[BREAK]indeed.[BREAK]
+1B4: @Well... 2 plus 3 equals 5,[BREAK]8 minus 4 equals 4.[BREAK][PAUSE]@I study all the time.[BREAK]
+1B5: @Mom!! I miss you!!![BREAK]
+1B6: @Dad!! I miss you!!![BREAK]
+1B7: @A big ship from the sky[BREAK]took Mom and Dad away.[BREAK]
+1B8: @I like it without the[BREAK]grown-ups around.[BREAK][PAUSE]@Sure I do. Sob, sob...[BREAK]
+1B9: @Please hold me![BREAK]
+1BA: @Hold me, too![BREAK]
+1BB: @Hold me![BREAK]
+1BC: @Please bring back our Mom[BREAK]and Dad. Please, I beg you.[BREAK]
+1BD: @Oh, yes. My name is Tom[BREAK]Garrickson.[BREAK][PAUSE]@I like to introduce myself.[BREAK]It's my hobby.[BREAK]
+1BE: @Mom told me this baby has[BREAK]mystic power.[BREAK]
+1C0: @Goo gaa...[BREAK]
+1C1: @Yes, even though my body is[BREAK]that of a baby,[BREAK][PAUSE]@like you, I possess psychic[BREAK]abilities.[BREAK][PAUSE]@I know the power of[BREAK]Teleportation.[BREAK][PAUSE]@Use this power to return to[BREAK]a place you've been to.[BREAK][PAUSE]@(The baby taught them his[BREAK]power of Teleportation)[BREAK]
+1C6: @I heard my Dad's voice[BREAK]coming from the mountains.[BREAK][PAUSE]@But the mountains are[BREAK]beyond the town of Ellay.[BREAK][PAUSE]@It's so far away I can't[BREAK]make that journey.[BREAK]
+1C7: @Wait a minute... You can't[BREAK]carry it, so you can't have[BREAK]it.[BREAK]
+1C8: @Time has passed, you are[BREAK]more experienced and[BREAK][PAUSE]@hopefully a little wiser,[BREAK]but you are still just a[BREAK]kid.[BREAK]
+1C9: @You must watch out around[BREAK]here. Hee....[BREAK]
+1CA: @The B.B. Gang members are[BREAK]really terrible...[BREAK]
+1CB: @We call Bla-Bla Gang[BREAK]members, B.B. Gangs for[BREAK]short.[BREAK]
+1CC: @Hey you! You are not a[BREAK]Bla-Bla, are you?[BREAK]
+1CD: @The black clouds that hang[BREAK]over the mountains...[BREAK][PAUSE]@They're making all the[BREAK]towns-people crazy.[BREAK]
+1CE: @Hey, you two there.[BREAK]Sweethearts, huh!?[BREAK]
+1CF: @Love and peace, yeah![BREAK]
+1D0: @Love burns deep in your[BREAK]heart, right?[BREAK]
+1D1: @I've got a Ticket to the[BREAK]Live-Show.[BREAK][PAUSE]@You know the Store is all[BREAK]sold out.[BREAK][PAUSE]@But I could part with this[BREAK]one for only $[03 1E]?[BREAK]
+1D2: @Here it is! No, don't go to[BREAK]the Store now.[BREAK]
+1D3: @Stingy kids...[BREAK]
+1D4: @It's a secret... Promise[BREAK]not to say that I told you?[BREAK]
+1D5: @The Bla-Bla Boss, [03 13]'s[BREAK]real name is...[BREAK][PAUSE]@[03 13] Junior, the 3rd. Ha.[BREAK][PAUSE]@But, it's only a rumor,[BREAK]though.[BREAK]
+1D6: @You'll be the one who[BREAK]regrets it for sure.[BREAK]
+1D7: @Don't peek in the back[BREAK]room. You'll catch it for[BREAK]sure.[BREAK]
+1D9: @Wow, you're so cute. Can I[BREAK]buy you a drink?[BREAK]
+1DA: @You afraid of the cops?[BREAK]Come on![BREAK]
+1DB: @No more drinks on my bill.[BREAK]
+1DC: @Now you know you did a bad[BREAK]thing?[BREAK]
+1DD: @If you promise you won't do[BREAK]it again, you can go home.[BREAK][PAUSE]@You leave that dangerous[BREAK]weapon here though.[BREAK]
+1DE: @Sorry, you must stay[BREAK]another night and cool your[BREAK]jets.[BREAK]
+1DF: @Hee hee hee... I finally[BREAK]got a [03 1D]![BREAK][PAUSE]@Wanna buy it for only[BREAK]$[03 1E]?[BREAK]
+1E0: @Not enough money. Boo hoo[BREAK]hoo. Ha, ha, ha...[BREAK]
+1E1: @[03 13]'s parents were[BREAK]killed by mountain[BREAK]creatures.[BREAK][PAUSE]@Before that, he was a[BREAK]gentle kid.[BREAK]
+1E2: @I wish [03 13] would go back[BREAK]to the way he was.[BREAK]
+1E3: @You want to sing too?[BREAK]
+1E4: @Then go ahead and jam,[BREAK]dudes![BREAK]
+1E5: @You're shy![BREAK]
+1E7: @[03 12] girl!! Well, I saw[BREAK]your name on your hat.[BREAK]
+1E8: @The girl was so cute.[BREAK]
+1E9: @Thank you for your nice[BREAK]song.[BREAK][PAUSE]@By the way, you guys beat[BREAK]up on my friends.[BREAK]
+1EA: @I'll smash you![BREAK]
+1EB: @I know you did it![BREAK]
+1EC: @Aha ha ha... You are quite[BREAK]a guy.[BREAK][PAUSE]@Your name is [03 10]?[BREAK][PAUSE]@Let's call it a draw[BREAK]then... Umm...[BREAK][PAUSE]@I seek vengeance for my[BREAK]parents. To the mountains!![BREAK]
+1EE: @[03 10], please accept my[BREAK]help.[BREAK]
+1EF: @[03 3E] USEd the Telephone[BREAK]Card.[BREAK]
+1F0: @I'm sure we'll make a good[BREAK]team. Let's get going![BREAK]
+1F3: @Please... I'll be a great[BREAK]help to you.[BREAK]
+1F4: @Hello... It's Dad.[BREAK][PAUSE]@I really don't want to butt[BREAK]in now, but...[BREAK][PAUSE]@What are you waiting for!??[BREAK][PAUSE]@Push the 'A' button at[BREAK]once![BREAK]
+1F5: @You there, the one with the[BREAK]glasses...[BREAK][PAUSE]@You're not so good at[BREAK]fighting, are you?[BREAK][PAUSE]@Rest here while I borrow[BREAK]your Goods. OK?[BREAK]
+1F7: @Brute strength is not[BREAK]enough to beat them.[BREAK][PAUSE]@I know now that peace can[BREAK]be brought back to us.[BREAK][PAUSE]@I believe.[BREAK]
+1F8: @([03 13]) Why are you two[BREAK]blushing?[BREAK][PAUSE]@Let's hurry up and get out[BREAK]of here![BREAK]
+1F9: @This is my dressing room,[BREAK]please get out!![BREAK]
+1FA: @I am [03 11]'s father.[BREAK][PAUSE]@I think [03 10]'s Dad asked,[BREAK][PAUSE]@but you told him your name?[BREAK]
+1FB: @OK, that's fine.[BREAK][PAUSE]@Please look after [03 11].[BREAK]He is a real weakling...[BREAK]
+1FC: @Let me register your name[BREAK]once more.[BREAK]
+1FD: @To the Harbor before Mt.[BREAK]Itoi.[BREAK][PAUSE]@I mean it.[BREAK]
+1FE: @Have you ever tasted[BREAK]Strawberry Tofu?[BREAK]
+1FF: @If you find some, buy some[BREAK]for me, please.[BREAK][PAUSE]@I'll trade something nice[BREAK]in return.[BREAK]
+200: @No way to buy things like[BREAK]that in this place.[BREAK]
+201: @Oh! This is Strawberry[BREAK]Tofu! Thank you![BREAK][PAUSE]@Here's something nice for[BREAK]you in return.[BREAK]
+204: @You ever get hurt, come to[BREAK]my place.[BREAK][PAUSE]@I have food, medicine, and[BREAK]a bed you can use.[BREAK]
+206: @Hey! [03 11]!...[BREAK][PAUSE]@Now is the time you must[BREAK]fight for yourself.[BREAK]
+207: @Come on, children, what do[BREAK]you need?[BREAK]
+208: @MY NAME IS EVE.[BREAK][PAUSE]@I HAVE BEEN[BREAK][PAUSE]@WAITING FOR YOU.[BREAK][PAUSE]@MY CREATOR WAS[BREAK][PAUSE]@GEORGE...[BREAK][PAUSE]@HE WAS TAKEN TO[BREAK][PAUSE]@THE END OF THE[BREAK][PAUSE]@UNIVERSE...[BREAK][PAUSE]@THEN BROUGHT BACK[BREAK][PAUSE]@LATER.[BREAK][PAUSE]@I AM HERE TO[BREAK][PAUSE]@PROTECT YOU.[BREAK][PAUSE]@THAT IS MY PURPOSE.[BREAK]
+20D: @Those bags must weigh heavy[BREAK]on your shoulders.[BREAK]
+20E: @[03 10]! [03 10]!..[BREAK][PAUSE]@You seem to be worn out[BREAK]from fighting. One more[BREAK]time?[BREAK]
+20F: @With his strength[BREAK]regained...[BREAK][PAUSE]@[03 10] returned once more[BREAK]to the fighting scene.[BREAK][PAUSE]@Do your best, [03 10]![BREAK]
+210: @[03 10] realized that it had[BREAK]only been a bad dream.[BREAK][PAUSE]@Do your best, [03 10]![BREAK]
+211: @To whom?[BREAK]
+212: @Your load is too[BREAK]heavy. Hand it to[BREAK]someone else?[BREAK]
+213: @Please come again to pick[BREAK]up the rest of the Goods.[BREAK]
+214: @Are you [03 10]'s friend?[BREAK][PAUSE]@I see... But I can't give[BREAK]you [03 10]'s Goods.[BREAK]
+215: @Did that weakling [03 11][BREAK]run away from you?[BREAK]
+216: @Welcome to Podunk[BREAK]
+217: @City Zoo Superintendent's[BREAK]Office[BREAK]
+218: @Ocean View Tourists Welcome[BREAK]
+219: @There is no one here by[BREAK]that description, but...[BREAK]
+21A: @When placed in the[BREAK]fountain,[BREAK][PAUSE]@the Red Weed became Magic[BREAK]Herb.[BREAK]
+21B: @Where do you think you can[BREAK]find such a man![BREAK]
+21C: @This is [03 1D],[BREAK]right? Thank you. It's a[BREAK]big help.[BREAK]
+21D: @Now entering the Mislay[BREAK]Triangle. Watch out![BREAK]
+21E: @Someone lost his Dentures[BREAK]right under the sign![BREAK]
+21F: @I see... You don't[BREAK]feel so well.[BREAK]Wait...[BREAK]
+220: @Please come to my lab.[BREAK]
+222: @The phenomenon has stopped.[BREAK]For the moment...[BREAK]
+223: @Here, let me show you how.[BREAK]Just take this switch[BREAK]and...[BREAK][PAUSE]@Oh no! I pushed it by[BREAK]mistake![BREAK]
+224: @I'll cook [03 15].[BREAK][PAUSE]@Eat your dinner, and rest[BREAK]for the night.[BREAK]
+228: @Oh, what can I do? What[BREAK]should I do?[BREAK][PAUSE]@Where can I go? Who can I[BREAK]see?[BREAK][PAUSE]@What should I do? What[BREAK]should I do?[BREAK][PAUSE]@My little Pippi is gone.[BREAK][PAUSE]@If you're going to[BREAK]Podunk...[BREAK][PAUSE]@Please tell the Mayor.[BREAK][PAUSE]@Oh me, oh my![BREAK]
+229: @Which one?[BREAK]
+22A: @I'll give you $[03 1E] for[BREAK][03 1D].[BREAK][PAUSE]@Is that alright?[BREAK]
+22B: @Finding the entry in[BREAK]Great-Grand Father's Diary,[BREAK][PAUSE]@[03 3E] read out loud...[BREAK][PAUSE]@The forgotten one of the[BREAK]ship that sails the cosmos.[BREAK]
+22E: @I know you're lying. I can[BREAK]see right through you.[BREAK]
+22F: @(A dull roar begins to rise[BREAK]from the crowd)[BREAK][PAUSE]@We paid to see a trio![BREAK]There aren't three[BREAK][PAUSE]@performers here! Grumble[BREAK]grumble...[BREAK]
+230: @Which one would you like me[BREAK]to keep?[BREAK]
+232: @The Dragon was in a deep,[BREAK]deep, sleep.[BREAK]
+233= @([03 3E] looked over the[BREAK]sheet music.)[BREAK]
+234: @What can I do for you?[BREAK]
+236: @Yes, I will keep[BREAK][03 1D] with[BREAK]utmost care.[BREAK][PAUSE]@Anything else you[BREAK]want me to keep?[BREAK]
+237: @See you later, and[BREAK]brother... You take care![BREAK]
+238: @You want to take[BREAK][03 1D]?[BREAK][PAUSE]@OK! Anything else[BREAK]you'd like to take[BREAK]with you?[BREAK]
+239: @There was a rock-slide near[BREAK]Union Station.[BREAK][PAUSE]@The train can't get through[BREAK]until it has been removed.[BREAK]
+23A: @You mean [03 1D]?[BREAK]
+23B: @I am afraid you can't carry[BREAK]anything more.[BREAK]
+23D: @Oh? You don't seem to have[BREAK]enough money.[BREAK]
+23E: @Oh? You seem to have too[BREAK]much to carry.[BREAK]
+23F: @You don't have enough[BREAK]money. Come back when you[BREAK]do.[BREAK]
+240: @Good bye! Be careful.[BREAK]
+242: @You can't carry anything[BREAK]more. See you later...[BREAK]
+243: @Here is your medicine.[BREAK]
+244: @Hope you sleep well.[BREAK]
+246: @How much would you like to[BREAK]withdraw?[BREAK]
+247: @How much would you like to[BREAK]deposit?[BREAK]
+248: @Now, let's go back to town.[BREAK]
+249: @Sorry, but I am afraid you[BREAK]can't carry all of them.[BREAK]
+24A: @You can't carry it? What a[BREAK]shame![BREAK]
+24B: @If you can't carry it, come[BREAK]back some other time.[BREAK]
+24D: @Which flightplan would you[BREAK]like?[BREAK]
+250: @I can't talk very well[BREAK]without my Dentures.[BREAK]
+251: @No, that's not quite[BREAK]enough.[BREAK]
+258: @Having a tough time? I'm so[BREAK]worried.[BREAK]
+259: @Good luck![BREAK]
+25A: @Who's the boss? I'll teach[BREAK]him a lesson![BREAK]
+25B: @The Bla-Bla Gang members[BREAK]are doing just fine.[BREAK]
+25D: @Don't try to make me mad.[BREAK]
+25E: @[03 3E] picked up the Pass.[BREAK]
+25F: @Hmm... You don't have[BREAK]enough money.[BREAK]
+260: @Let's see... It seems that[BREAK]your load is too heavy.[BREAK]
+261: @I am Able, the Doctor's[BREAK]assistant.[BREAK][PAUSE]@I too would like to taste[BREAK]Strawberry Tofu.[BREAK]
+262: @Thank you, It looks so[BREAK]good![BREAK][PAUSE]@I'll share some important[BREAK]information.[BREAK][PAUSE]@Near the summit of Mount[BREAK]Itoi...[BREAK][PAUSE]@Deep in the lake, there[BREAK]lies a fantastic robot.[BREAK][PAUSE]@I think it still works.[BREAK]
+263: @I look just like Able, but[BREAK]I am Baker.[BREAK][PAUSE]@I also want to try[BREAK]Strawberry Tofu.[BREAK]
+264: @Oh! I'm so happy. Take[BREAK]these Swear Words with you.[BREAK]
+265:   LifeUp    Sleep
+266: @Load is too heavy? Remember[BREAK]to come back and get it.[BREAK]
+267: @You came to get the Big[BREAK]Bag? My gift to you.[BREAK]
+268: @I give you the Big Bag. A[BREAK]gift for you.[BREAK]
+269: @It's not that big of a[BREAK]problem.[BREAK][PAUSE]@My wife is a bigger[BREAK]problem.[BREAK][PAUSE]@She doesn't get out of bed[BREAK][PAUSE]@until after noon each day.[BREAK][PAUSE]@She won't even pack me a[BREAK]brown bag lunch![BREAK][PAUSE]@Isn't that just horrible.[BREAK]
+26A: @Oh! no! [03 12] has fainted![BREAK]
+26B: @Thank you for being so[BREAK]nice. My gratitude...[BREAK][PAUSE]@I'll be wagering on your[BREAK]success.[BREAK]
+26C: @I am Laura.[BREAK]
+270: @What a surprise! Our hero[BREAK][03 10] returning alone![BREAK][PAUSE]@Won't you stop and rest for[BREAK]a while?[BREAK]
+271: @Little girl! This is no[BREAK]place for a child like you.[BREAK]
+273: @Hello, [03 16]! How are you[BREAK]doing?[BREAK]
+274: @Good morning! Did you have[BREAK]a good night's rest?[BREAK]
+275: @Please come again. Promise[BREAK]me you'll come again![BREAK]
+276: @Good morning![BREAK]
+277: @Most monkeys here will lie[BREAK]to you. Beware![BREAK]
+278: @Huh what? Do I look like a[BREAK]monkey?[BREAK]
+279: @...I'm really a raccoon[BREAK]pretending to be a monkey.[BREAK]
+27A: @You have good eyesight.[BREAK]Hats off to you...[BREAK]
+27B: @Cool down dude... Are you[BREAK]so serious all the time?[BREAK]
+27C: @Well man... It's like you[BREAK]don't know when to quit.[BREAK][PAUSE]@Take a rest bud...[BREAK]
+27D: @Good to hear it. It's just[BREAK]a game![BREAK]
+27E: @You caught up with me. I'll[BREAK]admit that's something.[BREAK][PAUSE]@Here I'll give you[BREAK]something nice.[BREAK]
+27F: @Turn right, then left, to[BREAK]find something nice.[BREAK]
+280: @It's so quiet here, but too[BREAK]quiet for me, I think.[BREAK]
+281: @Just walk straight! Find[BREAK]truth at the end of the[BREAK]path.[BREAK]
+282: @I am a lady... Don't talk[BREAK]to me so casually.[BREAK]
+283: @The truth is... I am a man.[BREAK]
+285: @La la la, la la ... Never[BREAK]mind, this song is not[BREAK]yours.[BREAK]
+286: @How long did it take you to[BREAK]get here?[BREAK]
+287: @I've got a good story to[BREAK]tell you. Want to hear it?[BREAK]
+288: @Well... You should be nice[BREAK]to friends.[BREAK][PAUSE]@That's all I've got to say.[BREAK]
+289: @Have you no intellectual[BREAK]ambitions?[BREAK]
+28A: @Don't go any farther[BREAK]inside![BREAK]
+28B: @I don't trust these[BREAK]monkeys. They're all liars.[BREAK][PAUSE]@By the way, go right, left,[BREAK]left and right.[BREAK]
+28C: @Retreat! And if you don't[BREAK]want to...[BREAK][PAUSE]@Go back![BREAK][PAUSE]@Oh, never mind. Go forward![BREAK]
+28D: @In the town by the sea,[BREAK]you'll meet a new friend.[BREAK]
+28E: @I am a quiet monkey.[BREAK][PAUSE]@I don't talk much.[BREAK][PAUSE]@you see...[BREAK][PAUSE]@............[BREAK]
+28F: @Oh [03 12] baby, Hubba[BREAK]hubba, what a dish.[BREAK]
+290: @Don't believe that all[BREAK]monkeys are liars.[BREAK][PAUSE]@That's nothing but a lie.[BREAK]
+291: @I'm the boss monkey.[BREAK][PAUSE]@I'm really annoyed that the[BREAK]others tell so many lies.[BREAK][PAUSE]@Go straight ahead, You'll[BREAK]find an exit to your right.[BREAK]
+292: @A big mistake... I really[BREAK]shouldn't have come here.[BREAK]
+293: @Help me![BREAK]
+294: @Telephone! [03 10], please[BREAK]get it![BREAK]
+295: @I am Abbott, not the Town[BREAK]Mayor, but his assistant.[BREAK][PAUSE]@Mr. Mayor is over there.[BREAK]
+296: @I'll share the secret with[BREAK]you later.[BREAK]
+297: @You come to stay the night[BREAK]again?[BREAK]
+298: @Oh, traveller![BREAK]
+299: @The ghost house is not a[BREAK]place for slaying monsters.[BREAK][PAUSE]@There is a... melody,[BREAK]hee-hee, a haunting melody.[BREAK][PAUSE]@Hee-hee-hee.[BREAK]
+29B: @I believe that [03 12] may[BREAK]still be found somewhere.[BREAK]
+29C: @You're under age. I have to[BREAK]take you in to[BREAK]headquarters.[BREAK]
+29F: @I heard you stepped on the[BREAK]landmine.[BREAK][PAUSE]@I stepped in dog crap once[BREAK]myself.[BREAK][PAUSE]@Tell you some-thing else[BREAK]kid...[BREAK][PAUSE]@I didn't like it very much[BREAK]either![BREAK]
+2A0: @I heard that you stepped in[BREAK]dog crap in Yucca?[BREAK][PAUSE]@That wasn't very cool[BREAK]buddy.[BREAK]
+2A1: @"Certificate"[BREAK][PAUSE]@[03 14][BREAK][PAUSE]@We acknowledge the fact[BREAK]that you did step on the[BREAK]mine[BREAK][PAUSE]@in the Yucca Desert.[BREAK][PAUSE]@Keep this place to[BREAK]yourself, please.[BREAK][PAUSE]@signed... Shigesato Itoi.[BREAK]
+2A2: @Had a good sleep? Have a[BREAK]nice trip![BREAK]
+2A3: @Oh! not visiting a patient?[BREAK][PAUSE]@If you are the patient,[BREAK]please go to the back room.[BREAK]
+2A4: @Sorry, no patient here by[BREAK]that name.[BREAK]
+2A5: @This year's flu is go bad.[BREAK]I lost so much weight.[BREAK]
+2A6: @I don't have a cold. Cough,[BREAK]cough, hack.[BREAK][PAUSE]@I'm just talking to myself.[BREAK]Cough, hack hack.[BREAK]
+2A7: @Whenever you get tired,[BREAK]just drop by our Inn.[BREAK]
+2A8: @Hi [03 16], I'll catch you[BREAK]later,[BREAK][PAUSE]@I'm a little busy right[BREAK]now.[BREAK]
+2A9: @A restaurant, rant, rant,[BREAK]rant... Happy restaurant,[BREAK][PAUSE]@rant, rant, rant... Are you[BREAK]happy?[BREAK]
+2AA: @All restaurant owners love[BREAK]musicals![BREAK]
+2AB: @I think [03 15] is[BREAK]delicious, too.[BREAK]
+2AC: @The Hotel in this town[BREAK]isn't any better than the[BREAK][PAUSE]@one in Podunk, and yet it[BREAK]is so expensive...[BREAK]
+2AD: @The room rate at this Hotel[BREAK]is so inexpensive...[BREAK][PAUSE]@And that's not where it[BREAK]stops being cheap either.[BREAK]
+2AE: @Big rocks block the[BREAK]railroad. The train cannot[BREAK]pass.[BREAK]
+2AF: @You can converse with[BREAK]animals.[BREAK][PAUSE]@Tell you a secret. Why[BREAK]don't you CHECK me out?[BREAK][PAUSE]@Bow wow![BREAK]
+2B0: @You don't have enough[BREAK]money. Sorry, come again.[BREAK]
+2B1: @Can I help you? Please use[BREAK]this menu.[BREAK]
+2B2: @Thank you very much. One[BREAK][03 1D] to go, please![BREAK]
+2B5: @He may not come again...[BREAK]
+2B6: @Hope you enjoy yourself[BREAK]here.[BREAK]
+2B7: @Hey, waiter... I'm still[BREAK]waiting for some service.[BREAK]
+2B8: @I want to try [03 15].[BREAK]
+2BB: @I'd like to stop the[BREAK]zombies evil ways, but...[BREAK][PAUSE]@They do not listen to me,[BREAK]or won't even talk to me...[BREAK][PAUSE]@Now I am too scared to[BREAK]leave this place.[BREAK]
+2BC: @It's me Pippi! We meet once[BREAK]more [03 16]![BREAK][PAUSE]@Don't say anything, but I[BREAK]didn't tell my Mom I came[BREAK]here.[BREAK]
+2BD: @My! You are that snot-nosed[BREAK][03 16][BREAK][PAUSE]@who sat next to me in[BREAK]kindergarten![BREAK]
+2BE: @It's cash, then carry[BREAK]'round here boy...[BREAK][PAUSE]@It's not that I don't trust[BREAK]you, but...[BREAK]
+2BF: @You seem to have quite an[BREAK]appetite.[BREAK]
+2C1: @The trains have stopped.[BREAK]The track was ruined.[BREAK][PAUSE]@It's the end of the world,[BREAK]and you just ask questions.[BREAK][PAUSE]@Stop asking so many[BREAK]questions or I'll start to[BREAK]cry.[BREAK]
+2C2: @Don't stop... Keep on[BREAK]walking![BREAK]
+2C3: @You look like you've been[BREAK]through a lot.[BREAK][PAUSE]@Take your time, think about[BREAK]what you've done.[BREAK]
+2C4: @I've heard about your[BREAK]wonderful adventures.[BREAK][PAUSE]@You are so brave, aren't[BREAK]you?[BREAK]
+2C5: @The Canary Village is[BREAK]northwest from here.[BREAK][PAUSE]@It's a nice place to visit[BREAK]and admission is free![BREAK]
+2C6: @The receptionist at City[BREAK]Hall is so gorgeous.[BREAK]
+2C7: @Hey [03 10], how's your[BREAK]asthma?[BREAK][PAUSE]@Mine has gotten better,[BREAK][PAUSE]@but car exhausts still sets[BREAK]it off.[BREAK]
+2C8: @I told my kid to study,[BREAK]then play Nintendo games.[BREAK][PAUSE]@Those are the rules around[BREAK]my house![BREAK]
+2C9: @You look so happy all of[BREAK]the time![BREAK]
+2CA: @Duncan Enterprises plans to[BREAK]build a strip-joint here.[BREAK][PAUSE]@No one in town likes the[BREAK]idea of that at all![BREAK]
+2CB: @I'd like to be a doctor,[BREAK]and help sick people...[BREAK][PAUSE]@and make lots of money[BREAK]doing it.[BREAK]
+2CC: @Really? This is a[BREAK]respectable survey...[BREAK]
+2CD: @Get to school! You are a[BREAK]school boy, aren't you?[BREAK]
+2CE: @How can we get the big[BREAK]rocks off the railroad[BREAK]tracks?[BREAK][PAUSE]@I'll bet the Mayor leaves[BREAK]them there 'til election[BREAK]time.[BREAK]
+2CF: @I've heard that in Duncan's[BREAK]Factory up north,[BREAK][PAUSE]@they've started building[BREAK]huge rockets.[BREAK]
+2D0: @Don't take me for an[BREAK]ordinary man.[BREAK][PAUSE]@Although I am an ordinary[BREAK]man.[BREAK]
+2D1: @I think... I think...[BREAK][PAUSE]@The rockslide on the[BREAK]railroad tracks...[BREAK][PAUSE]@Could be blown up with a[BREAK]Duncan Factory Rocket.[BREAK]
+2D2: @My husband is an important[BREAK]man at Twinkle School.[BREAK][PAUSE]@He never eats lunch.[BREAK]
+2D3: @Have you been to Sweet's[BREAK]Little Factory?[BREAK]
+2D4: @I've heard many scary[BREAK]monsters lurk outside town.[BREAK][PAUSE]@I'm so afraid that they'll[BREAK]take my money away.[BREAK]
+2D5: @Laa, la laaa.... Dandelion[BREAK]seeds fly up to the sky,[BREAK]laa, la laaa...[BREAK][PAUSE]@I love music most of all.[BREAK]
+2D6: @The janitor has the key to[BREAK]the roof.[BREAK][PAUSE]@But he wouldn't give it to[BREAK]me.[BREAK]
+2D7: @The old man on the mountain[BREAK]is so generous...[BREAK][PAUSE]@He'll give you as much as[BREAK]you can possibly carry.[BREAK]
+2D8: @I remember walking through[BREAK]the tunnel when I was[BREAK]young.[BREAK][PAUSE]@I went to see what was on[BREAK]the other side.[BREAK]
+2D9: @This is a residential area,[BREAK]please keep quiet.[BREAK]
+2DA: @Have you ever thrown food[BREAK]out into the field?[BREAK][PAUSE]@Well, it's a game, but it[BREAK]is pretty wasteful.[BREAK]
+2DB: @Gasp!! You startled me.[BREAK][PAUSE]@For college credit I study[BREAK]indoor architecture.[BREAK][PAUSE]@That's the whole truth, and[BREAK]nothing but the truth!![BREAK]
+2DC: @I wish that I had a[BREAK]bicycle.[BREAK]
+2DD: @You thought I was going to[BREAK]beg for food, didn't you?[BREAK][PAUSE]@I wouldn't do that, even[BREAK]though I am ever so hungry.[BREAK]
+2DE: @I love life in the city![BREAK][PAUSE]@I look so great in cute[BREAK]dresses![BREAK]
+2DF: @I don't believe in Psychic[BREAK]Powers.[BREAK]
+2E0: @I am a man whose existence[BREAK]does not matter.[BREAK][PAUSE]@My importance is so small,[BREAK][PAUSE]@that I may not be missed[BREAK]should I disappear.[BREAK]
+2E1: @I love this town! I[BREAK]wouldn't be caught dead in[BREAK][PAUSE]@Spookane! Ha ha![BREAK]
+2E2: @Would you like to make a[BREAK]donation to my charitable[BREAK]fund?[BREAK]
+2E3: @The store will buy good[BREAK]medicine for good money.[BREAK]
+2E4: @I'm the jolly postman, laa[BREAK]laaa, la la.[BREAK][PAUSE]@Have you heard the[BREAK]Rosemarys new address?[BREAK][PAUSE]@La la la laaa.[BREAK]
+2E5: @Tell the postman who seeks[BREAK]the forwarding address,[BREAK][PAUSE]@that the Rosemarys have[BREAK]moved far away.[BREAK][PAUSE]@La la la laaa.[BREAK]
+2E6: @I don't like the little[BREAK]Rosemary girl![BREAK]
+2E7: @The streets are filled with[BREAK]monsters,[BREAK][PAUSE]@the people have run away.[BREAK]
+2E8: @What do you want?[BREAK]
+2E9: @I am a clairvoyant still in[BREAK]training.[BREAK][PAUSE]@However this much I can[BREAK]see...[BREAK][PAUSE]@You shall return again to[BREAK]Union Station.[BREAK][PAUSE]@Although I'm not completely[BREAK]sure.[BREAK]
+2EA: @[03 12]'s house is a[BREAK]chateau, not a mansion.[BREAK][PAUSE]@But, I'll bet you already[BREAK]knew that.[BREAK]
+2EB: @There is a chateau in the[BREAK]mountains to the east.[BREAK][PAUSE]@Cough cough cough cough...[BREAK]
+2EC: @You kids are crazy. Running[BREAK]around with just T-shirts[BREAK]on.[BREAK][PAUSE]@Cough cough cough cough...[BREAK]
+2ED: @Please say hello to the[BREAK]camel's bones in Yucca[BREAK]Desert.[BREAK][PAUSE]@I knew that camel once upon[BREAK]a time.[BREAK]
+2EE: @Small wounds can be treated[BREAK]here,[BREAK][PAUSE]@but real sickness must be[BREAK]treated in the hospital.[BREAK]
+2EF: @I think [03 11] will grow up[BREAK]and be a computer engineer.[BREAK]
+2F0: @Keep quiet in the library![BREAK][PAUSE]@Ahh--choo!![BREAK]
+2F1: @You think I'm the world's[BREAK]greatest fisherman?[BREAK][PAUSE]@Well, not quite that great.[BREAK]But, if you've a moment,[BREAK][PAUSE]@let me tell you some of my[BREAK]fishing stories.[BREAK]
+2F2: @You're in the way, kid![BREAK]
+2F3: @Hey![BREAK]
+2F4: @I may have low HP, but I'm[BREAK]gonna do my best![BREAK]
+2F5: @If I fight with you....[BREAK][PAUSE]@I will surely be a loser.[BREAK]
+2F6: @I am a strong man. That's[BREAK]what I say. I insist this.[BREAK]
+2F7: @You are no match for[BREAK][03 13].[BREAK][PAUSE]@He could beat you up with[BREAK]his pinkie.[BREAK]
+2F8: @Did you read the sign?[BREAK]
+2F9: @While walking in the[BREAK]desert, I saw a cactus with[BREAK]a face,[BREAK][PAUSE]@then I ran for the hills[BREAK]screaming as loud as I[BREAK]could.[BREAK]
+2FA: @When you talk to a[BREAK]fisherman, you can never[BREAK]get away.[BREAK]
+2FB: @Any first grader can do a[BREAK]cartwheel,[BREAK][PAUSE]@don't you think?[BREAK]
+2FC: @The telescopes?[BREAK][PAUSE]@Take this elevator to the[BREAK]top of Look-Out Tower.[BREAK]
+2FD: @I once saw smoke rising[BREAK]from one of the islands.[BREAK][PAUSE]@I wondered if anybody lived[BREAK]there.[BREAK][PAUSE]@I should have looked[BREAK]through that telescope.[BREAK]
+2FE: @I can't do a cartwheel.[BREAK]
+2FF: @I still don't know how to[BREAK]carry over in subtraction.[BREAK]
+300: @I heard Strawberry Tofu is[BREAK]popular in big cities.[BREAK][PAUSE]@I'd like to taste some.[BREAK]
+301: @I am hungry. Let's do[BREAK]lunch.[BREAK]
+302: @Don't take me for an[BREAK]ordinary man.[BREAK][PAUSE]@Those are Dad's favorite[BREAK]words.[BREAK]
+303: @You are late, aren't you!?[BREAK]
+304: @Did you see a strange man[BREAK]in the lab?[BREAK][PAUSE]@Well... I saw him.[BREAK]
+305: @Have you played Super Mario[BREAK]Bros.7?[BREAK][PAUSE]@I'm still playing Super[BREAK]Mario Bros.3.[BREAK][PAUSE]@It's been quite a challenge[BREAK]for me.[BREAK]
+306: @Welcome! What can I sell[BREAK]you?[BREAK]
+307: @Sorry, that item is out of[BREAK]stock.[BREAK]
+308: @Don't need that, do you?[BREAK]Come see us when you do.[BREAK]
+309: @Thank you very much. Please[BREAK]visit us again.[BREAK]
+30A: @Are you sure you don't need[BREAK]that? Well, come again.[BREAK]
+30B: @[03 1B], glad to see[BREAK]you are fine now. See us[BREAK]again![BREAK]
+30C: @You would leave your best[BREAK]friend on their deathbed?[BREAK]
+30D: @Well well, I'll[BREAK]treat each of you[BREAK]for [03 1E] each.[BREAK]
+30E: @You really don't need[BREAK]treatment? Oh, well...[BREAK]
+30F: @I see everything with you[BREAK]is fine.[BREAK]
+310: @Well, you are fine once[BREAK]again.[BREAK]
+312: @Believe it or not,[BREAK]I am a Healer. What[BREAK]do you want?[BREAK]
+313: @OK, do what you want to.[BREAK]
+314: @Give me $[03 1E] for[BREAK]that.[BREAK]
+315: @Welcome! $[03 1E] for a[BREAK]night. Care to stay?[BREAK]
+316: @Sorry to hear that. Please[BREAK]visit us again.[BREAK]
+317: @Sleep tight... and don't[BREAK]let the bed bugs bite.[BREAK]
+318: @Good morning! Please come[BREAK]back and see us again.[BREAK]
+319: @They just brought[BREAK][03 1B] here,[BREAK]still unconscious.[BREAK][PAUSE]@Medical treatment[BREAK]for those injuries[BREAK]totals $[03 1E].[BREAK]
+31A: @Who are you here to[BREAK]visit?[BREAK]
+31C: @Well, Dad isn't home and I[BREAK]don't care about money.[BREAK][PAUSE]@So if you need a place to[BREAK]stay,[BREAK][PAUSE]@feel free to stay here[BREAK]tonight.[BREAK]
+31D: @Good morning! Please come[BREAK]back again someday.[BREAK][PAUSE]@If you do, I may not get[BREAK]quite so lonely here.[BREAK]
+31E: @Why aren't you going to[BREAK]spend the night here?[BREAK][PAUSE]@Dad may not be home, but[BREAK]it's alright, trust me.[BREAK]
+31F: @Tickets please, you must[BREAK]have a Ticket to get in.[BREAK]
+320: @However... Nothing was[BREAK]there.[BREAK]
+322:   Leave     Take out
+323: @You have nothing.[BREAK]
+324: @You haven't left anything[BREAK]with me.[BREAK]
+325: @Just a moment...[BREAK][PAUSE]@The closet is full. I can't[BREAK]keep any more for you now.[BREAK]
+326: @Can I help you?[BREAK]
+327: @Your balance is[BREAK]insufficient.[BREAK]
+329: @There isn't enough money.[BREAK]
+32A: @I'm sorry,[BREAK][PAUSE]@the transaction you have[BREAK]requested exceeds your[BREAK]limit.[BREAK]
+32B: @Thank you very much.[BREAK]
+32C: @Inside the doll, [03 3E][BREAK]spotted an old music box.[BREAK][PAUSE]@As the music box was wound[BREAK]up...[BREAK][PAUSE]@A melody began to play.[BREAK]
+32D: @?[BREAK]
+32E: @Thank you.[BREAK]
+32F: @I have a fantastic source[BREAK]for weapons.[BREAK][PAUSE]@Check back again with me[BREAK]later...[BREAK][PAUSE]@I just may get a really[BREAK]awesome weapon or two.[BREAK]
+331: @[03 16] won the battle.[BREAK]
+332:   Withdraw  Deposit
+333= @CURRENT BALANCE: $[03 19][DOUBLEZERO][BREAK]
+334: @The door is locked.[BREAK]
+335: @That Key does not fit this[BREAK]lock.[BREAK]
+336: @[03 16] unlocked the door[BREAK]and went inside.[BREAK]
+337:   Yes       No
+338:   Continue  Rest
+339: @[03 3E] grabbed the[BREAK]telephone.[BREAK]
+33A: @I'm sorry, but you just[BREAK]don't have enough money.[BREAK]
+33B: @Oh no sir, you do not have[BREAK]that much money.[BREAK]
+33C: @Sir, you can't carry more[BREAK]than what you now have.[BREAK][PAUSE]@At least, I don't think you[BREAK]should.[BREAK]
+33D: @There you have it! I've[BREAK]fixed it like a true[BREAK]expert.[BREAK]
+33E: @Sorry, but I can't buy[BREAK][03 1D] from you.[BREAK]
+33F: @Overjoyed with her reunion,[BREAK]Laura began singing.[BREAK]
+340: @[03 16] remembered the tune.[BREAK]
+341: @This canary is singing.[BREAK]
+342: @The monkey stole the Zoo[BREAK]Key.[BREAK]
+343: @The robot appeared old and[BREAK]rusty.[BREAK]
+344: @Feeling [03 10]'s presence,[BREAK]the robot came back to[BREAK]life.[BREAK]
+345: @[03 1E] for [03 1B].[BREAK]
+346: @Do your best.[BREAK]
+348: @Your strength has revived[BREAK]by touching[BREAK][PAUSE]@the fountain's mysterious[BREAK]water.[BREAK]
+34A: @Oh my, little Pippi! You're[BREAK]back and safe![BREAK][PAUSE]@Thank you for finding her,[BREAK][03 10]![BREAK][PAUSE]@By the way, the Town Mayor[BREAK]is waiting for you...[BREAK][PAUSE]@Pippi, go with [03 10], and[BREAK]help straighten this out.[BREAK]
+34B: @I'm busy, So I can't help[BREAK]you right now.[BREAK][PAUSE]@You'll have to come back[BREAK]later.[BREAK]
+34C: @Who has been[BREAK]poisoned?[BREAK]
+34D: @Who needs to be[BREAK]softened?[BREAK]
+34E: @You haven't been poisoned![BREAK]
+34F: @You have not been turned to[BREAK]stone.[BREAK]
+350: @They manufacture Bottle[BREAK]Rockets there.[BREAK]
+351: @My wife was the 1st Miss[BREAK]Merrysville in history.[BREAK]
+352: @OK, I've unlocked the roof.[BREAK]While you're up there...[BREAK][PAUSE]@Make sure to take in the[BREAK]view. It is unforgettable.[BREAK]
+353: @Later we should go to[BREAK]Duncan's Factory...[BREAK][PAUSE]@I've heard they're[BREAK]constructing an incredible[BREAK]rocket.[BREAK]
+354: @They call me names,[BREAK]weakling or four eyes, or[BREAK]worse...[BREAK][PAUSE]@I'm sure that you've heard[BREAK]them.[BREAK]
+355: @In the mean time, dawn[BREAK]breaks over the harbor...[BREAK]
+356: @Pardon me young[BREAK]whipper-snappers...[BREAK][PAUSE]@I didn't really mean to[BREAK]talk all night, but...[BREAK]
+357: @You young little... Don't[BREAK]talk to me that way![BREAK]
+358: @This game I heard of[BREAK][PAUSE]@was titled "EARTH BOUND"...[BREAK][PAUSE]@don't know exactly why...[BREAK][PAUSE]@because it really doesn't[BREAK]matter.[BREAK][PAUSE]@So if you shouldn't judge a[BREAK]book by its cover...[BREAK][PAUSE]@Don't judge a game by its[BREAK]title.[BREAK]
+35A: @A lady at Reindeer Station[BREAK]has some-thing for you...[BREAK][PAUSE]@Have you gone there and met[BREAK]her yet?[BREAK]
+35B: @The most important hint to[BREAK]remember though is...[BREAK][PAUSE]@No matter how much it hurts[BREAK]your ears to do so...[BREAK][PAUSE]@Listen to the words in the[BREAK]song by[BREAK][PAUSE]@Magicant's guitar player.[BREAK]
+35C: @When you find some-thing[BREAK]strange,[BREAK][PAUSE]@be sure to CHECK it out[BREAK]every time.[BREAK]
+35D: @The Singing Monkey sang[BREAK]with passion.[BREAK]
+35E: @The Cactus sang...[BREAK][PAUSE]@and for whatever reason, it[BREAK]kept on singing.[BREAK]
+35F: @The Piano began to play all[BREAK]by itself...[BREAK]
+360: @The Dragon crooned his tune[BREAK]without much hesitation.[BREAK][PAUSE]@The song went something[BREAK]like this...[BREAK]
+361: @Robot Eve was demolished[BREAK]and moved no more.[BREAK][PAUSE]@Examining the wreckage[BREAK]caused music to start...[BREAK]
+362: @One of a kind! See the[BREAK]amazing Singing Monkey![BREAK]
+363: @There's a padlock on the[BREAK]door at the top of the[BREAK]stairs.[BREAK]
+364: @I must stay here with the[BREAK]people of Snowman.[BREAK][PAUSE]@Please take care...[BREAK]
+365: @Not enough money.[BREAK]
+366: @[03 10], please go first. I[BREAK]am so afraid.[BREAK]
+367: @The lock was broken. [03 3E][BREAK]opened the door.[BREAK]
+368: @Hi! [03 13]! How are you[BREAK]doin'?[BREAK]
+369: @Let [03 13] come back fast![BREAK]
+36A: @No, no. I can't keep[BREAK][03 1D] with me.[BREAK][PAUSE]@I must go my own way,[BREAK]whatever you say.[BREAK]
+36B: @[03 10]'s faithful and loyal[BREAK]servant,[BREAK][PAUSE]@The brave soldier, Flying[BREAK]Man, rests here in peace.[BREAK]
+36C: @[03 10]'s strong and[BREAK]powerful ally,[BREAK][PAUSE]@The brave soldier, Flying[BREAK]Man, rests here in peace.[BREAK]
+36D: @[03 10]'s benevolent buddy,[BREAK][PAUSE]@The brave soldier, Flying[BREAK]Man, rests here in peace.[BREAK]
+36E: @To [03 10]'s great sorrow,[BREAK][PAUSE]@The brave soldier, Flying[BREAK]Man, rests here in peace.[BREAK]
+36F: @To [03 10]'s horror and[BREAK]dismay,[BREAK][PAUSE]@The brave soldier, Flying[BREAK]Man, rests in peace here.[BREAK]
+370: @Proclamation by the Town's[BREAK]Mayor says...[BREAK][PAUSE]@No one may pass until the[BREAK]Zoo case is solved.[BREAK][PAUSE]@A real one way attitude if[BREAK]you ask me.[BREAK][PAUSE]@I don't have to like it,[BREAK]just enforce it.[BREAK]
+371: @Deep in a cave, there is a[BREAK]strange rock-like thing.[BREAK][PAUSE]@It's so strange, you[BREAK]definitely should take a[BREAK]look.[BREAK]
+372: @I heard that you can[BREAK]communicate with Telepathy.[BREAK][PAUSE]@Have you heard all of the[BREAK]people talking about you?[BREAK][PAUSE]@But you probably don't need[BREAK]to 'listen' to them![BREAK]
+373: @Are you going to Snowman?[BREAK]
+374: @I found this Hat. I believe[BREAK]it's the property of a girl[BREAK][PAUSE]@who lives there. Please[BREAK]take it to her.[BREAK]
+375: @Well, I had something to[BREAK]ask you.[BREAK]
+376: @The good-looking boy sang a[BREAK]quite a unique song.[BREAK][PAUSE]@[03 16] did not want to[BREAK]remember this strange[BREAK]melody.[BREAK]
+377: @Excuse me... could you[BREAK]answer this questionnaire?[BREAK]
+379: @Do you think the train[BREAK]tickets are too expensive?[BREAK]
+37A: @Have you USEd the Bullhorn?[BREAK]
+37B: @Thank you for your[BREAK]cooperation. In exchange...[BREAK][PAUSE]@for your time, this[BREAK]Telephone Card is for you.[BREAK]
+37C: @Excuse me, but could you[BREAK]answer this questionnaire?[BREAK][PAUSE]@Oh! I'm sorry I've already[BREAK]asked you these[BREAK]questions...[BREAK]
+37D: @Hearing the soulful cry,[BREAK]the Benevolent Old Man[BREAK]showed up.[BREAK]
+37E: @[03 3E] pried up the lid.[BREAK]Out from the casket...!![BREAK]
+37F: @[03 16] looked into the[BREAK]telescope.[BREAK]
+380: @The shimmering blue sea[BREAK]stretched toward the[BREAK]horizon.[BREAK]
+381: @In the distance, on the[BREAK]island, something sparkled![BREAK]
+382: @Suddenly, from inside of[BREAK]the capsule...[BREAK]
+383: @([03 12]) Daddy...[BREAK]Good-bye...[BREAK][PAUSE]@Next time, Mommy will come[BREAK]back with me![BREAK][PAUSE]@Believe in us![BREAK]
+385: @Who are you talking to?[BREAK]
+386: @What?!?[BREAK]
+387: @No problem.[BREAK]
+388: @(The voice of Queen Mary[BREAK]speaks)[BREAK][PAUSE]@I am the consciousness of[BREAK]Maria.[BREAK][PAUSE]@[03 10], use my last power![BREAK][PAUSE]@Then, as the voice became a[BREAK]whisper of wind...[BREAK][PAUSE]@The rock disintegrated.[BREAK][PAUSE]@Leaving only a pile of very[BREAK]fine sand at their feet.[BREAK]
+38B: @Welcome to our shop. We[BREAK]sell weapons.[BREAK]
+38C= @Thank you![BREAK]
+38E: @[03 1A] USEd[BREAK][03 1C].[BREAK]
+38F: @[03 1A] can't USE[BREAK][03 1C].[BREAK]
+390: @Don't be silly, you can't[BREAK]do that.[BREAK]
+391: @[03 1A] equipped[BREAK][03 1C].[BREAK]
+392: @[03 1A] can't equip[BREAK][03 1C].[BREAK]
+393: @[03 1A] threw away[BREAK][03 1C].[BREAK]
+394: @Don't throw away[BREAK][03 1C].[BREAK]
+395: @[03 1A] handed[BREAK][03 1C] to[BREAK][03 1B].[BREAK]
+396: @Can't hand over[BREAK][03 1C].[BREAK]
+397: @[03 1B] can't carry[BREAK]any more.[BREAK]
+398: @Nothing happened.[BREAK]
+399: @[03 3E] opened the present.[BREAK]
+39A: @There was [03 1D].[BREAK]
+39B: @[03 16] got [03 1D].[BREAK]
+39D: @Can't carry anything else.[BREAK]
+3A1: @It was empty.[BREAK]
+3A2:   Cure      Soften
+3A3: @City Zoo NORTH[BREAK][PAUSE]@Podunk SOUTH[BREAK]
+3A4: @No Hunting -Approaching[BREAK][PAUSE]@The Canary Village Wildlife[BREAK]Refuge[BREAK]
+3A5: @City Hall City of Podunk[BREAK]
+3A6: @Look-Out Tower WEST Harbor[BREAK]NORTH[BREAK]
+3A7: @Ellay WEST[BREAK][PAUSE]@Mount Itoi EAST[BREAK]
+3A8: @Healer's House WEST Beyond[BREAK]Bridge...[BREAK][PAUSE]@Cemetery Abandon all hope[BREAK]ye who enter![BREAK]
+3A9: @Podunk WEST[BREAK][PAUSE]@Merrysville EAST[BREAK]
+3AA: @City Zoo 700 meters WEST[BREAK]
+3AB: @Snowman Chateau Straight[BREAK]Ahead[BREAK]
+3AC: @Ellay WEST[BREAK][PAUSE]@Swamp SOUTH[BREAK]
+3AD: @Twinkle Elementary School[BREAK]SOUTH[BREAK]
+3AE: @[03 10]'s house[BREAK]
+3AF: @Welcome to Merrysville![BREAK][PAUSE]@Podunk WEST[BREAK][PAUSE]@Union Station NORTH[BREAK]
+3B0: @Healer's House WEST[BREAK][PAUSE]@Reindeer Station EAST[BREAK][PAUSE]@Reindeer Town SOUTH[BREAK]
+3B1: @Spookane Downtown WEST[BREAK][PAUSE]@Spookane Residential EAST[BREAK]
+3B2: @Swamp - EAST[BREAK]
+3B3: @PRIVATE PROPERTY[BREAK](signed)-The Rosemarys[BREAK]
+3B4: @Police Station City of[BREAK]Ellay[BREAK]
+3B5: @Coming this fall-Duncan's[BREAK]Debutantery[BREAK][PAUSE]@Financing by, Architectural[BREAK]by, Construction by,[BREAK][PAUSE]@The Duncan Company Inc.[BREAK]
+3B6: @I heard that my brother[BREAK]died with honor in combat.[BREAK][PAUSE]@With all our love, he was[BREAK]buried in our cemetery.[BREAK][PAUSE]@It is with great pride that[BREAK]I take his place by you.[BREAK]
+3B7: @I cannot wait to serve you.[BREAK]
+3B8: @I am the Flying Man. My[BREAK]destiny is to help you.[BREAK]
+3B9: @The curfew has been lifted.[BREAK][PAUSE]@Although I can't see why[BREAK]travel was ever restricted.[BREAK]
+3BA: @Old, rusty rocket.[BREAK]
+3BB: @Did you come for[BREAK]your Goods? Here[BREAK]you go.[BREAK]
+3BC: @I've given you all[BREAK]the Goods. Please[BREAK]come again.[BREAK]
+3BD: @I am Minnie.[BREAK]
+3BE:   Refresh   Soften
+3BF: @([03 13]) I'm sure you two[BREAK]would like to be alone.[BREAK][PAUSE]@I'll make a few phone calls[BREAK]and wait out here.[BREAK]
+3C0: @Oh shoot! I missed![BREAK]
+3C1: @Oh [03 10], I've loved you[BREAK]for such a long time.[BREAK][PAUSE]@I've loved you since I saw[BREAK]you in my dream.[BREAK]
+3C2: @([03 13]) Sorry to bother[BREAK]you two...[BREAK][PAUSE]@but did you hear those loud[BREAK]noises?[BREAK]
+3C3: @([03 13]) Those noises[BREAK]coming from outside,[BREAK][PAUSE]@not in here silly.[BREAK]
+3C4: @The boat motor appears to[BREAK]be broken.[BREAK]
+3C5: @[03 16] just does not seem[BREAK]to be able to fix it.[BREAK]
+3C6: @But [03 11] fired it right[BREAK]up.[BREAK]
+3C7: @I'll send this[BREAK][03 1D] to[BREAK][03 10]'s house.[BREAK][PAUSE]@Is there anything[BREAK]else you want me to[BREAK]keep?[BREAK]
+3C8: @Not that I have[BREAK]claustrophobia...[BREAK][PAUSE]@but I can't stand small,[BREAK]close spaces![BREAK]
+3C9: @Sweet's Little Factory[BREAK]
+3CA: @I was kidnapped by the[BREAK]Mother Ship. Please help[BREAK]me![BREAK]
+3CB: @Are you sure that it is[BREAK]spelled correctly?[BREAK]
+3CC: @The odd sound that drove[BREAK]the animals insane died[BREAK]down.[BREAK][PAUSE]@The Zoo once more became a[BREAK]safe place.[BREAK]
+3CE: @Be careful, that tank is my[BREAK]most prized possession.[BREAK]
+3CF: @There, on the dog's collar,[BREAK]was the Basement Key.[BREAK]
+3D0: @Hee Hee Hee... I am the[BREAK]noisy mouse.[BREAK][PAUSE]@Some buildings you can[BREAK]enter, some you cannot.[BREAK][PAUSE]@If the door is round, or[BREAK]has a sign, go on inside.[BREAK][PAUSE]@The rest of the doors will[BREAK]not open for you.[BREAK][PAUSE]@Bye![BREAK]
+3D2: @Teleportation is a Psychic[BREAK]Power not to be played[BREAK]with.[BREAK]
+3D3: @I loved him...[BREAK][PAUSE]@I loved him, as if he was[BREAK]my own child...[BREAK]
+3D4: @He was always wagging his[BREAK]tail, just like a pup...[BREAK][PAUSE]@EXCEPT for when I tried to[BREAK]SING him lullabies...[BREAK]
+3D5: @Ahhh...George! This is your[BREAK]wife, Maria.[BREAK][PAUSE]@I'm coming to join you, my[BREAK]purpose is complete...[BREAK]
+3D6: @Please insert your Cash[BREAK]Card.[BREAK]
+3D7: @Don't carry so much cash[BREAK]with you.[BREAK]
+3D8: @Is it all right to go back[BREAK]to the data SAVEd earlier?[BREAK]
+3D9: @You said "Yes", but you[BREAK]don't have it. Ah ha ha[BREAK]ha...[BREAK]
+3DA: @[03 13] seems to be out of[BREAK]breath.[BREAK]
+3DB: @You don't have any friends[BREAK]to hand the Goods to.[BREAK]
+3DC: @The [03 1D] is[BREAK]once more in your[BREAK]possession.[BREAK][PAUSE]@Is there anything[BREAK]else you'd like to[BREAK]take?[BREAK]
+3DD: @Can't someone else[BREAK]carry that? Your[BREAK]load is too great![BREAK]
+3DE: @The closet is full.[BREAK]
+3DF: @After telling the story to[BREAK][03 10],[BREAK][PAUSE]@with a rush of wind, Queen[BREAK]Mary vanished.[BREAK][PAUSE]@As she disappeared, so did[BREAK]Magicant.[BREAK][PAUSE]@Magicant was a mirage...[BREAK][PAUSE]@A mirage born of Maria's[BREAK]consciousness.[BREAK]
+3E0: @I am the one who has called[BREAK]you.[BREAK][PAUSE]@[03 10], [03 12], [03 11], and[BREAK][03 13]![BREAK][PAUSE]@All of the brave children.[BREAK][PAUSE]@Now is the time![BREAK]
+3E1: @What are you staring at?[BREAK][PAUSE]@Here in Magicant it's just[BREAK]like the world outside.[BREAK][PAUSE]@Just leave me some cash,[BREAK]then with the Goods you can[BREAK]dash.[BREAK][PAUSE]@Hee Hee Hee.[BREAK]
+3E2: @Get on the train, or you[BREAK]will have a hard time like[BREAK]me.[BREAK]
+3E3: @Do you want anything else?[BREAK]
+3E4: @[03 16], Welcome...[BREAK][PAUSE]@I always believed that you[BREAK]would find your way here.[BREAK][PAUSE]@Your Great-Grand Mother[BREAK]Maria's love was scattered,[BREAK][PAUSE]@scattered in the form of[BREAK]melodies.[BREAK][PAUSE]@I have a melody for you.[BREAK]Listen and remember...[BREAK]
+3E5: @The crystal fragments that[BREAK]had broken off[BREAK][PAUSE]@stopped glowing and[BREAK]disappeared..[BREAK]
+
+// Names of items, PSI, ailments and places
+3E9: Big Bag
+3EA: Phone Card
+3EB: Crumbs
+3EC: Repel Ring
+3ED= ITEM 05
+3EE= Memory Chip
+3F2: ButterKnife
+3F3: Surv.Knife
+3F4: Sword
+3F5: Katana
+3F6: Stun Gun
+3F7: Air Gun
+3F8: Plastic Bat
+3F9: Wooden Bat
+3FA: AluminumBat
+3FB: Hank's Bat
+3FC: Frying Pan
+3FD: NonstickPan
+3FE: IronSkillet
+3FF: Slingshot
+400: Boomerang
+401: Insecticide
+402: Super Spray
+403: Flea Bag
+404: WordsO'Love
+405: Swear Words
+406: StkyMachine
+407: Flashdark
+408: StoneOrigin
+409: PoisnNeedle
+40A: Fl Thrower
+40B: Bomb
+40C: Super Bomb
+40D: Laser Beam
+40E: Plasma Beam
+40F= ITEM 39
+410: Rope
+415: Peace Coin
+416: ProtectCoin
+417: Magic Coin
+418: Brass Ring
+419: Silver Ring
+41A: Gold Ring
+41B: H2o Pendant
+41C: FirePendant
+41D: EarthPendnt
+41E: Sea Pendant
+41F= Easy Ring
+420= Item 56
+421= Item 57
+424: OrangeJuice
+425: FrenchFries
+426: Magic Herb
+427: Hamburger
+428: SportsDrink
+429: LifeUpCream
+42A: AsthmaSpray
+42B: Antidote
+42C: Mouthwash
+42D: Berry Tofu
+42E= Item 70
+42F: Bread
+430: Noble Seed
+431: PSI Stone
+433: MagicRibbon
+434: Magic Candy
+435= Item 77
+436: QuickCapsul
+437: Wisdom Caps
+438: PhysicalCap
+439: ForceCapsul
+43A: FightCapsul
+43D: BasementKey
+43E: Zoo Key
+43F: Ghost Key
+440: GGF's Diary
+441: Pass
+442: Ticket
+447: CanaryChick
+448= ITEM 96
+449: BottlRocket
+44A: Hat
+44B: Dentures
+44C: Ticket Stub
+44D: IC-chip
+44E: Ocarina
+44F= Item 103
+450: FranklnBdge
+451: FrndshpRing
+452= Item 106
+453: Onyx Hook
+454: Last Weapon
+455: Ruler
+456: Cash Card
+457: Red Weed
+458: Bullhorn
+459: Map
+467= Coords.
+469: Telepathy
+46A: Teleport
+470: LifeUp [ALPHA]
+471: LifeUp [BETA]
+472: LifeUp [GAMMA]
+473: LifeUp [PIZ]
+474: LifeUp [OMEGA]
+478: Healing [ALPHA]
+479: Healing [BETA]
+47A: Healing [GAMMA]
+47B: Healing [PIZ]
+47C: SuprHealing
+47D: PSIShield [ALPHA]
+47E: PSIShield [BETA]
+47F: PowerShield
+480: BrainShock
+481: BrainCyclon
+482: Hypnosis
+483: Paralysis
+484: Darkness
+485: PSI-Magnet
+486: Shield-Off
+487: PSI-Block
+488: OffenseUp
+489: DefenseUp [ALPHA]
+48A: DefenseUp [BETA]
+48B: QuickUp
+48C: Def.Down [ALPHA]
+48D: Def.Down [BETA]
+48E: 4th-D Slip
+48F= Hypnosis
+490: PK Freeze [ALPHA]
+491: PK Freeze [BETA]
+492: PK Freeze [GAMMA]
+493: PK Freeze [OMEGA]
+494: PK Fire [ALPHA]
+495: PK Fire [BETA]
+496: PK Fire [GAMMA]
+497: PK Fire [OMEGA]
+498: PK Beam [ALPHA]
+499: PK Beam [BETA]
+49A: PK Beam [GAMMA]
+49B: PK Beam [OMEGA]
+49C: PK Thunder[ALPHA]
+49D: PK Thunder[BETA]
+49E: PK Thunder[GAMMA]
+4A8: Faintd
+4A9:  Stone
+4AA: Parlzd
+4AB: Asleep
+4AC: Confsd
+4AD: Puzzld
+4AE: Poison
+4AF:   Cold
+4B1: FlightplanA
+4B2: FlightplanB
+4B3: FlightplanC
+4B4: Hint 1
+4B5: Hint 2
+4B6: Hint 3
+4B7= Antidote
+4B8= Antidote
+4B9= Antidote
+4BA= Antidote
+4BB: Real Rocket
+4BC: TimeMachine
+4CF: MyHome
+4D0: Podunk
+4D1: Merrysville
+4D2: Reindeer
+4D3: Spookane
+4D4: Snowman
+4D5: Youngtown
+4D6: Ellay
+4D7: Union
+
+// Enemy descriptions
+515: Should you fight, or run?
+516: It seems to have an important secret.
+517: It there any way to defeat him?
+518: Don't let him stop and unpack his trunk!
+519: Somebody ate his porridge, and he isn't too happy about it!
+51A: Surprised? It really does exist!
+51B: Be careful of its exhaust if you are asthmatic.
+51C: Hypnotism does not work on this robot.
+51D: Special armor protects from PSI attack.
+51E: It has, the awful Stone of Origin.
+51F: Something like this should not exist on the earth...
+520: Don't let this primate punk pick on you!
+521: A face only a mother could love.
+522: Watch those eyes!
+523: No one is in the driver's seat.
+524: It has strong friends.
+525: Its shell is unbelievably hard.
+526: It uses hypnotism.
+528: Its quickness is the source of its pride.
+529: Watch out for those pearly whites.
+52A: That thief!!
+52B: Don't accept his invitation to dinner.
+52C: A walking fuel supply.
+52D: It seems to be guarding something.
+52E: He can be found on the FBI's most wanted list.
+52F: Maybe he is not really rotten to the core.
+530: A malnourished robot?
+531: Do not be tricked by her smile.
+532: A man from the stars.
+533: This thing could not occur naturally
+534: What evil lab has manufactured this mobile brain.
+535: It uses various PSI attack.
+536: It would be nice to have armor of your own.
+537: An animated tree with suspicious actions.
+538: He has a short temper, so be careful.
+539: He looks like he could grow flowers in his hair.
+53A: Her refrigerator shaped body holds a heart of ice.
+53B: A real bad apple, stay out of his way.
+53C: His twisted face covers his twisted mind.
+53E: Careful, his 'Smash Hit' is quite effective.
+53F: Watch out for further sneak attacks.
+540: Watch your wallet and count your change, he's a thief.
+541: It might not poison, maybe...
+542: He who laughs last laughs best.
+543: It is quite different than a pet cat.
+544: Exterminate with Insecticide.
+545: AHH-Choooo!!
+546: Insecticide is effective.
+547: You'll want to try Insecticide.
+548: It's poisonous, but Insecticide works.
+549: Don't let yourself get tied up fighting this guy.
+54A: It looks like it jumped out of a comic book.
+54B: This enemy's face is the easiest to draw.
+54C: If he was a mask, someone might mistake your identity.
+54D: Just an ordinary ghost.
+54E: Only as big as a dinner plate.
+54F: Life itself is a puzzle for Mr.Bat.
+550: He is small, but it is obvious that he is a spaceman.
+551: Hold your nose!
+552: An evil, caped Zombie. Beware, his 'Last strike' could be devastating.
+553: A big rat, with a tail this long.
+554: Shaped like an egg, but a little tougher.
+556: It stares back at you.
+557: It hovers in the air!
+55A: It's strong poison was developed in a laboratory.
+55B: Beware of its poison and Stone of Origin.
+55E: Good experience, if it doesn't run.
+55F: It seems that it does not have any friends.
+560: His chair was broken, and he isn't very happy!
+565: Where's that antidote.
+566: Poison, poison, poison.
+567: If he smiles, don't smile back.
+569: Its father won't even look at his face.
+56B: Beware of its Stone of Origin.
+56C: I wonder if it carries fleas?
+56D: Hypnotism does not work on the car.
+56E: Hypnotism does not work on this vehicle.
+56F: What is going to happen next, speeding, reckless driving, or..
+570: Don't alarm this ghost, he has friends!
+572: The optometrists favorite.
+573: Watch your step, Dadseyes are every where.
+574: Momseyes will spot you for sure!
+577: It has friends!
+579: He only has PK Beam.
+57A: As strong as on ox.
+57B: Ragged around the edges, but do not underestimate it.
+57C: The latest in the product line.
+57D: This is as big as a manhole cover.
+57E: Do not be tricked by her beauty.
+57F: It carries, and likes to use Bombs.
+580: There is a plenty of fuel inside.
+581: She is good at, and not afraid to use a strong PSI attack.
+582: His sole purpose is to keep travelers from passing through the cave.
+583: It likes to use PK Freeze.
+584: If you can beat it, that is great.
+585: Not only will it attack using PSI, it is a thief!
+587: Careful, he knows 'Brain Shock'.
+588: "It attacks with bare hands."
+589: Its marvelous silver coat glistens and gleams.
+58A: He is absolutely huge!
+58B: If you must sleep, don't borrow his bed!
+58C: New and unfortunately, improved.
+58D: The strongest of the Starmen.
+
+// Enemy names
+5DD: BigWoodoh
+5DE: Dragon
+5DF: R7038
+5E0: Elephant
+5E1: Bear
+5E2: Big Foot
+5E3: Mad Truck
+5E4: Old Robot
+5E5: Megaborg
+5E6: Gargoyle
+5E7: Gabilan
+5E8: Gorilla
+5E9: Bison
+5EA: Tiger
+5EB: Mad Car
+5EC: Raeb Yddet
+5ED: Magic Snail
+5EE: Titanees
+5EF: Giegue
+5F0: Eagle
+5F1: Wolf
+5F2: Seagull
+5F3: Alligator
+5F4: EnergyRobot
+5F5: The Fish
+5F6: Fugitive
+5F7: B.B.'s Boss
+5F8: Barbot
+5F9: Nancy
+5FA: Starman
+5FB: Ullrich
+5FC: Cerebrum
+5FD: Mook
+5FE: Armor
+5FF: Woodoh
+600: Wally
+601: The Hippie
+602: Bag Lady
+603: B.B. Gang
+604: Dr.Distorto
+606: Gang Zombie
+607: PseudoZombi
+608: Crow
+609: Snake
+60A: Hyena
+60B: Cougar
+60C: Centipede
+60D: Dust Ball
+60E: Fly
+60F: Spider
+610: Scorpion
+611: Rope
+612: Fire Ball
+613: Watcher
+614: Groucho
+615: Ghost
+616: Lil Saucer
+617: Mr. Bat
+618: Starman Jr.
+619: Skunk
+61A: Shroudley
+61B: Rat
+61C: Bomber
+61E: Doll
+61F: Lamp
+622: BionicCenti
+623: BionicScorp
+626: Red Snake
+627: Lone Wolf
+628: Polar Bear
+62D: Rattlesnake
+62E: Tarantula
+62F: Crocodile
+631: Buffalo
+633: Bionic Bat
+634: Stray Dog
+635: Psycho Car
+636: PsychoTruck
+637: ManiacTruck
+638: Alarm Ghost
+63A: Foureyes
+63B: Dadseyes
+63C: Momseyes
+63F: Sky Yddet
+641: Giga Borg
+642: Omega Borg
+643: Scrapper
+644: UltraBarbot
+645: OmegaSaucer
+646: Kelly
+647: Star Miner
+648: SuperEnergy
+649: Juana
+64A: BlueStarman
+64B: Rockoyle
+64C: Titanian
+64D: Oh-Mook
+64F: Zombie
+650: NastyZombie
+651: Silver Wolf
+652: R7037
+653: GrizzlyBear
+654: R7038XX
+655: LastStarman
+
+// Item use, ending and other text
+6A5: @[03 1A] didn't do[BREAK]anything.[BREAK]
+6A6: @[03 1A] gave[BREAK][03 1C] to[BREAK][03 1B].[BREAK]
+6A7: @[03 1A] put[BREAK][03 1C] in[BREAK][03 1B]'s bag.[BREAK]
+6A8: @[03 1B] pulled[BREAK][03 1C] from[BREAK][03 1A]'s bag.[BREAK]
+6A9: @[03 3E] threw [03 1C][BREAK]out of [03 1A]'s bag.[BREAK]
+6AA: @[03 3E] took [03 1C][BREAK]from [03 1A]'s bag[BREAK][PAUSE]@and placed it in[BREAK][03 1B]'s bag.[BREAK]
+6AE= @[03 1A] swallowed the[BREAK][03 1C].[BREAK]
+6AF: @[03 1A] ate[BREAK][03 1C].[BREAK]
+6B0: @[03 1A] drank[BREAK][03 1C].[BREAK]
+6B1: recovered by [03 1E].[BREAK]
+6B2: increased by [03 1E].[BREAK]
+6B3: @[03 1A]'s HP is[BREAK]
+6B4: @[03 1A]'s PP is[BREAK]
+6B5: @[03 1A]'s ENERGY is[BREAK]
+6B6: @[03 1A]'s SPEED is[BREAK]
+6B7: @[03 1A]'s WISDOM is[BREAK]
+6B8: @[03 1A]'s STRENGTH is[BREAK]
+6B9: @[03 1A]'s FORCE is[BREAK]
+6BA: @[03 1A] took out a[BREAK]Magic Herb from the Big Bag[BREAK]and USEd it.[BREAK]
+6BB: @[03 1A] started[BREAK]dropping the Crumbs.[BREAK]
+6BC: @You can't USE Bread until[BREAK]old Crumbs are USEd up.[BREAK]
+6BD: @[03 16] returned to the head[BREAK]of the trail...[BREAK][PAUSE]@by following the Crumbs[BREAK]that had been dropped.[BREAK]
+6BE: @[03 1A] tied the[BREAK]Ribbon into her hair.[BREAK]
+6BF: @If that is true, push the[BREAK]POWER off,[BREAK][PAUSE]@but remember to hold in[BREAK]RESET![BREAK]
+6C0: @[03 1A] measured the[BREAK]lengths of many things.[BREAK]
+6C1: @When the Big Bag was[BREAK]emptied,[BREAK][PAUSE]@it disappeared into thin[BREAK]air.[BREAK]
+6C2: @The credit limit of the[BREAK]Telephone Card has been[BREAK]reached.[BREAK]
+6C3: @The poison was neutralized[BREAK]from [03 1A]'s body.[BREAK]
+6C4: @[03 1A] was rid of the[BREAK]cold.[BREAK]
+6C5: @[03 1A] squeezed the[BREAK]PSI-Power Stone.[BREAK]
+6C6: @The PSI-Power Stone became[BREAK]an ordinary stone.[BREAK]
+6C7: @[03 1A] tried[BREAK][03 1C].[BREAK]
+6C8: @There isn't enough power[BREAK]left to try that.[BREAK]
+6C9: @[03 1A] has returned[BREAK]to the scene.[BREAK]
+6CA: @The Diary was hard to read,[BREAK]but opened up to this[BREAK]page...[BREAK][PAUSE]@(PASSWORD)[BREAK][PAUSE]@.... the one who lost the[BREAK]tail.[BREAK][PAUSE]@The forgotten one... ...the[BREAK]ship that sails...[BREAK]
+6CB: @[03 1A] became[BREAK]softened.[BREAK]
+6CC: @The Ocarina played on and[BREAK]on...[BREAK]
+6CD: @Did you hear it?[BREAK]
+6CE: @This place is not on the[BREAK]map.[BREAK]
+6CF: @[03 1A] checked the[BREAK]map.[BREAK]
+6D0: @Stopped by some mysterious[BREAK]force.[BREAK]
+6D1: @The Repel Ring has lost its[BREAK]mysterious power.[BREAK]
+6D6= @[03 1A] took out the[BREAK][03 1C] and then put it[BREAK]away again.[BREAK]
+6D7= @[03 1A] is unconscious.[BREAK]
+6D8= @The entire party was[BREAK]healed![BREAK]
+6D9= @[03 10] sensed a faint[BREAK]memory of his[BREAK]great-grandfather![BREAK]
+6DA= @Huh? There still seems to[BREAK]be something inside EVE's[BREAK]body...[BREAK]
+6DB= @I found your Cash Card on[BREAK]the floor in your room.[BREAK]
+6DC= @Oh, it looks like you can't[BREAK]carry any more stuff.[BREAK]
+6E0= @Danger seems to be lurking[BREAK]nearby...[BREAK]
+6E1= @Things are going crazy![BREAK]
+6F5= Copyrights of Game[03 3F] Scenario[03 3F][BREAK][BREAK]Music[03 3F] but excluding the[BREAK][BREAK]copyright of Music composed by[BREAK][BREAK]Keiichi Suzuki[03 3F] reserved by[BREAK][BREAK]SHIGESATO ITOI and NINTENDO.[BREAK][BREAK]Copyright of Program reserved[BREAK][BREAK]by NINTENDO.[BREAK]
+6FE= [BREAK][BREAK][BREAK][BREAK]
+6FF: At the summit of Mt. Itoi,[BREAK][03 12] is reunited with her[BREAK]mom as the rest of the freed[BREAK]Earth people exit the cave.[BREAK]
+700: [03 13], his health fully[BREAK]recovered, now sings daily[BREAK]at The Live Show.[BREAK]
+701: The kidnapped grown-ups[BREAK]return to their lonely[BREAK]children in Youngtown.[BREAK]
+702: ([03 12])[BREAK]I promise I won't forget you[BREAK]so I will not say Good-Bye,[BREAK]just - 'til we meet again![BREAK]
+703: [03 11] returns to a hero's[BREAK]welcome at Twinkle[BREAK]Elementary School.[BREAK]
+704: Son, your sisters and I are[BREAK]so happy to see you back in[BREAK]one piece. How unbelievable[BREAK]that you are not hungry.[BREAK]
+705: A letter from [03 10],[BREAK]I miss him so much. I hope[BREAK]we can get together again[BREAK]soon.[BREAK]
+706: Well, now that the Earth's[BREAK]crisis is finally over, I[BREAK]think I'll just lay down[BREAK]for a moment and Zzzzzzzzz[BREAK]
+707: I know that boy is home.[BREAK]Come on son and answer the[BREAK]phone. Something new has[BREAK]come up and...[BREAK]
+
+// Item descriptions
+709: "Big Bag"[BREAK]@A bag filled with Magic[BREAK]Herb.[BREAK]
+70A: "Telephone Card"[BREAK]@USE this handy card to[BREAK]charge your phone calls.[BREAK]
+70B: "Bread Crumbs"[BREAK]@If you follow them,[BREAK][PAUSE]@you will return to the[BREAK]place that you started.[BREAK]
+70C: "Repel Ring"[BREAK]@One look at this strange[BREAK]ring[BREAK][PAUSE]@will drive away weak[BREAK]enemies.[BREAK]
+70E= "Memory Chip"[BREAK]@Part of Great Grandfather[BREAK]George's memory is stored[BREAK]on this.[BREAK][PAUSE]@[03 10] can use it to return[BREAK]to EVE's location.
+712: "Butter Knife"[BREAK]@[03 13] can master it.[BREAK]
+713: "Survival Knife"[BREAK]@Hey [03 13], this is[BREAK]stronger than an ordinary[BREAK]Knife.[BREAK]
+714: "Sword"[BREAK]@Few people can master it.[BREAK]
+715: "Katana"[BREAK]@This Japanese sword is the[BREAK]best [03 13] has seen yet.[BREAK]
+716: "Stun Gun"[BREAK]@[03 11] seems to be able to[BREAK]USE it.[BREAK]
+717: "Air Gun"[BREAK]@A strong weapon,[BREAK][PAUSE]@but only [03 11] seems to be[BREAK]able to USE it.[BREAK]
+718: "Plastic Bat"[BREAK]@This weapon is OK for[BREAK][03 10]. USE it![BREAK]
+719: "Wooden Bat"[BREAK]@[03 10], USE this weapon to[BREAK]fight with weak enemies.[BREAK]
+71A: "Aluminum Bat"[BREAK]@With this weapon[BREAK][PAUSE]@[03 10] can easily fight[BREAK]tougher enemies.[BREAK]
+71B: "Hank's Bat"[BREAK]@This awesome bat was[BREAK]personally autographed.[BREAK]
+71C: "Frying Pan"[BREAK]@[03 12] can USE this weapon[BREAK]best.[BREAK]
+71D: "Non-stick Pan"[BREAK]@A good weapon for [03 12],[BREAK]with no messy clean up.[BREAK]
+71E: "Iron Skillet"[BREAK]@[03 12] can USE this heavy[BREAK]metal pan to rock strong[BREAK]enemies.[BREAK]
+71F: "Slingshot"[BREAK]@A handy weapon, that anyone[BREAK]can USE.[BREAK]
+720: "Boomerang"[BREAK]@Be careful, this isn't a[BREAK]toy.[BREAK][PAUSE]@Anyone can USE it as a[BREAK]weapon.[BREAK]
+721: "Insecticide"[BREAK]@It has an irritating effect[BREAK]on bugs.[BREAK]
+722: "Super Spray"[BREAK]@Industrial strength[BREAK]Insecticide.[BREAK]
+723: "Flea Bag"[BREAK]@A bag of fleas and other[BREAK]nasty critters.[BREAK][PAUSE]@Throw at an enemy and watch[BREAK]the effect![BREAK]
+724: "Words of Love"[BREAK]@???[BREAK]
+725: "Swear Words"[BREAK]@???[BREAK]
+726: "Sticky Machine"[BREAK]@It seems to be used for[BREAK]fighting, but...[BREAK]
+727: "Flashdark"[BREAK]@The opposite of a[BREAK]flashlight.[BREAK]
+72A: "Flame Thrower"[BREAK]@Toasts the enemy, but only[BREAK][03 11] can use it.[BREAK]
+72B: "Bomb"[BREAK]@Maybe only [03 11] can[BREAK]detonate it.[BREAK]
+72C: "Super Bomb"[BREAK]@Written on the side "Beware[BREAK]of blast",[BREAK][PAUSE]@only [03 11] can use it.[BREAK]
+72D: "Laser Beam"[BREAK]@It helps that sissy [03 11].[BREAK]
+72E: "Plasma Beam"[BREAK]@It helps that weenie [03 11][BREAK]quite a lot.[BREAK]
+730: "Rope"[BREAK]@Use it to tie the enemy up.[BREAK]
+735: "Peace Coin"[BREAK]@When you USE it, DEFENSE[BREAK]goes up a little bit.[BREAK]
+736: "Protection Coin"[BREAK]@When you USE it, DEFENSE[BREAK]goes up.[BREAK]
+737: "Magic Coin"[BREAK]@When you USE it, DEFENSE[BREAK]really goes up.[BREAK]
+738: "Brass Ring"[BREAK]@When you USE it, DEFENSE[BREAK]goes up a bit.[BREAK]
+739: "Silver Ring"[BREAK]@When you USE it, DEFENSE[BREAK]goes up.[BREAK]
+73A: "Gold Ring"[BREAK]@When you USE it, DEFENSE[BREAK]really goes up.[BREAK]
+73B: "H2o Pendant"[BREAK]@When you USE it, it will[BREAK]defend against PK Fire.[BREAK]
+73C: "Fire Pendant"[BREAK]@When you USE it, it will[BREAK]defend against PK Freeze.[BREAK]
+73D: "Earth Pendant"[BREAK]@When you USE it, it will[BREAK]defend against PK Thunder.[BREAK]
+73E: "Sea Pendant"[BREAK]@When you USE it,[BREAK][PAUSE]@it will defend against all[BREAK]PSI attack.[BREAK]
+73F= "Easy Ring"[BREAK]@Equip this ring to increase[BREAK]EXP and money from enemies[BREAK]and reduce random battles.
+744: "Orange Juice"[BREAK]@Vitamin C is always good[BREAK]for a few HP.[BREAK]
+745: "French Fries"[BREAK]@EATen with or without[BREAK]catsup, your HP will rise.[BREAK]
+746: "Magic Herb"[BREAK]@When you are tired or[BREAK]injured, USE it.[BREAK]
+747: "Hamburger"[BREAK]@Fast food for some fast HP.[BREAK]
+748: "Sports Drink"[BREAK]@No matter how tired you[BREAK]are, one bottle will[BREAK]strengthen you.[BREAK]
+749: "Life Up Cream"[BREAK]@USEd to heal wounds.[BREAK]
+74A: "Asthma Spray"[BREAK]@When [03 10]'s asthma[BREAK]attacks, spray this.[BREAK]
+74B: "Antidote"[BREAK]@It neutralizes poison[BREAK]quickly.[BREAK]
+74C: "Mouthwash"[BREAK]@If you gargle with it, you[BREAK]will lose your cold.[BREAK]
+74D: "Strawberry Tofu"[BREAK]@If you really want to eat[BREAK]it OK, but...[BREAK]
+74F: "Bread"[BREAK]@OK to eat it, but its[BREAK]CRUMBS can be used[BREAK][PAUSE]@to mark your trail.[BREAK]
+750: "Noble Seed"[BREAK]@USE this to cancel the[BREAK]Wicked Seed.[BREAK]
+751: "PSI Stone"[BREAK]@PSI Power in solid form.[BREAK]
+753: "Magic Ribbon"[BREAK]@With this FORCE will rise a[BREAK]bit.[BREAK][PAUSE]@This is for a girl to tie[BREAK]in her hair.[BREAK]
+754: "Magic Candy"[BREAK]@If the sissy boy EATs this[BREAK]his FIGHT rise some.[BREAK]
+756: "Quick Capsule"[BREAK]@Take this capsule to raise[BREAK]your SPEED.[BREAK]
+757: "Wisdom Capsule"[BREAK]@Take this capsule to raise[BREAK]your WISDOM.[BREAK]
+758: "Physical Capsule"[BREAK]@Take this capsule to raise[BREAK]your STRENGTH.[BREAK]
+759: "Force Capsule"[BREAK]@Take this capsule to raise[BREAK]your FORCE.[BREAK]
+75A: "Fight Capsule"[BREAK]@Take this capsule to raise[BREAK]your FIGHT.[BREAK]
+75D: "Basement Key"[BREAK]@USE this Key to unlock the[BREAK]basement door.[BREAK]
+75E: "Zoo Key"[BREAK]@This Key will unlock the[BREAK]main gate at the City Zoo.[BREAK]
+75F: "Ghost House Key"[BREAK]@This is the Key to the[BREAK]Rosemary's house.[BREAK]
+760: "Great-Grandfather's Diary"[BREAK]@It is old, ragged, and[BREAK]filled with entries.[BREAK]
+761: "Pass"[BREAK]@Printed on it, "Duncan[BREAK]Factory Employee".[BREAK]
+762: "Ticket"[BREAK]@Printed on it,[BREAK][PAUSE]@"Rock'n Roll all night and[BREAK]every day at The Live[BREAK]Show".[BREAK]
+767: "Canary Chick"[BREAK]@Its eyes show sadness.[BREAK]
+769: "Bottle Rocket"[BREAK]@[03 11] seems to know how to[BREAK]use it.[BREAK]
+76A: "Hat"[BREAK]@A pretty hat embroidered[BREAK]with the name [03 12].[BREAK]
+76B: "Dentures"[BREAK]@Brush, floss and see your[BREAK]dentist and[BREAK][PAUSE]@you won't have to own a[BREAK]pair.[BREAK]
+76C: "Ticket Stub"[BREAK]@Printed on it,[BREAK][PAUSE]@"Save ten of these for a[BREAK]complimentary tank ride".[BREAK]
+76E: "Ocarina"[BREAK]@It can play a catchy tune.[BREAK]
+770: "Franklin Badge"[BREAK]@Legend says that Ben[BREAK]Franklin wore[BREAK][PAUSE]@this reflective badge[BREAK]during his[BREAK][PAUSE]@experiments with lightning.[BREAK]
+773: "Onyx Hook"[BREAK]@As long as you have it, you[BREAK]can warp back to Magicant.[BREAK]
+774: "Last Weapon"[BREAK]@???[BREAK]
+775: "Ruler"[BREAK]@It is 12 inches long.[BREAK]
+776: "[03 10]'s Cash Card"[BREAK]@Use it for all your banking[BREAK]needs.[BREAK]
+777: "Red Weed"[BREAK]@It looks like just grass,[BREAK]but...[BREAK]
+778: "Bullhorn"[BREAK]@Your amplified voice may[BREAK]intimidate an enemy.[BREAK]
+
+// Staff credits
+78A: [03 14]
+78B: SHIGESATO ITOI
+78C: MIYUKI KURE
+78D: AKIO OHMORI
+78E: RITSUO KAMIMURA
+78F: KEIICHI SUZUKI
+790: HIROKAZU TANAKA
+791: SHINBO MINAMI
+792: TATSUYA ISHII
+793: TOTTORI
+794: KAZUYA NAKATANI
+795: TAKAYUKI ONODERA
+796: MOTOO YASUMA
+797: MASAYUKI KAMEYAMA
+798: HIDEO KON
+799: KATSUTOMO MAEIWA
+79A: KUNIKO SAKURAI
+79B: MASAHIRO TATEMOTO
+79C: TAKASHI KAWAGUCHI
+79D: KEIZOH KATOH
+79E: MOTOHIRO ISHII
+79F: AKIHITO TODA
+7A0: YUKARI SAITOH
+7A1: PHIL SANDHOP
+7A2: TOSHIKO WATSON
+7A3: YUKA NAKATA
+7A4: HIROKO FAULKNER
+7A5: TONY HARMAN
+7A6: DAYV BROOKS
+7A7: NORIYUKI MINAMI
+7A8: BIN OHGAWARA
+7A9: YOSHIHISA WADA
+7AA: HIKONORI SUZUKI
+7AB: TAKAO SHIMIZU
+7AC: SHIGERU MIYAMOTO
+7AD: HIROSHI YAMAUCHI
+
+// Other text
+
+// Battle messages
+7D3: [03 20] draws near!
+7D4: [03 20]'s attack!
+7D5: [03 20] fired the tank gun!
+7D6: [03 21] dodged swiftly.
+7D7: Continuous attack!
+7D8: [03 20] bit [03 21]!
+7D9: [03 20] scratched [03 21]!
+7DA: [03 20] charged at [03 21]!
+7DB: [03 2C]
+7DC: [03 21] suffered damage of [03 23].
+7DD: YOU WIN!
+7DE: You lost the battle.
+7DF: Defeated [03 21]!
+7E0: [03 21] was hurt and beaten.
+7E1: [03 21] was already gone.
+7E2: There was no effect on [03 21].
+7E3: [03 20] ran out of control!
+7E4: [03 20] was totally exhausted.
+7E5: [03 20]'s last blow!!!
+7E6: The form of [03 20]'s attack was inexplicable!
+7E7: [03 21] was surrounded by a barrier.
+7E8: "Your mother is calling for you!"
+7E9: [03 21] turned into a stone.
+7EA: [03 20] spit a sticky substance!
+7EB: [03 21] was blinded!
+7EC: [03 20] is bound tightly.
+7ED: [03 20] let out a strange cry!
+7EE: [03 20] exploded!
+7EF: [03 20] burst into flames!
+7F0: [03 21]'s OFFENSE increased by [03 23].
+7F1: [03 21]'s OFFENSE decreased by [03 23].
+7F2: [03 21]'s DEFENSE increased by [03 23].
+7F3: [03 21]'s SPEED increased by [03 23].
+7F4: [03 3C] OFFENSE [03 23].
+7F5: [03 3C] DEFENSE [03 23].
+7F6: [03 21]'s FIGHT decreased by [03 23].
+7F7: [03 21]'s DEFENSE decreased by [03 23].
+7F8: [03 20] smiled a darling smile.
+7F9: [03 21]'s FIGHT increased by [03 23].
+7FA: [03 20] flew into a rage!
+7FB: [03 21]'s SPEED decreased by [03 23].
+7FC: [03 20] made [03 21] confused!
+7FD: [03 20] cried out for help!
+7FE: [03 20] sowed its seed!
+7FF: Don't know why, but [03 21]'s EXP increased.
+800: [03 20] started laughing!
+801: The tank is broken.
+802: [03 20] uttered threatening words!
+803: [03 20] uttered dirty words!
+804: [03 20] just grins, and bears it.
+805: and [03 21] believed it!
+806: but [03 21] wasn't convinced at all.
+807: This made [03 21] angry.
+808: [03 21]'s situation became critical.
+809: [03 21] lost all senses.
+80A: [03 20] is so confused.
+80B: [03 21] was put to sleep.
+80C: [03 20] is asleep.
+80D: [03 21] recovered [03 23] PP's!
+80E: [03 21] recovered [03 23] HP!
+80F: [03 20]'s energy has flowed into [03 21]!
+810: However, no one came to assist.
+811: Silence...
+812: [03 21] joined in the battle!
+813: [03 20] ran away!
+814: ...But it didn't work out.
+815: [03 20] tripped and fell.
+816: [03 20] can't move.
+817: [03 20] turned into a stone.
+818: [03 23] PP's were snatched from [03 21].
+819: [03 21] can not move.
+81A: [03 20] puffed a cloud of exhaust gas!
+81B: [03 21] was poisoned.
+81C: [03 21] was dehydrated.
+81D: [03 21]'s PSI was blocked.
+81E: [03 21] was bound with Rope.
+81F: [03 21] was shielded.
+820: Miss!!
+821: But, the PSI was blocked.
+822: But, [03 21]'s FranklinBadge bounced back the Beam!
+823: [03 21] bounced back the attack!
+824: Not enough PP's.
+825: There was no effect on [03 21].
+826: [03 20] had an asthma attack. Wheeze...
+827: [03 20] is meditating.
+828: [03 20] said "Hello", then just walked away.
+829: [03 20] is ready for an attack.
+82A: [03 20] sang the song!
+82B: [03 20] is guarding.
+82C: [03 20] approached slowly!
+82D: Poison has dissipated from [03 21]'s body.
+82E: [03 21] senses were regained.
+82F: [03 21] became itchy all over.
+830: [03 21] can move now.
+831: [03 21] woke up.
+832: Brought [03 21] back!!!
+833: [03 20] USEd [03 22]!
+834: [03 20] tried [03 22]!
+835: [03 20] can't USE [03 22]!
+836: [03 20] is thinking about the circumstances.
+837: [03 20] did something strange.
+838: [03 20] is day-dreaming.
+839: Destroyed [03 21]'s shield.
+83A: [03 20] CHECKed [03 21].
+83B: [03 3C] Strong against PK Fire.
+83C: [03 3C] Strong against PK Freeze.
+83D: [03 3C] Strong against PK Thunder.
+83E: [03 3C] Strong against PK Beam.
+83F: [03 3C] Weak against Sprays.
+840: [03 21]'s asthma attack has passed.
+841: [03 21] recovered from being a stone.
+842: "I love you."
+843: "I hate you."
+844: [03 21] had an asthma attack.
+845: [03 22] was broken.
+846: [03 20] used the Wicked Seed!
+847: [03 20] used a paralyzing gas!
+848: [03 22] turned into a stone.
+849: [03 21] regained all senses!
+84A: [03 21] became quiet!
+84B: [03 21] was beaten!
+84C: [03 21] was destroyed!
+84D: [03 21] has returned to dust!
+84E: [03 21] doesn't move anymore!
+84F: [03 21] became a pile of junk!
+850: [03 21] vanished!
+851: [03 20] took away [03 21]'s [03 22]!
+852: [03 20] advanced to the next Level! [PAUSE][03 01]
+853: [03 20] learned a new PSI-Power through battle! [PAUSE][03 01]
+854: Maximum HP has increased by [03 23]. [PAUSE][03 01]
+855: Maximum PP has increased by [03 23]. [PAUSE][03 01]
+856: FIGHT has increased by [03 23]. [PAUSE][03 01]
+857: SPEED has increased by [03 23]. [PAUSE][03 01]
+858: WISDOM has increased by [03 23]. [PAUSE][03 01]
+859: STRENGTH has increased by [03 23]. [PAUSE][03 01]
+85A: FORCE has increased by [03 23]. [PAUSE][03 01]
+85B: [03 20] escaped from the Rope.
+85C: Picked up [03 1D]! [PAUSE][03 01]
+85D: [03 21] wasn't confused anymore!
+85E: [03 20] woke up.
+85F: ZAP!!!
+860: But... it had no effect!
+861: [03 22] became empty.
+862: The battle lingers on.
+863: ([03 16] hears the voice of Queen Mary) [PAUSE]Giegue cannot be defeated with force... [PAUSE]You cannot defeat Giegue with a weapon of any kind. [PAUSE]You must SING my lullaby, with all your feelings... [PAUSE]SING my lullaby with all your heart. [PAUSE][03 01]
+864= [03 21] recovered completely!
+866: [03 10]! [PAUSE] I am grateful to your family. [PAUSE][03 01]
+867: Your Great-Grandparents, [PAUSE] George and Maria raised me. [PAUSE][03 01]
+868: But, George stole vital information [PAUSE] from our planet that can be used [PAUSE] to betray my people... [PAUSE][03 01]
+869: And now, one of his descendants [PAUSE] is obstructing our plans, [PAUSE] and must be stopped!! [PAUSE] [03 10]! I am talking about you! [PAUSE][03 01]
+86A: Go home now! [PAUSE] Perish with the rest of the ugly [PAUSE] Earth People. [PAUSE][03 01]
+86B: Foolish one, you cannot do a thing [PAUSE] with your meager powers... [PAUSE] Powers worthy of a lowly insect. [PAUSE][03 01]
+86C: [03 10]! You alone, [PAUSE] I may save you. Just you alone. [PAUSE] Board our Mother Ship with me. [PAUSE][03 01]
+86D: ...then, fall into long sleep [PAUSE] with your friends [PAUSE] and the other ugly Earth People. [PAUSE][03 01]
+86E: Stop singing.
+86F: STOP singing!
+870: STOP! Stop the song!
+871: STOP IT!! STOP THAT SONG!
+872: You puny little Earth bugs! Shut up, and STOP singing!!
+873: The SONG...
+874: STOP IT!!!
+875: !!!!!
+876: Stop... Pleeease, stop!
+877: !!!!!!!
+878: ........
+879: How could I be defeated [PAUSE] by a song like that? [PAUSE][03 01]
+87A: I will... sometime... [PAUSE][03 01]
+87B: [03 10]! We SHALL meet again! [PAUSE][03 01]
+
+// Opening story, "80 years have passed", naming prompts and the names players can't use
+@F7DC00: In the early 1900's, a dark[BREAK]shadow covered a small[BREAK]country town in rural[BREAK]America.  At that time, a[BREAK]young married couple[BREAK]vanished mysteriously from[BREAK]their home.[BREAK][BREAK]The man's name was George,[BREAK]the woman's name was Maria.[BREAK][BREAK]Two years later, as suddenly[BREAK]as he left, George returned.[BREAK]He never told anyone where[BREAK]he had been or what he had[BREAK]done.  But, he began an odd[BREAK]study, all by himself.[BREAK]As for Maria, his wife...[BREAK]She never returned.[END]
+@FE7C00: What's this boy's name?[END]
+@FE7C30: What's this girl's name?[END]
+@FE7C60: This other boy's name?[END]
+@FE7C90: This last boy's name?[END]
+@F7E000: 80 years have passed[BREAK][BREAK]since then.[END]
+@FE80C0: ABC[BREAK]George[BREAK]Mimmie[BREAK]Minnie[BREAK]Pippi[BREAK]Duncan[BREAK]Suzy[BREAK]Abbot[BREAK]Abbott[BREAK]Laura[BREAK]Gyiyg[BREAK]Giegue[BREAK]Giygas[BREAK]Mary[BREAK]Maria[BREAK]EVE[BREAK]Eve[BREAK]Nancy[BREAK]Ullrich[BREAK]Wally[BREAK]Kelly[BREAK]Juana[BREAK] [BREAK]  [BREAK]   [BREAK]    [BREAK]     [BREAK]      [BREAK][END]

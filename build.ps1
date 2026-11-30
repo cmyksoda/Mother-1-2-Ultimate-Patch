@@ -19,6 +19,8 @@ $hack_asm_file      = "m2-hack.asm"         # implicitly rooted in src_dir
 $file_hack_asm_file = "src/m2-file.asm"
 $file_inc_asm_file  = "working/m2-file.asm"
 $m1_patch_file      = "src/m1/mother12-english-v1.01.ips"
+$m1_script_file     = "src/m1/m1-script-earthbound.txt"
+$m1_char_table_file = "src/m1/m1-char-table.txt"
 
 # Tomato's records below the MOTHER 1 area are his intro card and MOTHER 2 menus, which this build replaces.
 $m1_area_start      = 0xF00000
@@ -56,6 +58,7 @@ $base_c_address         = 0x83755B8;
 $scripttool_cmd         = "bin/ScriptTool/ScriptTool.dll"
 $rendercastroll_cmd     = "bin/RenderCastRoll/RenderCastRoll.dll"
 $setdefaultnames_cmd    = "bin/SetDefaultNames/SetDefaultNames.dll"
+$m1script_cmd           = "bin/M1Script/M1Script.dll"
 $renderstaffcredits_cmd = "bin/RenderStaffCredits/RenderStaffCredits.dll"
 $gcc_cmd                = "arm-none-eabi-gcc"
 $ld_cmd                 = "arm-none-eabi-ld"
@@ -121,7 +124,8 @@ $link_script_contents =
 #EndRegion Variables
 
 #Region Edition
-# M12_EDITION=mother keeps MOTHER branding (the GBA's own title and cartridge, "MOTHER 2" in the script).
+# M12_EDITION=mother keeps MOTHER branding (the GBA's own title and cartridge, "MOTHER 2" in the script) and Tomato's
+# MOTHER 1 script; the default earthbound edition swaps in the EarthBound Beginnings script.
 $edition = if ($Env:M12_EDITION) { $Env:M12_EDITION } else { "earthbound" }
 if ($edition -notin "earthbound", "mother")
 {
@@ -548,6 +552,13 @@ while ([Text.Encoding]::ASCII.GetString($patch_bytes, $i, 3) -ne "EOF")
 }
 
 [IO.File]::WriteAllBytes($output_rom_file, $rom_bytes)
+
+if ($edition -eq "earthbound")
+{
+    "Replacing Tomato's MOTHER 1 script with $m1_script_file..."
+    & dotnet $m1script_cmd $output_rom_file $m1_script_file $m1_char_table_file
+    if ($LASTEXITCODE -ne 0) { exit -1 }
+}
 
 # -------------------------- GENERATE SYMBOLS -----------------------
 "Generating $output_rom_sym_file..."

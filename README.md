@@ -14,7 +14,7 @@ The two original patches weren't made to work together. A large amount of data o
 ## Editions
 
 - **EarthBound**:
-  - MOTHER 1 will use the official EarthBound Beginnings script, with Tomato's text in spots where the Beginnings script is missing anything.
+  - MOTHER 1 uses the official EarthBound Beginnings script, with Tomato's text in spots where the Beginnings script is missing anything.
   - MOTHER 2 uses EarthBound's English script and branding. 
 - **MOTHER**:
   - Tomato's MOTHER 1.

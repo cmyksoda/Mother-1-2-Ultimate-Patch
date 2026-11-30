@@ -9,3 +9,5 @@ if ($LASTEXITCODE -ne 0) { exit -1 }
 if ($LASTEXITCODE -ne 0) { exit -1 }
 & dotnet build tools/RenderStaffCredits -o "$([IO.Path]::Combine($pwd, "bin/RenderStaffCredits"))"
 if ($LASTEXITCODE -ne 0) { exit -1 }
+& dotnet build tools/M1Script -o "$([IO.Path]::Combine($pwd, "bin/M1Script"))"
+if ($LASTEXITCODE -ne 0) { exit -1 }
