@@ -454,3 +454,13 @@ Do something similar for the tilemap, and then you're done! (You can use labels 
 [break7]: break7.png
 [tilemap-offset]: tilemap-offset.png
 [monotoli]: monotoli.png
+
+## Worked example: the Twoson theater sign (issue #94)
+
+The Chaos Theater marquee read "TONZURA / BROTHERS" (the Runaway Five's Japanese name). The fix in `src/m2-localize.asm`:
+
+* **Tileset:** the Twoson tileset is an LZ77 stream at 0x83BD6DC (one pointer to it, in the Twoson map record at 0x82D9BB4). Eight free tiles (562, 563, 594, 595, 627, 781, 782, 783) got the new portrait pieces and the letters Y, F and V; the other letters reuse the shared alphabet tiles that the CHAOS THEATER and TWOSON signs use. The recompressed stream (13601 bytes) is smaller than the original (13798), so it's written in place.
+* **Arrangements:** the sign spans blocks 590 and 591 of the Twoson area's two arrangement tables (bottom layer at 0x839BBD0, top layer at 0x83B4DD0; each starts with a 2801-entry offset table). Their 64-entry (8x8 tile) blocks were edited to point at the new tiles with palette 6, and the recompressed blocks are written into the moved copies inside `moved_graphics_table`, each within its original 4-byte-aligned slot.
+* **Reference:** the new pixels match EarthBound's sign exactly (Legends of Localization's Twoson comparison, https://legendsoflocalization.com/?p=305).
+
+The ending credits may still show the old sign: a picture bundle at 0x88906A0 (table at 0x873114C) contains the original sign's tiles.
