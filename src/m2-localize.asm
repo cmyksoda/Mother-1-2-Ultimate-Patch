@@ -5,6 +5,7 @@
 .org 0x874d4bc :: .incbin "data/m2-runaway-five.bin" //Runaway Five Sprites
 .org 0x8764E3C :: .incbin "data/m2-iron-statues.bin" //Iron Pencil & Iron Eraser Statues
 .org 0x877EE3C :: .incbin "data/m2-cola-truck.bin" //Stickman truck
+.org 0x878007c :: .incbin "data/m2-runaway-bus.bin" //EarthBound relettered the bus from TONZURA to RUNAWAY
 
 //Compressed graphics, written in place: each stream must fit its original slot, and nothing checks that
 .org 0x83BD6DC :: .incbin "data/m2-twoson-tileset_[c].bin" //Twoson tileset: Tonzura Brothers->Runaway Five sign
