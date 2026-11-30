@@ -55,3 +55,29 @@ pop     {pc}
 
 
 //==============================================================================
+
+//==============================================================================
+//Data fixes: values the GBA port changed from the SNES game. The .org patches
+//below leave the code position where it was, so the files included after this one are unaffected.
+m2_bugfixes_code_end:
+
+//The GBA port lowered Paula's Speed growth; the SNES games and EarthBound use 8
+.org 0x8B1F26A :: db 8
+
+//The GBA port gave the Coin of slumber a stray fourth argument; the SNES games use 0
+.org 0x8B1DBEC :: dh 0
+
+//The GBA port gave the Slime generator the Teddy bear's arguments; the SNES games use 0
+.org 0x8B1E4A6 :: dh 0,0,0
+
+//The GBA port sells the Moon beam gun for 25 less (4425); the SNES games use 4450
+.org 0x8B1D8E8 :: dh 4450
+
+.ifndef m12_edition_mother
+//The GBA port gave the Evil Eye + Mechanical Octobot battle a recolored copy (palette 0x6E, speed 6)
+//of background 116; EarthBound keeps the original, the MOTHER edition keeps the GBA's.
+.org 0x8B23109 :: db 0x2B
+.org 0x8B23110 :: db 7
+.endif
+
+.org m2_bugfixes_code_end
