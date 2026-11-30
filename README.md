@@ -22,8 +22,18 @@ The two original patches weren't made to work together. A large amount of data o
 
 ## Progress
 
-- Fixes for the open issues of jeffman's translation are in progress. The coffee and tea scenes already have EarthBound's line spacing and scroll speed ([#104](https://github.com/jeffman/Mother2GbaTranslation/issues/104)).
-- Fixing bugs that the GBA port added comes next. 
+- Fixes for the open issues of jeffman's translation are in progress. Fixed so far:
+  - The coffee and tea scenes have EarthBound's line spacing and scroll speed ([#104](https://github.com/jeffman/Mother2GbaTranslation/issues/104)).
+  - Twoson's Chaos Theater marquee reads RUNAWAY FIVE, like EarthBound ([#94](https://github.com/jeffman/Mother2GbaTranslation/issues/94)). The theater photo in the ending credits and the lettering on the Runaway Five's bus show it too.
+  - Battle menus no longer flash half-drawn or mixed text ([#83](https://github.com/jeffman/Mother2GbaTranslation/issues/83), [#151](https://github.com/jeffman/Mother2GbaTranslation/issues/151)).
+  - Choosing an item's target in battle plays the select sound once ([#124](https://github.com/jeffman/Mother2GbaTranslation/issues/124)), and the targeting screen looks like EarthBound's, without the item name window ([#152](https://github.com/jeffman/Mother2GbaTranslation/issues/152), in part).
+  - Guns can't SMAAAASH, as in EarthBound ([#159](https://github.com/jeffman/Mother2GbaTranslation/issues/159)). The GBA game treated Shoot as Bash.
+- Fixes for bugs that the GBA port added are in progress too. Fixed so far:
+  - Enemies no longer get the party's minimum Guts of 25 when rolling for SMAAAASH.
+  - Paula's Speed growth, stray values on the Coin of slumber and the Slime generator, and the Moon beam gun's price (4425, now 4450) match the Super Famicom game again.
+- MOTHER 2's music mixes at 15768 Hz instead of 10512 Hz, so it sounds less muffled.
+- In the EarthBound edition's MOTHER 1, the Goods-Keepers' lines are rewrapped to fit their small window.
+- Next: more of EarthBound's graphics for the EarthBound edition, then stereo and fixes for MOTHER 2's instruments and tuning.
 
 ## Building
 
