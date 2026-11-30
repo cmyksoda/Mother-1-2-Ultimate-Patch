@@ -2502,6 +2502,15 @@ disclaimer_map:
 .definelabel m2_title_teardown      ,0x8000C28
 
 //==============================================================================
+// Sound hacks
+//==============================================================================
+
+// MOTHER 2's stock 10512 Hz mixer sounds muffled; at 15768 Hz, 264 samples x 6 frames still fill its 1584-byte buffer.
+// MOTHER 1 mostly uses the chip channels, so its own setting stays stock.
+.org 0x80F3378 :: dw 0x0095F800 // M2 m4aSoundInit
+.org 0x80016CC :: dw 0x0095F89E // M2 boot wrapper's second sound-mode call
+
+//==============================================================================
 // Code files
 //==============================================================================
 
