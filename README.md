@@ -18,7 +18,7 @@ The two original patches weren't made to work together. A large amount of data o
   - MOTHER 2 uses EarthBound's English script and branding. 
 - **MOTHER**:
   - Tomato's MOTHER 1.
-  - MOTHER 2 also uses the English script, but strips its branding: the title screen shows MOTHER 2 without its Japanese subtitle, and its original cartridge art. 13 script lines that said "EarthBound" now say "MOTHER 2".
+  - MOTHER 2 also uses the English script, but strips its branding: the title screen shows MOTHER 2 with the English subtitle "GIYGAS / STRIKES BACK!" in place of the Japanese one, and its original cartridge art. 13 script lines that said "EarthBound" now say "MOTHER 2".
 
 ## Progress
 

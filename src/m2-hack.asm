@@ -1793,7 +1793,7 @@ nop
 .org 0x80A5F5C :: bl extra_event_end_question_mark
 
 //==============================================================================
-// M2 Title hacks (the MOTHER edition keeps the original title, minus its subtitle)
+// M2 Title hacks (the MOTHER edition keeps the original title, with an English subtitle)
 //==============================================================================
 
 .ifndef m12_edition_mother
@@ -2016,9 +2016,16 @@ nop
 
 .else
 
-// OAM group 6 (the subtitle and its (R)) must keep one entry, so leave only the (R) and disable it.
-.org 0x8712F40 :: dw 0x8712F00, 1
-.org 0x8712F00 :: dh 0x0200
+// OAM group 6 (offsets from 152,123): the subtitle's two sprites, then the original (R).
+.org 0x8712F40 :: dw 0x8712EF0, 3
+.org 0x8712EF0 :: dh 0x40F8, 0xC002, 0x1100, 0   // 64x32, tile 256
+.org 0x8712EF8 :: dh 0x80F8, 0x4042, 0x1108, 0   // 8x32, tile 264
+.org 0x8712F00 :: dh 0x00FF, 0x4046, 0x10C7, 0   // 16x16 (R), tile 199
+
+// The title scenes load their OBJ tiles from a copy with the subtitle (tools/make-title-subtitle.py).
+.org 0x82D6B54 :: dw m2_title_text_mother
+.org 0x82D6B8C :: dw m2_title_text_mother
+.org 0x82D6BC4 :: dw m2_title_text_mother
 
 .endif
 
@@ -2359,6 +2366,12 @@ m2_title_text_params:
 .org m2_title_text_params + 0x9C :: dw m2_title_text_params + 0x60
 .org m2_title_text_params + 0xA4 :: dw m2_title_text_params + 0x64
 .org m2_title_text_params + 0xAC :: dw m2_title_text_params + 0x68
+
+.else
+
+.align 4
+m2_title_text_mother:
+.incbin "data/m2-title-text-mother.bin"
 
 .endif
 
