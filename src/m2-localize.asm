@@ -13,6 +13,12 @@
 .org moved_graphics_table + 0x43D00 :: .incbin "data/m2-twoson-sign-b590_[c].bin" //Sign blocks, top layer
 .org moved_graphics_table + 0x43D4C :: .incbin "data/m2-twoson-sign-b591_[c].bin"
 
+//The ending's Chaos Theater photo reuses the map sign's art, so it gets the same Runaway Five sign
+.org 0x88906A0 :: .incbin "data/m2-chaos-photo-tiles.bin"
+.org 0x88A82A0 + (2 * 32 + 4) * 2 :: dh 0x100E, 0x100D, 0x100B, 0x100F, 0x1057, 0x100F, 0x1058
+.org 0x88A82A0 + (3 * 32 + 4) * 2 :: dh 0x1059, 0x105A, 0x105B, 0x101A, 0x0017, 0x0017, 0x0017, 0x0017
+.org 0x88A3220 + 1 * 0x20 + 8 * 2 :: dh 0x2150 //the new portrait's tie needs a color, and this slot was unused
+
 //Palettes
 .org 0x873d99c :: .incbin "data/m2-iron-statues-palette.bin" //Iron Pencil Statue Palette
 .org 0x87d427c :: .incbin "data/m2-iron-statues-palette.bin" //Iron Eraser Statue Palette
