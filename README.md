@@ -1,105 +1,55 @@
-| Branch | Status |
-| --- | --- |
-| `master` | [![Build](https://github.com/jeffman/Mother2GbaTranslation/actions/workflows/build_master.yml/badge.svg)](https://github.com/jeffman/Mother2GbaTranslation/actions/workflows/build_master.yml) |
-| `master` | [![Test](https://github.com/jeffman/Mother2GbaTranslation/actions/workflows/test_master.yml/badge.svg)](https://github.com/jeffman/Mother2GbaTranslation/actions/workflows/test_master.yml) |
+# MOTHER 1+2 Ultimate Patch
 
-# MOTHER 2 Translation for the GBA
-This is a work-in-progress translation patch for MOTHER 2 on the GBA.
+An English patch for MOTHER 1+2, the 2003 Game Boy Advance collection of MOTHER and MOTHER 2. One patch translates both games. MOTHER 2 builds on jeffman's [MOTHER 2 GBA translation](https://github.com/jeffman/Mother2GbaTranslation), made with Lorenzooone, PhoenixBound, and many contributors. MOTHER 1 builds on Tomato's 2011 [MOTHER 1+2 fan translation](http://mother12.earthboundcentral.com/), which fully translated it.
 
-## Discord
-Our Discord server is pretty active: https://discord.gg/ADXS5Ub
+> [!WARNING]
+> This is a work in progress. There's no release yet.
 
-## Hasn't it been done?
-There are at least two other projects that translate the MOTHER 2 side of the game:
-- Mato's menu text translation: [here](http://mother12.earthboundcentral.com/)
-- TheZunar123's full translation (in progress): [here](http://earthboundcentral.com/forum/viewtopic.php?f=3&t=526) and [here](http://forum.starmen.net/forum/Games/Mother2/Mother-2-Fan-Translation/page/1/)
+## Why
 
-## Why start another project?
-Neither of the above projects use a true variable-width-font (VWF) to render text. A VWF would look much better and would make the game more enjoyable.
+The two patches weren't made to work together. Both put an intro card on the same startup hook, and the new data in jeffman's MOTHER 2 build lands where Tomato kept his translation of MOTHER 2's menus. This patch builds MOTHER 2 from jeffman's source, then adds the MOTHER 1 part of Tomato's patch and one menu both games share. In testing, MOTHER 1 behaves like Tomato's patch and MOTHER 2 like jeffman's nightly build.
 
-Adding a VWF is hard, however. Mato explains [here](http://earthboundcentral.com/2011/04/a-look-at-the-mother-2-side/) why it's generally a very difficult task to fully translate the game, let alone to insert a VWF.
+## Editions
 
-A long time ago (before the release of the [MOTHER 3 Fan Translation](http://mother3.fobby.net)), I started working on a proof-of-concept VWF for MOTHER 2 on the GBA. It worked, but it quickly became apparent that the amount of hacking required would be huge; window-rendering functions contain a ton of repeated code and some of it is downright non-sensical.
+- **EarthBound Beginnings + EarthBound** (the default): MOTHER 2 uses EarthBound's English script and branding. MOTHER 1 is moving to the official EarthBound Beginnings script, with Tomato's text where that script has no line. Until that's merged, the default build uses Tomato's MOTHER 1.
+- **MOTHER** (`M12_EDITION=mother`):
+  - Tomato's MOTHER 1.
+  - MOTHER 2's original title screen without its Japanese subtitle, and its original cartridge art.
+  - 13 script lines that say "MOTHER 2" instead of "EarthBound".
 
-A few years after that, I tried it again from scratch with the intent of having a more organized codebase. It went much better, but I was soon limited by not having any translated dialogue, rather than not having a VWF; I couldn't test much of my VWF code without any English text inserted into the ROM.
+## Progress
 
-## Now what?
-This project aims to both complete the VWF codebase and to provide a tool for translating the game's dialogue. My new intent is to bring the hack to a state where I can just sit down and translate text efficiently in my spare time with a graphical tool. Not only that, but having such a tool means that other people can contribute!
+- Fixes for the open issues of jeffman's translation are in progress. The coffee and tea scenes already have EarthBound's line spacing and scroll speed ([#104](https://github.com/jeffman/Mother2GbaTranslation/issues/104)).
+- Fixing bugs that the GBA port added comes next. None are fixed by this project yet.
 
-## Screenshots
-![](./screenshots/itshappening2.png) ![](./screenshots/itshappening4.png) ![](./screenshots/itshappening5.png) ![](./screenshots/m2-status2.png) ![](./screenshots/m2-battle-slugs.png) ![](./screenshots/m2-fileselect.png)
+## Building
 
-# Building
+You need Podman or Docker, an unmodified MOTHER 1+2 (Japan) ROM (SHA-1 `f27336b9c96ca2d06c34e07a61a78538deac32b3`), and an unheadered EarthBound (USA) ROM (SHA-1 `d67a8ef36ef616bc39306aa1b486e1bd3047815a`). No ROM is included.
 
-## Building with Docker
-Docker allows easily building without having to install the dependencies.
+1. Copy them to `bin/m12fresh.gba` and `bin/eb.smc`.
+2. In the repository folder, run the MOTHER 2 translation's build image. This is the tested command, with rootless Podman:
+   ```sh
+   podman run --rm --userns=keep-id -v "$PWD":/home/m2gba/src:Z docker.io/lorenzooone/m2gba_translation:patch_builder
+   ```
+   With Docker, run the image as root, the way the upstream project's CI does:
+   ```sh
+   docker run --rm -u root -v "$PWD":/home/m2gba/src lorenzooone/m2gba_translation:patch_builder
+   ```
+   For the MOTHER edition, add `-e M12_EDITION=mother` before the image name. If `out/m12.ips` doesn't appear, the container couldn't write to the folder.
+3. Apply `out/m12.ips` to the MOTHER 1+2 (Japan) ROM with any IPS patcher.
 
-1. Put a MOTHER 1+2 ROM in `bin/m12fresh.gba`
-2. While in the root of the project, run: `docker run --rm -it -v ${PWD}:/home/m2gba/src lorenzooone/m2gba_translation:builder`
+## Credits
 
-The output will be inside the newly created `out` folder.
+- **MOTHER 2 translation, font and tools:** jeffman, Lorenzooone, PhoenixBound, and the text contributors in [CONTRIBUTORS.txt](CONTRIBUTORS.txt).
+- **MOTHER 1 translation:** Tomato, with hacking help from Jeffman.
+- **EarthBound and EarthBound Beginnings scripts:** Nintendo's official English releases.
 
-## Manually Building
+## License
 
-### Dependencies
-- [.NET Core 2.1 or later](https://dotnet.microsoft.com/download)
-- [PowerShell Core 6.0 or later](https://docs.microsoft.com/en-us/powershell/scripting/install/installing-powershell?view=powershell-6)
-- [GNU Arm Embedded Toolchain](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads)
-- [armips](https://github.com/Kingcom/armips)
-- Unmodified MOTHER 1+2 ROM (SHA-1 `F27336B9...`)
-- Unmodified, unheadered EarthBound ROM (SHA-1 `D67A8EF3...`)
-- (Optional) For building the GUI script tool: [.NET Core 3.0 or later](https://dotnet.microsoft.com/download/dotnet-core/3.0)
+The MOTHER 1+2 Ultimate Patch is free software under the [MIT License](LICENSE), like the MOTHER 2 translation it builds on.
 
-1. One-time setup
-    1. Install .NET Core 2.1, PowerShell Core, and GNU Arm Embedded Toolchain. Make sure the Arm toolchain's `bin` folder is in your `PATH`.
-    2. Create a `bin` folder in the root of the repo.
-    3. Copy MOTHER 1+2 ROM to `bin/m12fresh.gba`.
-    4. Copy EarthBound ROM to `bin/eb.smc`.
-    5. Run `build-tools.ps1`.
-        - Windows: `.\build-tools.ps1` in a PowerShell prompt
-        - Linux and MacOS: `pwsh build-tools.ps1`
-    6. Copy/build `armips` to `bin`.
-        - Windows: grab the latest release [here](https://github.com/Kingcom/armips/releases) and copy the executable to `bin/armips.exe`.
-        - Linux: follow the [README](https://github.com/Kingcom/armips/blob/master/Readme.md) to build `armips` and copy the executable to `bin/armips`.
-        - MacOS: grab the latest release [here](https://github.com/Emory-M/armips/releases) and copy the executable to `bin/armips`.
-2. Building the ROM
-    1. Run `build.ps1`.
-    2. The default compiled ROM is copied to `bin/m12.gba`.
-3. (Optional) Build the GUI script tool:
-    1. `dotnet build tools/ScriptTool` (don't set the output directory)
-    2. `dotnet build tools/ScriptToolGui -o bin/ScriptToolGui`
-    3. Run with `dotnet bin/ScriptToolGui/ScriptToolGui.dll` (or just run the EXE file directly).
+The MOTHER 1+2 Ultimate Patch isn't affiliated with Nintendo.
 
-# Testing
+---
 
-## Testing with Docker
-Docker allows easily testing without having to install the dependencies.
-
-1. Put a MOTHER 1+2 ROM in `bin/m12fresh.gba`
-2. While in the root of the project, run: `docker run --rm -it -v ${PWD}:/home/m2gba/src lorenzooone/m2gba_translation:tester`
-
-## Manually Testing
-
-### Dependencies
-- [mGBA 0.9.3 or later, or nightly built after Nov 29, 2021](https://mgba.io/downloads.html)
-- [Building dependencies](#Building)
-
-1. One-time setup
-    1. Install .NET Core 2.1, PowerShell Core, and GNU Arm Embedded Toolchain. Make sure the Arm toolchain's `bin` folder is in your `PATH`.
-    2. Create a `bin` folder in the root of the repo.
-    3. Copy MOTHER 1+2 ROM to `bin/m12fresh.gba`.
-    4. Copy EarthBound ROM to `bin/eb.smc`.
-    5. Run `build-tools.ps1`.
-        - Windows: `.\build-tools.ps1` in a PowerShell prompt
-        - Linux and MacOS: `pwsh build-tools.ps1`
-    6. Copy/build `armips` to `bin`.
-        - Windows: grab the latest release [here](https://github.com/Kingcom/armips/releases) and copy the executable to `bin/armips.exe`.
-        - Linux: follow the [README](https://github.com/Kingcom/armips/blob/master/Readme.md) to build `armips` and copy the executable to `bin/armips`.
-        - MacOS: grab the latest release [here](https://github.com/Emory-M/armips/releases) and copy the executable to `bin/armips`.
-    7. Copy/build `mgba-sdl` to `bin`.
-        - You can also use mgba-QT (which is normally named mgba), but you will need to change the name of the executed program in `test.ps1`.
-2. Running the tests
-    1. Run `test.ps1`.
-    2. The default compiled ROM is copied to `bin/m12test.gba`.
-    3. The tests' log will be in `bin/test.log`.
-    4. The output will also be visible in the console.
+*This project was made with AI assistance. For more information, see [my AI usage statement](https://github.com/cmyksoda/cmyksoda/blob/main/AI_USAGE.md).*
