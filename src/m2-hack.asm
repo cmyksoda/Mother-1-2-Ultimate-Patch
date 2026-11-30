@@ -1352,11 +1352,18 @@ nop
 .org 0x80B3A80 :: dw flyover_tea
 .org 0x80B3AA4 :: dw flyover_coffee
 
-//Change line size to 0x20 pixels
-//.org 0x80B3ABA :: add r0,#0x20
-//.org 0x80B3B0C :: mov r1,#0x3F :: and r0,r1 :: nop
-//.org 0x80B4162 :: bl flyover_scroll_routine :: b 0x80B41B0
-//.org 0x80B3B44 :: dw 0x85000900
+// Coffee/tea scenes: EarthBound's 32 pixel lines and 0.25 pixel per frame scroll (JP: 18 and 0.3125),
+// buffered in 64 pixel blocks instead of 72. The scroll counter is 8.8 fixed point (0x2000 = one line).
+.org 0x80B37F4 :: mov r3,#0x80                 // scroll speed (+0x40 after the shift)
+.org 0x80B3ABA :: add r0,#0x20                 // line pitch
+.org 0x80B3AF8 :: mov r2,#0xE0                 // subtract one line (0xE000)
+.org 0x80B3B3C :: dw 0x1FFF                    // scroll until one full line has passed
+.org 0x80B31DC :: mov r1,#0x40                 // block size: letters
+.org 0x80B3B0C :: mov r1,#0x40                 // block size: clear check
+.org 0x80B4164 :: mov r1,#0x40                 // block size: VRAM copy
+.org 0x80B416A :: lsl r1,r0,#6 :: nop          // block row = 64 * block
+.org 0x80B4170 :: nop
+.org 0x80B4174 :: mov r0,#7                    // 8 tile rows per block
 
 
 //Flyover remapping
