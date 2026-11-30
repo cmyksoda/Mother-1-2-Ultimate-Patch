@@ -1,0 +1,3 @@
+// MOTHER edition: Tomato's text, edited in place (the same @ADDRESS lines as m1-script-earthbound.txt).
+// 36A: the Goods-Keepers' small window holds 19 characters, so "I can't hold on to your" and "I'm selfish like that." clipped.
+@F8B996: @Oh, whoops.[BREAK][PAUSE]@I can't hold on to[BREAK]your [03 1D].[BREAK][PAUSE]@I'm selfish like[BREAK]that.[BREAK]

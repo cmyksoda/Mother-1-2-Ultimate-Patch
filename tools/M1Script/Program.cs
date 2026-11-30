@@ -16,9 +16,10 @@ namespace M1Script
 
         static int Main(string[] args)
         {
-            if (args.Length != 3)
+            bool inPlaceOnly = args.Length == 4 && args[3] == "--in-place-only";
+            if (args.Length != 3 && !inPlaceOnly)
             {
-                Console.WriteLine("Usage: M1Script <rom> <script> <char table>");
+                Console.WriteLine("Usage: M1Script <rom> <script> <char table> [--in-place-only]");
                 return -1;
             }
 
@@ -30,12 +31,18 @@ namespace M1Script
                 ScriptFile script = ScriptFile.Load(args[1]);
                 CharTable table = CharTable.Load(args[2]);
 
-                int textEnd = InsertEntries(rom, script, table);
+                // The MOTHER edition keeps Tomato's script and only patches strings in place, so it asks for that by name;
+                // an empty script for the other edition still fails on its missing slots.
+                if (inPlaceOnly && (script.Entries.Count > 0 || script.InPlace.Count == 0))
+                    throw new InvalidOperationException($"{args[1]} must hold only in-place lines when --in-place-only is given");
+                int textEnd = inPlaceOnly ? TextStart : InsertEntries(rom, script, table);
                 foreach (var item in script.InPlace)
                     InsertInPlace(rom, item.Key, Compile(table, item.Value, $"The string at 0x{item.Key:X6}"));
 
                 File.WriteAllBytes(args[0], rom);
-                Console.WriteLine($"Inserted {script.Entries.Count} script entries up to 0x{textEnd:X} and {script.InPlace.Count} in-place strings");
+                Console.WriteLine(inPlaceOnly
+                    ? $"Kept Tomato's script and wrote {script.InPlace.Count} in-place strings"
+                    : $"Inserted {script.Entries.Count} script entries up to 0x{textEnd:X} and {script.InPlace.Count} in-place strings");
                 return 0;
             }
             catch (Exception e) when (e is FormatException || e is OverflowException || e is ArgumentException || e is InvalidOperationException ||
@@ -100,6 +107,9 @@ namespace M1Script
 
             if (address + bytes.Length > end)
                 throw new InvalidOperationException($"The string at 0x{address:X6} is {bytes.Length} bytes, but the old text leaves room for {end - address}");
+            // Without [END] the text must end where the old text did, or it would run into the next string.
+            if (bytes[bytes.Length - 1] != 0 && (address + bytes.Length >= rom.Length || rom[address + bytes.Length] != 0))
+                throw new InvalidOperationException($"The string at 0x{address:X6} must end with [END] or stop at the old text's terminator");
             Array.Copy(bytes, 0, rom, address, bytes.Length);
         }
 
