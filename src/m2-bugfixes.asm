@@ -73,4 +73,23 @@ m2_bugfixes_code_end:
 //The GBA port sells the Moon beam gun for 25 less (4425); the SNES games use 4450
 .org 0x8B1D8E8 :: dh 4450
 
+//The GBA port committed Shoot as Bash (a hard-coded 4), so guns could SMAAAASH and were halved by
+//guard or shield; EarthBound's guns do neither. This returns the chosen action like the other confirm paths.
+.org 0x80DC636 :: ldrh r7,[r0,#2]
+
+//The GBA port gave enemies the party's SMAAAASH guts floor of 25; EarthBound floors only the party and
+//NPC allies (battler +0x5C is 0 for them), so a 0-guts enemy can never SMAAAASH.
+.org 0x80E8508
+ldr     r0,[r6,#0]
+mov     r2,#0x5C
+ldrb    r2,[r0,r2]
+mov     r1,#0x6E
+ldrsh   r0,[r0,r1]
+cmp     r2,#0
+bne     @@roll
+cmp     r0,#25
+bge     @@roll
+mov     r0,#25
+@@roll:
+
 .org m2_bugfixes_code_end
