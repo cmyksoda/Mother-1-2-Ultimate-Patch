@@ -1786,8 +1786,10 @@ nop
 .org 0x80A5F5C :: bl extra_event_end_question_mark
 
 //==============================================================================
-// M2 Title hacks
+// M2 Title hacks (skipped in the MOTHER edition)
 //==============================================================================
+
+.ifndef m12_edition_mother
 
 .definelabel m2_title_sequence_00, 0x80117E0
 .definelabel m2_title_sequence_01, 0x8011802
@@ -2005,6 +2007,8 @@ nop
 .org 0x8712F10 :: .incbin "data/m2-title-text-oam-entries.bin"
 .org 0x8712FB0 :: dw m2_title_text_params, m2_title_text_params + 0x6C
 
+.endif
+
 //==============================================================================
 // Move stuff around in order to make space for the code
 //==============================================================================
@@ -2019,8 +2023,10 @@ nop
 .org 0x800ECB2 :: bl writeLumineHallText
 
 //==============================================================================
-// Cartridge choosing screen hacks
+// Cartridge choosing screen hacks (skipped in the MOTHER edition)
 //==============================================================================
+
+.ifndef m12_edition_mother
 
 .org 0x8013C62 :: bl change_palette_needed_foreground
 .org 0x8013CAA :: bl change_palette_needed_background
@@ -2033,11 +2039,15 @@ nop
 m12_cartridge_palettes:
 .incbin "data/m2-cartridge-palettes.bin"
 
+.endif
+
 //==============================================================================
-// Gas station screen hacks
+// Gas station screen hacks (the pre-title screen, skipped in the MOTHER edition)
 //==============================================================================
 
+.ifndef m12_edition_mother
 .org 0x8012BF4 :: dw m2_gas_station
+.endif
 
 //==============================================================================
 // First function hacks
@@ -2225,9 +2235,11 @@ dw      give_dead_full
 m2InsaneCultist:
 .incbin "data/m2-insane-cultist.bin"
 
+.ifndef m12_edition_mother
 .align 4
 m2_gas_station:
 .incbin "data/m2-gas-station_[c].bin"
+.endif
 
 .align 2
 m2_coord_table_file:
@@ -2281,6 +2293,8 @@ m2_end_frame1:
 optimized_byte_4bpp_to_1bpp_table:
 .incbin "data/optimized-byte-4bpp-to-1bpp-table.bin"
 
+.ifndef m12_edition_mother
+
 .align 4
 m12_cartridge_palettes_dimmed:
 .incbin "data/m12-cartridge-palettes-dimmed.bin"
@@ -2332,6 +2346,8 @@ m2_title_text_params:
 .org m2_title_text_params + 0x9C :: dw m2_title_text_params + 0x60
 .org m2_title_text_params + 0xA4 :: dw m2_title_text_params + 0x64
 .org m2_title_text_params + 0xAC :: dw m2_title_text_params + 0x68
+
+.endif
 
 .org 0x8FEE000
 disclaimer_palette:
@@ -2457,6 +2473,8 @@ disclaimer_map:
 .include "m2-compiled.asm"
 .include "m2-flyover.asm"
 .include "m12-intro.asm"
+.ifndef m12_edition_mother
 .include "m2-title.asm"
+.endif
 
 .close

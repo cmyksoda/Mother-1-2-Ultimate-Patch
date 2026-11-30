@@ -23,6 +23,7 @@ $m1_patch_file      = "src/m1/mother12-english-v1.01.ips"
 # Tomato's records below the MOTHER 1 area are his intro card and MOTHER 2 menus, which this build replaces.
 $m1_area_start      = 0xF00000
 $m1_shared_records  = 0xFC424, 0xFC460    # the shared speed/level menu text
+$m1_cartridge_tiles = 0x6DD794, 0x6E5794  # his English select header is drawn into the cartridge art the MOTHER edition keeps
 
 $input_c_files =
     "src/c/ext.c",
@@ -118,6 +119,25 @@ $combine_script_contents =
 $link_script_contents =
 "SECTIONS { .text 0x$($base_c_address.ToString('X')) : { *(.text .data .rodata*) } }"
 #EndRegion Variables
+
+#Region Edition
+# M12_EDITION=mother keeps MOTHER branding (the GBA's own title and cartridge, "MOTHER 2" in the script).
+$edition = if ($Env:M12_EDITION) { $Env:M12_EDITION } else { "earthbound" }
+if ($edition -notin "earthbound", "mother")
+{
+    Write-Host "Error: M12_EDITION must be earthbound or mother, not $edition"
+    exit -1
+}
+
+$asm_edition_args = @()
+if ($edition -eq "mother")
+{
+    $scripttool_args += "-overlay", "$working_dir/m12-strings-mother.txt"
+    $input_c_files = $input_c_files | Where-Object { $_ -ne "src/c/title.c" }
+    $gcc_args += "-DM12_EDITION_MOTHER"
+    $asm_edition_args = "-definelabel", "m12_edition_mother", "1"
+}
+#EndRegion Edition
 
 #Region Functions
 class Symbol
@@ -471,7 +491,7 @@ $exported_symbols | Sort-Object -Property Name | ForEach-Object { ".definelabel 
 # ------------------------ ASSEMBLE HACK CODE -----------------------
 "Assembling $hack_asm_file..."
 "m12_rom equ `"../$output_rom_file`"" | Out-File -FilePath $file_hack_asm_file
-& $asm_cmd -root $src_dir -sym $hack_sym_file $hack_asm_file
+& $asm_cmd -root $src_dir @asm_edition_args -sym $hack_sym_file $hack_asm_file
 if ($LASTEXITCODE -ne 0) { exit -1 }
 Remove-Item -Path $file_hack_asm_file
 
@@ -519,7 +539,8 @@ while ([Text.Encoding]::ASCII.GetString($patch_bytes, $i, 3) -ne "EOF")
     if ($size -eq 0) { Write-Host "Error: RLE records aren't supported in $m1_patch_file"; exit -1 }
     $i += 5
 
-    if ($offset -ge $m1_area_start -or $m1_shared_records -contains $offset)
+    $in_cartridge_tiles = $edition -eq "mother" -and $offset -ge $m1_cartridge_tiles[0] -and $offset -lt $m1_cartridge_tiles[1]
+    if ($offset -ge $m1_area_start -or $m1_shared_records -contains $offset -or $in_cartridge_tiles)
     {
         [System.Array]::Copy($patch_bytes, $i, $rom_bytes, $offset, $size)
     }

@@ -14,6 +14,7 @@ namespace ScriptTool
         public bool DoMainText { get; set; }
         public string EbRom { get; set; }
         public string M12Rom { get; set; }
+        public string StringsOverlay { get; set; }
     }
 
     enum CommandType

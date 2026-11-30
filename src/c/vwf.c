@@ -1970,6 +1970,7 @@ void printCashWindow()
     m2_sub_d3c50();
 }
 
+#ifndef M12_EDITION_MOTHER
 void eb_cartridge_palette_change(bool background)
 {
     unsigned short *paletteDest = (unsigned short*)0x5000040;
@@ -1990,6 +1991,7 @@ void eb_cartridge_palette_change(bool background)
     else
         cpuset(&m12_cartridge_palettes[0x20], paletteDest, 0x50);
 }
+#endif
 
 // x, y, width: tile coordinates
 void print_blankstr_buffer(int x, int y, int width, byte *dest)

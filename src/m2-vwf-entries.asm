@@ -3276,6 +3276,8 @@ mov     r0,#0xA
 bl      store_pixels_overworld_buffer
 pop     {r0-r3,pc}
 
+.ifndef m12_edition_mother
+
 //==============================================================================
 //Change tile only if need be (it's different) - foreground call
 change_palette_needed_foreground:
@@ -3304,6 +3306,8 @@ mov     r0,r3
 bl      eb_cartridge_palette_change
 @@end:
 pop     {pc}
+
+.endif
 
 //==============================================================================
 //Prevents changing the palette based on the flavour for the cast roll sequence

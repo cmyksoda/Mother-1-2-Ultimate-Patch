@@ -106,7 +106,7 @@ namespace ScriptTool
         static void Usage()
         {
             Console.WriteLine("Usage:");
-            Console.WriteLine("  ScriptTool.exe [-decompile or -compile] [-misc] [-main] workingdirectory [ebrom m12rom]");;
+            Console.WriteLine("  ScriptTool.exe [-decompile or -compile] [-misc] [-main] [-overlay file] workingdirectory [ebrom m12rom]");;
         }
 
         static CommandOptions ParseCommandLine(string[] args)
@@ -142,6 +142,23 @@ namespace ScriptTool
             {
                 doMisc = true;
                 argList.Remove("-misc");
+            }
+
+            string overlay = null;
+            int overlayIndex = argList.IndexOf("-overlay");
+            if (overlayIndex >= 0)
+            {
+                if (overlayIndex + 1 >= argList.Count)
+                    return null;
+
+                overlay = argList[overlayIndex + 1];
+                if (!File.Exists(overlay))
+                {
+                    Console.WriteLine("File does not exist: " + Path.GetFullPath(overlay));
+                    return null;
+                }
+
+                argList.RemoveRange(overlayIndex, 2);
             }
 
             // Check for working directory
@@ -181,6 +198,7 @@ namespace ScriptTool
                 WorkingDirectory = working,
                 EbRom = ebRom,
                 M12Rom = m12Rom,
+                StringsOverlay = overlay,
                 Command = command,
                 DoMainText = doMain,
                 DoMiscText = doMisc
@@ -440,6 +458,10 @@ namespace ScriptTool
 
             // Get the strings
             string m12Strings = File.ReadAllText(Path.Combine(options.WorkingDirectory, "m12-strings-english.txt"));
+            if (options.StringsOverlay != null)
+            {
+                m12Strings = PreProcessStrings.ApplyOverlay(m12Strings, File.ReadAllText(options.StringsOverlay));
+            }
 
             // Preprocess the strings
             m12Strings = PreProcessStrings.PrepareMainText(m12Strings);
