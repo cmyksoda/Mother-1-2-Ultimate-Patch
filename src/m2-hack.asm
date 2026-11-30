@@ -91,6 +91,20 @@ mov     r3,6
 // Main battle window hacks
 //---------------------------------------------------------
 
+.org 0x80D7C52 :: bl battle_step_store //Stores what the battle menus printed into the buffer
+.org 0x80D7C80 :: bl battle_step_store
+.org 0x80DBEB2 :: bl dbeb2_battle_menu_init //Prints the command window into the buffer instead of the vram
+.org 0x80DBF9A :: bl printstr_hlight_buffer
+.org 0x80DBFC6 :: bl printstr_hlight_buffer
+.org 0x80DBFF2 :: bl printstr_hlight_buffer
+.org 0x80DC024 :: bl printstr_hlight_buffer
+.org 0x80DC042 :: bl printstr_hlight_buffer
+.org 0x80DC07A :: bl printstr_hlight_buffer
+.org 0x80DC0B0 :: bl printstr_hlight_buffer
+.org 0x80DC0F0 :: bl printstr_hlight_buffer
+.org 0x80DC152 :: bl printstr_hlight_buffer
+.org 0x80DC17C :: bl printstr_hlight_buffer
+.org 0x80DC1A0 :: bl printstr_hlight_buffer
 .org 0x80DC22A :: bl dc22a_load_buffer_battle
 .org 0x80DC8C8 :: lsl r1,r0,#4 :: nop //Fixes wrong pointer
 .org 0x80DC8DE :: nop :: nop //Removes useless print
@@ -99,8 +113,8 @@ mov     r3,6
 // PSI battle window hacks
 //---------------------------------------------------------
 
-.org 0x80E00C8 :: bl e02c6_print_target_store
-.org 0x80E02C6 :: bl e02c6_print_target_store
+.org 0x80E00C8 :: bl e02c6_print_target
+.org 0x80E02C6 :: bl e02c6_print_target
 .org 0x80E0762 :: bl initWindow_buffer
 .org 0x80E0776 :: bl print_window_with_buffer
 .org 0x80E07C2 :: bl clearWindowTiles_buffer
@@ -519,6 +533,9 @@ mov     r0,0x50
 //---------------------------------------------------------
 // E06EC hacks (PSI window in battle)
 //---------------------------------------------------------
+
+//Print the first class without storing it yet
+.org 0x80E077C :: bl e077c_battle_psi_first_print
 
 //Sets up for the target window
 .org 0x80E0854 :: bl e0854_psi_inner_window_battle
@@ -2502,5 +2519,6 @@ disclaimer_map:
 .ifndef m12_edition_mother
 .include "m2-title.asm"
 .endif
+.include "m2-battle-buffer.asm"
 
 .close

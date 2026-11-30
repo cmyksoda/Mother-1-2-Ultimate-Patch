@@ -470,11 +470,11 @@ bl      store_pixels_overworld
 pop     {pc}
 
 //==============================================================================
-//Prints the attack target choice menu and stores the buffer
-e02c6_print_target_store:
+//Prints the attack target choice menu, the buffer gets stored by battle_step_store
+e02c6_print_target:
 push    {lr}
 bl      printTargetOfAttack
-bl      store_pixels_overworld
+bl      set_battle_store_pending
 pop     {pc}
 
 //==============================================================================

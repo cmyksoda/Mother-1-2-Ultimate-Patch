@@ -2063,11 +2063,28 @@ int check_overworld_buffer()
     if(address == 0)
     {
         int tmp_counter = m2_buffer_counter;
-        address = (int)m2_malloc(OVERWORLD_BUFFER_SIZE);
+        address = (int)m2_malloc(OVERWORLD_BUFFER_SIZE + 1);
+        *((bool*)(address + OVERWORLD_BUFFER_SIZE)) = false;
         *((int*)(OVERWORLD_BUFFER_POINTER)) = address;
         m2_buffer_counter = tmp_counter;
     }
     return address;
+}
+
+//The battle menus print into the buffer and call this instead of storing it. The store happens
+//at the start of the next battle step, which is when the engine puts the new tilemap on screen.
+void set_battle_store_pending()
+{
+    *((bool*)(check_overworld_buffer() + OVERWORLD_BUFFER_SIZE)) = true;
+}
+
+void store_battle_buffer_if_pending()
+{
+    int address = *((int*)(OVERWORLD_BUFFER_POINTER));
+    if(address == 0 || !*((bool*)(address + OVERWORLD_BUFFER_SIZE)))
+        return;
+    *((bool*)(address + OVERWORLD_BUFFER_SIZE)) = false;
+    store_pixels_overworld_buffer(0x10);
 }
 
 void free_overworld_buffer()

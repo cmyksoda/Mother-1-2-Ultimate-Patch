@@ -24,7 +24,7 @@
 #define WINDOW_HEADER_TILE (WINDOW_HEADER_X + (WINDOW_HEADER_Y * 32))
 
 #define OVERWORLD_BUFFER_POINTER 0x2028008
-#define OVERWORLD_BUFFER_SIZE 0xA80
+#define OVERWORLD_BUFFER_SIZE 0xA80 //The byte after it is the battle store flag
 #define OVERWORLD_BUFFER check_overworld_buffer()
 
 #define CUSTOMCC_SET_X 0x5F
@@ -130,6 +130,8 @@ void highlight_talk_to();
 unsigned short printstr_hlight_buffer(WINDOW* window, byte* str, unsigned short x, unsigned short y, bool highlight);
 unsigned short printstr_hlight_pixels_buffer(WINDOW* window, byte* str, unsigned short x, unsigned short y, bool highlight);
 int check_overworld_buffer();
+void set_battle_store_pending();
+void store_battle_buffer_if_pending();
 void free_overworld_buffer();
 void load_pixels_overworld_buffer();
 void store_pixels_overworld_buffer(int totalYs);
