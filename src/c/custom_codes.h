@@ -5,6 +5,7 @@
 #include "locs.h"
 #include "window.h"
 #include "battle_data.h"
+#include "battle.h"
 
 #define INV_WINDOW_VALUE      4
 #define DIALOGUE_WINDOW_VALUE 2
@@ -51,7 +52,6 @@ extern byte m2_sub_daf84(short value);
 extern void m2_printnextch(WINDOW* window);
 
 extern unsigned short m2_enemy_attributes[];
-extern short m2_is_battle;
 extern byte m2_cstm_last_pc;
 extern BATTLE_DATA* m2_btl_user_ptr;
 extern BATTLE_DATA* m2_btl_target_ptr;

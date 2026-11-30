@@ -367,10 +367,12 @@ mov     r3,6
 .org 0x80E05C0 :: lsl r1,r0,#4 :: nop //Fixes wrong pointer
 .org 0x80E05D8 :: nop :: nop //Removes useless print
 .org 0x80E0C46 :: bl initWindow_cursor_buffer //initiates the goods window in battle
-.org 0x80E0CE4 :: bl e0ce4_redraw_battle_window_first_four //Reprints the background window for the target choosing items
-.org 0x80E0D1E :: bl printstr_hlight_buffer //Prints the chosen item
+.org 0x80E0CE4 :: bl e0ce4_redraw_battle_window_goods :: b 0x80E0D22 //Redraws the Goods command and skips the item's name window, as EB does
 .org 0x80E0EFA :: bl initWindow_buffer :: ldr r0,[r4,#0xC] :: bl print_window_with_buffer //Out of ally target window
 .org 0x80E0FAA :: bl e0faa_redraw_battle_window_first_two
+
+// Target confirmation plays the select sound and then the cursor-move one right after it
+.org 0x80E04F4 :: nop :: nop
 
 //---------------------------------------------------------
 // BAEF8 hacks (equip window)

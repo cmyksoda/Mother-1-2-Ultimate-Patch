@@ -3,15 +3,21 @@
 
 #include "vwf.h"
 
+extern short m2_is_battle;
+
 void printTargetOfAttack(short a, short target);
 void printBattleMenu(byte validXs, byte validYs, byte highlighted);
 
 extern byte m12_battle_commands_str0[];
 extern byte m12_battle_commands_str1[];
+extern byte m12_battle_commands_str2[];
 extern byte m12_battle_commands_str3[];
 extern byte m12_battle_commands_str4[];
+extern byte m12_battle_commands_str5[];
 extern byte m12_battle_commands_str6[];
 extern byte m12_battle_commands_str7[];
+extern byte m12_battle_commands_str8[];
+extern byte m12_battle_commands_str9[];
 extern byte m12_battle_commands_str10[];
 extern byte m12_battle_commands_str11[];
 extern byte m12_battle_commands_str12[];

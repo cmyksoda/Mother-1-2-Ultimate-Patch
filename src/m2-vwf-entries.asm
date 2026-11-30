@@ -839,15 +839,12 @@ pop     {pc}
 
 //==============================================================================
 //Redraw main battle window for "goods" targets
-e0ce4_redraw_battle_window_first_four:
+e0ce4_redraw_battle_window_goods:
 push    {lr}
-push    {r0-r3}
-mov     r0,#3
+mov     r0,#7
 mov     r1,#3
-mov     r2,#4
+mov     r2,#0 //EB doesn't highlight the chosen command
 bl      printBattleMenu
-pop     {r0-r3}
-bl      initWindow_buffer
 pop     {pc}
 
 //==============================================================================
@@ -864,8 +861,7 @@ ldr     r4,[sp,#8]
 add     sp,#-4
 str     r4,[sp,#0]
 bl      initWindow_cursor_buffer
-mov     r0,#4
-bl      store_pixels_overworld_buffer_totalTiles
+bl      set_battle_store_pending
 mov     r0,#0
 add     sp,#4
 pop     {r4,pc}
@@ -881,7 +877,7 @@ bl      0x80BAA80
 pop     {r2}
 cmp     r2,#0
 bne     @@end //Store the buffer to vram only if the target window was printed.
-bl      store_pixels_overworld
+bl      store_pixels_overworld_or_battle
 @@end:
 pop     {pc}
 
@@ -2455,7 +2451,7 @@ pop     {pc}
 baec6_psi_window_print_buffer:
 push    {lr}
 bl      psiWindow_buffer
-bl      store_pixels_overworld
+bl      store_pixels_overworld_or_battle
 pop     {pc}
 
 //==============================================================================
@@ -3230,6 +3226,22 @@ swi #5 //The improved performances allow using a VBlank before the storage in or
 mov     r0,#0x10
 bl      store_pixels_overworld_buffer
 pop     {r0-r3,pc}
+
+//==============================================================================
+//For windows shared with the battle: the battle leaves the store to battle_step_store
+store_pixels_overworld_or_battle:
+push    {r0-r3,lr}
+ldr     r0,=m2_is_battle
+ldrh    r0,[r0]
+cmp     r0,#0
+bne     @@battle
+bl      store_pixels_overworld
+pop     {r0-r3,pc}
+
+@@battle:
+bl      set_battle_store_pending
+pop     {r0-r3,pc}
+.pool
 
 //==============================================================================
 //Stores the buffer into the vram. This avoids screen tearing.

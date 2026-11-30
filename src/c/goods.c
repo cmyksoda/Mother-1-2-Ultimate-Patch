@@ -3,6 +3,7 @@
 #include "locs.h"
 #include "pc.h"
 #include "input.h"
+#include "battle.h"
 
 // Process the outer Goods window (i.e. character selection)
 // Called every frame. Replaces $80BF858 fully.
@@ -456,6 +457,12 @@ int goods_inner_process(WINDOW *window, unsigned short *items)
         window->counter = 0xFFFF;
         window->vwf_skip = false;
         m2_soundeffect(0x12D);
+        // The battle's ally target menu reads this same press and would play the sound again
+        if (m2_is_battle)
+        {
+            pad_state->a = false;
+            pad_state->l = false;
+        }
         m2_store_to_win_memory(*active_window_party_member + 1);
 
         int selected_index = cursor_col + window->cursor_y * 2 + 1;
