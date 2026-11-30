@@ -1786,7 +1786,7 @@ nop
 .org 0x80A5F5C :: bl extra_event_end_question_mark
 
 //==============================================================================
-// M2 Title hacks (skipped in the MOTHER edition)
+// M2 Title hacks (the MOTHER edition keeps the original title, minus its subtitle)
 //==============================================================================
 
 .ifndef m12_edition_mother
@@ -2006,6 +2006,12 @@ nop
 .org 0x8712E68 :: .incbin "data/m2-title-text-oam.bin"
 .org 0x8712F10 :: .incbin "data/m2-title-text-oam-entries.bin"
 .org 0x8712FB0 :: dw m2_title_text_params, m2_title_text_params + 0x6C
+
+.else
+
+// OAM group 6 (the subtitle and its (R)) must keep one entry, so leave only the (R) and disable it.
+.org 0x8712F40 :: dw 0x8712F00, 1
+.org 0x8712F00 :: dh 0x0200
 
 .endif
 
