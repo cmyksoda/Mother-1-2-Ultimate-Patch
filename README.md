@@ -5,11 +5,11 @@ An English patch for MOTHER 1+2, the Japan-exclusive 2003 Game Boy Advance relea
 MOTHER 2 builds on jeffman's [MOTHER 2 GBA translation](https://github.com/jeffman/Mother2GbaTranslation), made with Lorenzooone, PhoenixBound, and many contributors. MOTHER 1 builds on Tomato's 2011 [MOTHER 1+2 fan translation](http://mother12.earthboundcentral.com/), which fully translated the first game.
 
 > [!NOTE]
-> This is a work in progress. There's no release yet.
+> This is a work in progress. There's no release yet. Changes are tested in the mGBA emulator; nothing has been tried on a real GBA yet.
 
 ## Why This Patch?
 
-The two original patches weren't made to work together. A large amount of data overlaps when the two patches are used on the same ROM. This project builds MOTHER 2 from jeffman's source, then adds the MOTHER 1 part of Tomato's patch and one menu both games share. In testing, MOTHER 1 behaves like Tomato's patch and MOTHER 2 like jeffman's nightly build.
+The two original patches weren't made to work together. A large amount of data overlaps when the two patches are used on the same ROM. This project builds MOTHER 2 from jeffman's source, then adds the MOTHER 1 part of Tomato's patch and one menu both games share. With nothing else changed, MOTHER 1 behaves like Tomato's patch and MOTHER 2 like jeffman's nightly build. The changes under Progress build on that base.
 
 ## Editions
 
@@ -18,13 +18,13 @@ The two original patches weren't made to work together. A large amount of data o
   - MOTHER 2 uses EarthBound's English script and branding. 
 - **MOTHER**:
   - Tomato's MOTHER 1.
-  - MOTHER 2 also uses the English script, but strips its branding: the title screen shows MOTHER 2 with the English subtitle "GIYGAS / STRIKES BACK!" in place of the Japanese one, and its original cartridge art. 13 script lines that said "EarthBound" now say "MOTHER 2".
+  - MOTHER 2 uses the script and names of [MaternalBound Redux](https://github.com/ShadowOne333/MaternalBound-Redux), ShadowOne333's SNES hack, through [Masaru2's GBA port](https://github.com/Masaru2/Mother2GbaTranslation) of that script. Its names include Porky, Threek, Monotoly, Topollo, Scarabia, Brickroad, PK, and the Runaway Brothers. The title screen shows MOTHER 2 with the English subtitle "GIYGAS / STRIKES BACK!" in place of the Japanese one, and its original cartridge art.
 
 ## Progress
 
 - Fixes for the open issues of jeffman's translation are in progress. Fixed so far:
   - The coffee and tea scenes have EarthBound's line spacing and scroll speed ([#104](https://github.com/jeffman/Mother2GbaTranslation/issues/104)).
-  - Twoson's Chaos Theater marquee reads RUNAWAY FIVE, like EarthBound ([#94](https://github.com/jeffman/Mother2GbaTranslation/issues/94)). The theater photo in the ending credits and the lettering on the Runaway Five's bus show it too.
+  - In the EarthBound edition, Twoson's Chaos Theater marquee reads RUNAWAY FIVE, like EarthBound ([#94](https://github.com/jeffman/Mother2GbaTranslation/issues/94)). The theater photo in the ending credits and the lettering on the Runaway Five's bus show it too.
   - Battle menus no longer flash half-drawn or mixed text ([#83](https://github.com/jeffman/Mother2GbaTranslation/issues/83), [#151](https://github.com/jeffman/Mother2GbaTranslation/issues/151)).
   - Choosing an item's target in battle plays the select sound once ([#124](https://github.com/jeffman/Mother2GbaTranslation/issues/124)), and the targeting screen looks like EarthBound's, without the item name window ([#152](https://github.com/jeffman/Mother2GbaTranslation/issues/152), in part).
   - Guns can't SMAAAASH, as in EarthBound ([#159](https://github.com/jeffman/Mother2GbaTranslation/issues/159)). The GBA game treated Shoot as Bash.
@@ -32,10 +32,15 @@ The two original patches weren't made to work together. A large amount of data o
   - Enemies no longer get the party's minimum Guts of 25 when rolling for SMAAAASH.
   - Paula's Speed growth, stray values on the Coin of slumber and the Slime generator, and the Moon beam gun's price (4425, now 4450) match the Super Famicom game again.
 - MOTHER 2's music mixes at 15768 Hz instead of 10512 Hz, so it sounds less muffled.
-- In MOTHER 1, the Goods-Keepers' lines fit their small window in both editions.
-- In MOTHER 2, the EarthBound edition uses EarthBound's versions of graphics that the translation left as in the Japanese game. Hospital signs and the nurses' caps lose their red crosses, signs read SHOP, CAFE, DEPT STORE, and ATM, and the town maps say HOSPITAL and SHOP.
-- Both editions get the sign spellings THREED, MONOTOLI, and TOPOLLA (the names the shared English script uses), the town maps' THREED and SCARABA banners, the Runaway Five's banner in the Chaos Theater's stage room, and the Runaway Five's sprites.
-- Next: stereo music for MOTHER 2, fixes for its instruments and tuning, and a few more of EarthBound's signs, such as the Fourside department store's DRUG & TOOL sign.
+- Both editions play MOTHER 2's music in stereo. During the story's iris window effect, such as in Picky's letter, it plays a mono mix, because the effect needs the DMA channel that carries the left side. The mono mix lasts about 3 to 10 seconds, except in the prayer scenes near the end, which hold the effect and stay mono throughout.
+- In both editions, five MOTHER 2 songs get back parts of the SNES game's arrangement that the GBA release dropped: Snow Wood's boarding school, the boat to Scaraba (Scarabia in the MOTHER edition), the Kraken's defeat, the Runaway Dog battle, and the crickets of Onett's first night after the meteor.
+- The Sound Stone's name no longer prints blank in the message when Ness touches it to his forehead, in both editions.
+- In MOTHER 1, the Goods-Keepers' lines fit their small window in both editions, and the EarthBound edition's menus use EarthBound Beginnings' words, such as State, Equip, Melody, Look, and Start up.
+- In MOTHER 2, the EarthBound edition uses EarthBound's versions of graphics that the translation left as in the Japanese game. Hospital signs and the nurses' caps lose their red crosses, signs read SHOP, CAFE, DEPT STORE, and ATM, and the town maps say HOSPITAL and SHOP. Fourside's department store sign reads SHOP & TOOL, with its S outlined like the other letters, and Moonside's HOTEL sign matches EarthBound's. Saturn Valley's ATM shows eyes in place of "CD". The MOTHER edition keeps "CD".
+- The EarthBound edition gets the sign spellings THREED, MONOTOLI, and TOPOLLA (the names its English script uses), the town maps' THREED and SCARABA banners, the Runaway Five's banner in the Chaos Theater's stage room, and the Runaway Five's sprites.
+- In MOTHER 2, the EarthBound edition no longer highlights a chosen menu option in purple, like EarthBound. The PSI name stays highlighted while you pick a target, as on the SNES.
+- The MOTHER edition's MOTHER 2 now has the first phase of the MaternalBound Redux work. It comes with uncensored sprites, the MOTHER 2 gas station screen, YOU WON!, and TO BE CONTINUED. Bugs in Masaru2's port are fixed, such as wrong enemy names, misplaced page breaks, and lines too wide for the text window. The port's script comes from a November 2025 snapshot of MaternalBound Redux, so changes made to Redux since aren't in it. The plan is to match MaternalBound Redux as far as the GBA allows.
+- Next: fixes for MOTHER 2's instruments and tuning, more of MaternalBound Redux in the MOTHER edition, including redrawn art (its Twoson marquee still says TONZURA BROTHERS, and its town map banner still says SCARABI), and a few more of EarthBound's graphics for the EarthBound edition.
 
 ## Building
 
@@ -56,6 +61,8 @@ You need Podman or Docker, an unmodified MOTHER 1+2 (Japan) ROM (SHA-1 `f27336b9
 ## Credits
 
 - **MOTHER 2 translation, font and tools:** jeffman, Lorenzooone, PhoenixBound, and the text contributors in [CONTRIBUTORS.txt](CONTRIBUTORS.txt).
+- **MaternalBound Redux script and names:** ShadowOne333.
+- **GBA port of the MaternalBound Redux script:** Masaru2.
 - **MOTHER 1 translation:** Tomato, with hacking help from Jeffman.
 - **EarthBound and EarthBound Beginnings scripts:** Nintendo's official English releases.
 
