@@ -32,8 +32,10 @@ The two original patches weren't made to work together. A large amount of data o
   - Enemies no longer get the party's minimum Guts of 25 when rolling for SMAAAASH.
   - Paula's Speed growth, stray values on the Coin of slumber and the Slime generator, and the Moon beam gun's price (4425, now 4450) match the Super Famicom game again.
 - MOTHER 2's music mixes at 15768 Hz instead of 10512 Hz, so it sounds less muffled.
-- In the EarthBound edition's MOTHER 1, the Goods-Keepers' lines are rewrapped to fit their small window.
-- Next: more of EarthBound's graphics for the EarthBound edition, then stereo and fixes for MOTHER 2's instruments and tuning.
+- In MOTHER 1, the Goods-Keepers' lines fit their small window in both editions.
+- In MOTHER 2, the EarthBound edition uses EarthBound's versions of graphics that the translation left as in the Japanese game. Hospital signs and the nurses' caps lose their red crosses, signs read SHOP, CAFE, DEPT STORE, and ATM, and the town maps say HOSPITAL and SHOP.
+- Both editions get the sign spellings THREED, MONOTOLI, and TOPOLLA (the names the shared English script uses), the town maps' THREED and SCARABA banners, the Runaway Five's banner in the Chaos Theater's stage room, and the Runaway Five's sprites.
+- Next: stereo music for MOTHER 2, fixes for its instruments and tuning, and a few more of EarthBound's signs, such as the Fourside department store's DRUG & TOOL sign.
 
 ## Building
 
