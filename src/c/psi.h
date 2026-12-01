@@ -41,6 +41,10 @@ void psiTargetWindow_buffer(byte target);
 void psiPrint_buffer(byte value, WINDOW* window, bool printPSILine, PSIPrintInfo *printInfo);
 int PSITargetWindowInput(WINDOW* window);
 int PSITargetInput(WINDOW* window);
+#ifndef M12_EDITION_MOTHER
+unsigned short printstr_psi_name_buffer(WINDOW* window, byte* str, unsigned short x, unsigned short y, bool highlight);
+unsigned short printstr_psi_level_buffer(WINDOW* window, byte* str, unsigned short x, unsigned short y, bool highlight);
+#endif
 
 
 extern PSIPrintInfo m2_psi_print_table[];

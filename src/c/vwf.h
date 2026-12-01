@@ -7,6 +7,13 @@
 #define TRUE 1
 #define FALSE 0
 
+// EarthBound highlights nothing the player chooses in a menu (only file select, naming and PSI targeting do)
+#ifdef M12_EDITION_MOTHER
+#define MENU_HIGHLIGHT(highlight) (highlight)
+#else
+#define MENU_HIGHLIGHT(highlight) false
+#endif
+
 #define TILESET_OFFSET_BUFFER_MULTIPLIER 0x8
 #define DEFAULT_DOUBLE_TILE_HEIGHT 0xC
 #define CHAR_OFFSET 0x50

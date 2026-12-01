@@ -908,7 +908,7 @@ unsigned short printstr_hlight_pixels_edited(WINDOW* window, byte* str, unsigned
     unsigned short printY = y + ((window->window_y) << 3);
     unsigned short tmpPaletteMsk = (*palette_mask);
     unsigned short palette_mask_highlight = tmpPaletteMsk;
-    if(highlight)
+    if(MENU_HIGHLIGHT(highlight))
         palette_mask_highlight += 0x1000;
     (*palette_mask) = palette_mask_highlight;
     
@@ -1622,7 +1622,7 @@ int printstr_buffer(WINDOW* window, byte* str, unsigned short x, unsigned short 
     window->text_offset2 = 0;
     window->text_x = x;
     window->text_y = (y << 1);
-    if(highlight)
+    if(MENU_HIGHLIGHT(highlight))
         palette_mask_highlight += 0x1000;
     (*palette_mask) = palette_mask_highlight;
     
@@ -1648,7 +1648,7 @@ int printstr_buffer(WINDOW* window, byte* str, unsigned short x, unsigned short 
 int highlight_string(WINDOW* window, byte* str, unsigned short x, unsigned short y, bool highlight)
 {
     int retValue = 0;
-    if(highlight)
+    if(MENU_HIGHLIGHT(highlight))
     {
         unsigned short palette_mask_highlight = (*palette_mask) + (highlight == true ? 0x1000 : 0);
         unsigned short* arrangementBase = (*tilemap_pointer) + window->window_x + x + ((window->window_y + (y << 1)) << 5);
@@ -1678,7 +1678,7 @@ void highlight_talk_to()
 
 unsigned short printstr_hlight_buffer(WINDOW* window, byte* str, unsigned short x, unsigned short y, bool highlight)
 {
-    return printstr_hlight_pixels_buffer(window, str, x << 3, y << 4, highlight);
+    return printstr_hlight_pixels_buffer(window, str, x << 3, y << 4, MENU_HIGHLIGHT(highlight));
 }
 
 unsigned short printstr_hlight_pixels_buffer(WINDOW* window, byte* str, unsigned short x, unsigned short y, bool highlight)

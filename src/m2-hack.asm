@@ -124,10 +124,18 @@ mov     r3,6
 .org 0x80E0A30 :: bl initWindow_buffer
 .org 0x80E0A54 :: bl print_window_with_buffer
 .org 0x80C24A2 :: bl printstr_hlight_buffer
+.ifdef m12_edition_mother
 .org 0x80C24B4 :: bl printstr_hlight_buffer
 .org 0x80C24CC :: bl printstr_hlight_buffer
 .org 0x80C2500 :: bl printstr_hlight_buffer
 .org 0x80C2518 :: bl printstr_hlight_buffer
+.else
+// EarthBound still highlights the PSI being targeted: its name and level get their own routines (psi.c)
+.org 0x80C24B4 :: bl printstr_psi_name_buffer
+.org 0x80C24CC :: bl printstr_psi_level_buffer
+.org 0x80C2500 :: bl printstr_psi_name_buffer
+.org 0x80C2518 :: bl printstr_psi_level_buffer
+.endif
 .org 0x80E08D8 :: bl e06ec_redraw_bash_psi_goods_defend
 
 //---------------------------------------------------------
@@ -673,6 +681,14 @@ bl      c9634_resetx
 //---------------------------------------------------------
 // C96F0 hacks (string printing with highlight)
 //---------------------------------------------------------
+
+// EarthBound highlights nothing the player chooses in a menu: both printing routines ignore their highlight argument
+.ifndef m12_edition_mother
+.org    0x80C9638
+mov     r5,0
+.org    0x80C96F8
+mov     r1,0
+.endif
 
 .org    0x80C9714
 lsl     r3,r3,1 // change from row coords to tile coords

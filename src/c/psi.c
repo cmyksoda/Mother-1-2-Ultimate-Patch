@@ -2,6 +2,7 @@
 #include "psi.h"
 #include "number-selector.h"
 #include "locs.h"
+#include "battle.h"
 
 void psiWindow_buffer(CHARACTER psiCharacter, PSIWindow typeOfWindow, PSIClasses printableClasses)
 {
@@ -510,3 +511,43 @@ int PSITargetInput(WINDOW* window)
     
     return ACTION_NONE;
 }
+
+#ifndef M12_EDITION_MOTHER
+//Party members who can use a PSI in the overworld right now, like EarthBound's GET_PARTY_MEMBER_COUNT_WITH_PSI
+static int count_psi_users()
+{
+    int users = 0;
+    for(int character = NESS; character <= POO; character++)
+    {
+        PC *character_data = &(*pc_stats)[character];
+        if(character == JEFF || !(*pc_flags)[character])
+            continue;
+        if(character_data->ailment == UNCONSCIOUS || character_data->ailment == DIAMONDIZED
+            || character_data->ailment3 == SLEEP || character_data->ailment3 == SOLIDIFIED || character_data->cant_concentrate)
+            continue;
+        int column = character == POO ? 2 : character;
+        for(PSIPrintInfo *printInfo = psi_print_info; printInfo->PSIID != 0; printInfo++)
+        {
+            byte level = printInfo->levelLearnt[column];
+            if(printInfo->windowType.Character_Window && level != 0 && character_data->level >= level)
+            {
+                users++;
+                break;
+            }
+        }
+    }
+    return users;
+}
+
+//EarthBound highlights the PSI being targeted in battle, but outside of it only its name and only with several PSI users in the party
+unsigned short printstr_psi_name_buffer(WINDOW* window, byte* str, unsigned short x, unsigned short y, bool highlight)
+{
+    highlight = highlight && (m2_is_battle || count_psi_users() > 1);
+    return printstr_hlight_pixels_buffer(window, str, x << 3, y << 4, highlight);
+}
+
+unsigned short printstr_psi_level_buffer(WINDOW* window, byte* str, unsigned short x, unsigned short y, bool highlight)
+{
+    return printstr_hlight_pixels_buffer(window, str, x << 3, y << 4, highlight && m2_is_battle);
+}
+#endif
