@@ -2517,6 +2517,7 @@ disclaimer_map:
 //==============================================================================
 
 .include "m2-localize.asm"
+.include "m2-eb-sprites.asm"
 
 .org 0x80FCE6C
 .include "syscalls.asm"
