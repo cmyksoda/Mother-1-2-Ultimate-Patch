@@ -1,0 +1,88 @@
+{
+  "NamesEntries": [
+    {
+      "entry": "Ness",
+      "defaultNames": [
+        "Ness",
+        "Alec",
+        "Roger",
+        "John",
+        "Brian",
+        "Mario",
+        "Lane"
+      ]
+    },
+    {
+      "entry": "Paula",
+      "defaultNames": [
+        "Paula",
+        "Nancy",
+        "Paige",
+        "Yoko",
+        "Marie",
+        "Peach",
+        "Jane"
+      ]
+    },
+    {
+      "entry": "Jeff",
+      "defaultNames": [
+        "Jeff",
+        "Dan",
+        "Henry",
+        "Paul",
+        "Isaac",
+        "Luigi",
+        "Rob"
+      ]
+    },
+    {
+      "entry": "Poo",
+      "defaultNames": [
+        "Poo",
+        "Kato",
+        "Kai",
+        "Jorge",
+        "Ramin",
+        "Toad",
+        "Lado"
+      ]
+    },
+    {
+      "entry": "Dog",
+      "defaultNames": [
+        "King",
+        "Ponky",
+        "Sparky",
+        "Ringo",
+        "Rex",
+        "Yoshi",
+        "Rover"
+      ]
+    },
+    {
+      "entry": "Favourite Food",
+      "defaultNames": [
+        "Steak",
+        "Pie",
+        "Pasta",
+        "Cake",
+        "Eggs",
+        "Bread",
+        "Salmon"
+      ]
+    },
+    {
+      "entry": "Favourite Thing",
+      "defaultNames": [
+        "Rockin",
+        "Spirit",
+        "Love",
+        "Gift",
+        "Slime",
+        "Gaming",
+        "Boxing"
+      ]
+    }
+  ]
+}

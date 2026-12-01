@@ -1267,7 +1267,7 @@
 ^L1269^@[86 FF _userupperthe_][9F FF] was[01 FF]  able to move![D4 FF 25 00][02 FF][00 FF]
 ^L1270^[FC FF 08 00][82 FF _L3572_][D4 FF 37 00][80 FF _L3573_]
 ^L1271^@[86 FF _userupperthe_][9F FF] lost[01 FF]  his mind by wolfing down <Fly Honey>![02 FF][00 FF]
-^L1272^[AB FF 00 00][87 FF]@[86 FF _userupperthe_][9F FF][87 FF] touched the[01 FF]  [90 FF 00][1A FF 02 00] to his forehead[01 FF]  and gathered his thoughts.[02 FF][FC FF 09 00][00 FF]
+^L1272^[AB FF 00 00][88 FF]@[86 FF _userupperthe_][9F FF][89 FF] touched the[01 FF]  [90 FF 00][1A FF 02 00] to his forehead[01 FF]  and gathered his thoughts.[02 FF][FC FF 09 00][00 FF]
 ^L1273^[88 FF][FD FF][82 FF _L3552_][1C FF 0A 03 _L3553_][83 FF B4 00][81 FF _L3554_][83 FF B5 00][81 FF _L3555_][83 FF 85 02][81 FF _L3555_][83 FF BE 01][81 FF _L3556_][83 FF 86 02][81 FF _L3556_][83 FF 87 02][81 FF _L3556_][83 FF 88 02][81 FF _L3556_][83 FF A3 02][81 FF _L3554_][83 FF B6 02][81 FF _L3555_][83 FF B7 02][81 FF _L3555_][1C FF FE 02 _L3557_][FC FF 05 00]@(The mouse found the way out[01 FF]  and waved for you to follow.)[02 FF][14 FF 7E 00][89 FF][B9 FF 00 00 00 00][09 FF 00 02][FC FF 06 00][86 FF _L3558_][00 FF]
 ^L1274^[F6 FF 08 00][95 FF 08 _L1275_ _L1276_ _L1277_ _L3577_ _L3578_ _L3579_ _L3580_ _L3581_]@Pokey used [0D FF][01 FF]  as a shield![02 FF][00 FF]
 ^L1275^@Pokey played dead![02 FF][00 FF]

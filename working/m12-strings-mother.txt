@@ -1,20 +1,3 @@
-^L2158^@Come back after you finish[01 FF]  MOTHER 2![1D FF][00 FF]
-^L71^[1C FF 49 00 _L2282_]@I wonder if <MOTHER 2> has[01 FF]  been released yet.[1D FF][00 FF]
-^L2344^@A library is a nice place to learn[01 FF]  stuff.[02 FF]@I got a lot of info about[01 FF]  MOTHER 2.[02 FF]@You can borrow maps for[01 FF]  nothing![1D FF][00 FF]
-^L1761^@(Planning Meeting for[01 FF]  MOTHER 3.[02 FF]@Only those who are related to[01 FF]  this project are allowed to[01 FF]  enter.[02 FF]@APE Software Development[01 FF]  Team)[1D FF][00 FF]
-^L1815^@Learn from your mistakes.[02 FF]@Follow this, and you're bound to[01 FF]  be successful in MOTHER 2.[02 FF]@                      ...Brick Road[1D FF][00 FF]
-^L2254^@I've been playing <MOTHER 2>[01 FF]  lately...[1B FF 14 00]  I'm having a tough[01 FF]  time.[1D FF][00 FF]
-^L2282^@Listen to this![1B FF 14 00]  I finished[01 FF]  MOTHER 2![1D FF][00 FF]
-^L2592^[8D FF 01 00][A8 FF 00]@My grandson is playing a game[01 FF]  called <MOTHER 2.>[02 FF]@He's now talking to a plain,[1B FF 0F 00] old[01 FF]  lady in Twoson.[02 FF]@I heard that the game has some[01 FF]  messages that are just there[01 FF]  for fun.[1D FF][00 FF]
+// Patches on top of working-mother/ (the MaternalBound Redux port); everything else the old overlay said is in the port now.
+// The debug menu's own line still names EarthBound.
 ^L3653^@Option chosen: <Give Exp>[02 FF]@(This option is slightly different[01 FF]  from the SNES debug menu[01 FF]  out of necessity.[02 FF]@It will push the selected[01 FF]  character to level 99, with the[01 FF]  stat gains listed.[02 FF]@Sorry in advance for this[01 FF]  inconvenience.)[02 FF]@Give exp to whom?[03 FF 05 00][04 FF _L3755_][05 FF _L3756_][80 FF _L3661_]
-^L3894^  Event(s) here:[01 FF]  ...I'm sorry, I don't know[01 FF]  Japanese.[02 FF]@If you do, it says <mogirigakari>[01 FF]  in Japanese and <HKBTKN> in[01 FF]  the US version.[1D FF][C6 FF][BC FF 32 00][86 FF _L3898_][86 FF _L3900_][08 FF 96 00][08 FF 11 01][08 FF 10 00][14 FF 1F 00][00 FF]
-^L4027^@Woof! Woof![02 FF]@I'm Ruffini the dog.[02 FF]@Here comes the spirit of the[01 FF]  game designer again...[02 FF]@Ruff![02 FF]@(You're finally almost to the[01 FF]  end of the game.[02 FF]@If you want to tell me your[01 FF]  comments on this game,[02 FF]@you may write to me using[01 FF]  Nintendo's address on the box.[02 FF]@Send your comments attention[01 FF]  MOTHER 2, Ruffini the dog.[02 FF]@Now, get ready for the ending![02 FF]@It's all that's left... enjoy it![02 FF]@Bow woow wow![02 FF]@Well, I told you some strange[01 FF]  info again...[02 FF]@I'll go back to being a normal[01 FF]  dog now...)[02 FF]@Woof![1D FF][00 FF]
-^L5679^[86 FF _L5687_][86 FF _L5688_]@<Onett Police chief still not[01 FF]  through playing MOTHER 2!>[1D FF][00 FF]
-^L5686^[86 FF _L5687_][86 FF _L5688_]@<Onett police chief finishes[01 FF]  MOTHER 2, asks, <Where is[01 FF]  the sequel?>[1D FF][00 FF]
-// Saturn Valley's machine is a Cash Dispenser in this edition (it keeps its "CD" face); every other machine stays an ATM.
-^cashdispensertalk^[BE FF FF 00 90 00][81 FF _cashdispenser_]@Please insert your ATM card.[1D FF][00 FF]
-^cashdispenser^[BC FF 00 00][A8 FF 01]@Welcome to the Cash Dispenser.[02 FF]@Please select a transaction:[03 FF 01 00][04 FF _L5125_][05 FF _L5126_][80 FF _L5129_]
-^cashdispenseruse^[AB FF 00 00][87 FF][9A FF 90 00][81 FF _cashdispenserusemenu_]@Nothing happened.[1D FF][00 FF]
-^cashdispenserusemenu^[86 FF _cashdispenser_][00 FF]
-@tpt-primary 716 cashdispensertalk
-@tpt-secondary 716 cashdispenseruse

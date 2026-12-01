@@ -103,10 +103,26 @@ namespace ScriptTool
             }
         }
 
+        // Input files come from the alt directory when it holds them (the build log lists them, so a missing one shows);
+        // everything generated goes to the working directory.
+        static string InputPath(string fileName)
+        {
+            if (options.AltDirectory != null)
+            {
+                string altPath = Path.Combine(options.AltDirectory, fileName);
+                if (File.Exists(altPath))
+                {
+                    Console.WriteLine("Reading " + fileName + " from " + options.AltDirectory);
+                    return altPath;
+                }
+            }
+            return Path.Combine(options.WorkingDirectory, fileName);
+        }
+
         static void Usage()
         {
             Console.WriteLine("Usage:");
-            Console.WriteLine("  ScriptTool.exe [-decompile or -compile] [-misc] [-main] [-overlay file] workingdirectory [ebrom m12rom]");;
+            Console.WriteLine("  ScriptTool.exe [-decompile or -compile] [-misc] [-main] [-overlay file] [-alt directory] workingdirectory [ebrom m12rom]");;
         }
 
         static CommandOptions ParseCommandLine(string[] args)
@@ -161,6 +177,23 @@ namespace ScriptTool
                 argList.RemoveRange(overlayIndex, 2);
             }
 
+            string alt = null;
+            int altIndex = argList.IndexOf("-alt");
+            if (altIndex >= 0)
+            {
+                if (altIndex + 1 >= argList.Count)
+                    return null;
+
+                alt = argList[altIndex + 1];
+                if (!Directory.Exists(alt))
+                {
+                    Console.WriteLine("Directory does not exist: " + Path.GetFullPath(alt));
+                    return null;
+                }
+
+                argList.RemoveRange(altIndex, 2);
+            }
+
             // Check for working directory
             if (argList.Count < 1)
                 return null;
@@ -196,6 +229,7 @@ namespace ScriptTool
             return new CommandOptions
             {
                 WorkingDirectory = working,
+                AltDirectory = alt,
                 EbRom = ebRom,
                 M12Rom = m12Rom,
                 StringsOverlay = overlay,
@@ -457,7 +491,7 @@ namespace ScriptTool
             var buffer = new List<byte>();
 
             // Get the strings
-            string m12Strings = File.ReadAllText(Path.Combine(options.WorkingDirectory, "m12-strings-english.txt"));
+            string m12Strings = File.ReadAllText(InputPath("m12-strings-english.txt"));
             if (options.StringsOverlay != null)
             {
                 m12Strings = PreProcessStrings.ApplyOverlay(m12Strings, File.ReadAllText(options.StringsOverlay));
@@ -501,7 +535,7 @@ namespace ScriptTool
                 foreach (var file in labelFiles)
                 {
                     var mainStringRefs = JsonConvert.DeserializeObject<MainStringRef[]>(File.ReadAllText(
-                        Path.Combine(options.WorkingDirectory, file + ".json")));
+                        InputPath(file + ".json")));
 
                     foreach (var stringRef in mainStringRefs)
                     {
@@ -598,7 +632,7 @@ namespace ScriptTool
             
             // Read the JSON
             MiscStringCollection stringCollection = JsonConvert.DeserializeObject<MiscStringCollection>(
-                File.ReadAllText(Path.Combine(options.WorkingDirectory, name + ".json")));
+                File.ReadAllText(InputPath(name + ".json")));
 
             // Open the offset ASM file
             using (var offsetFile = File.CreateText(Path.Combine(options.WorkingDirectory, name + ".asm")))
@@ -636,7 +670,7 @@ namespace ScriptTool
 
             // Read the JSON
             FixedStringCollection stringCollection = JsonConvert.DeserializeObject<FixedStringCollection>(
-                File.ReadAllText(Path.Combine(options.WorkingDirectory, name + ".json")));
+                File.ReadAllText(InputPath(name + ".json")));
 
             // Open the data ASM file
             using (var offsetFile = File.CreateText(Path.Combine(options.WorkingDirectory, name + ".asm")))
@@ -677,7 +711,7 @@ namespace ScriptTool
 
             // Read the JSON
             var hardcodedStrings = JsonConvert.DeserializeObject<HardcodedString[]>(
-                File.ReadAllText(Path.Combine(options.WorkingDirectory, name + ".json")));
+                File.ReadAllText(InputPath(name + ".json")));
 
             var stringAddresses = new int[hardcodedStrings.Length];
 
@@ -722,7 +756,7 @@ namespace ScriptTool
 
             // Read the JSON
             var hardcodedStrings = JsonConvert.DeserializeObject<HardcodedString[]>(
-                File.ReadAllText(Path.Combine(options.WorkingDirectory, name + ".json")));
+                File.ReadAllText(InputPath(name + ".json")));
 
             // Open the data ASM file
             using (var offsetFile = File.CreateText(Path.Combine(options.WorkingDirectory, name + ".asm")))

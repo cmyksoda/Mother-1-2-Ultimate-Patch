@@ -22,7 +22,7 @@ namespace RenderCastRoll
 
         static void Main(string[] args)
         {
-            if (args.Length != 2)
+            if (args.Length != 2 && args.Length != 3)
                 return;
 
             //Initialization
@@ -31,8 +31,9 @@ namespace RenderCastRoll
             Fonts = new RenderFont[2];
             Fonts[0] = new RenderFont(dataFolder, "main");
             Fonts[1] = new RenderFont(dataFolder, "saturn");
-            byte[] CastGraphics = File.ReadAllBytes(dataFolder + "cast_sign_graphics.bin");
-            byte[] CastArrangements = File.ReadAllBytes(dataFolder + "cast_sign_arrangements.bin");
+            string altFolder = args.Length == 3 ? args[2] + Path.DirectorySeparatorChar : null;
+            byte[] CastGraphics = File.ReadAllBytes(signFile(dataFolder, altFolder, "cast_sign_graphics.bin"));
+            byte[] CastArrangements = File.ReadAllBytes(signFile(dataFolder, altFolder, "cast_sign_arrangements.bin"));
             List<Render> renders = JsonConvert.DeserializeObject<RenderRoot>(rendersJson).Renders;
             BitsToNybbleLookup = Asset.ReadAllBytes("bits_to_nybbles.bin");
             m12CharByteLookup = JsonConvert.DeserializeObject<Dictionary<string, byte>>(Asset.ReadAllText("m12-byte-lookup.json"));
@@ -107,6 +108,17 @@ namespace RenderCastRoll
             File.WriteAllBytes(dataFolder + "cast_roll_first_free.bin", convertUShortToByteArrLE((ushort)(UsedTiles + 0x100)));
             File.WriteAllBytes(dataFolder + "cast_roll_graphics_[c].bin", GBA.LZ77.Compress(Graphics));
             File.WriteAllBytes(dataFolder + "cast_roll_arrangements_[c].bin", GBA.LZ77.Compress(convertUShortArrToByteArrLE(Arrangements)));
+        }
+
+        //The optional alt folder holds replacements for the CAST sign files
+        static string signFile(string dataFolder, string altFolder, string name)
+        {
+            if (altFolder != null && File.Exists(altFolder + name))
+            {
+                Console.WriteLine("Reading " + name + " from " + altFolder);
+                return altFolder + name;
+            }
+            return dataFolder + name;
         }
 
         static byte[] prepareSeparateRenderSize(WritingBuffer buf)

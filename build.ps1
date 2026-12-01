@@ -6,6 +6,7 @@ $output_rom_file    = "bin/m12.gba"
 $test_rom_file      = "bin/m12test.gba"
 $eb_rom_file        = "bin/eb.smc"
 $working_dir        = "working"
+$alt_dir            = "working-mother"      # the MOTHER edition's script and tables (MaternalBound Redux port)
 $give_dir           = "working/m12-give-strings"
 $src_dir            = "src"
 $data_dir           = "src/data"
@@ -123,8 +124,9 @@ $link_script_contents =
 #EndRegion Variables
 
 #Region Edition
-# M12_EDITION=mother keeps MOTHER branding (the GBA's own title and cartridge, "MOTHER 2" in the script) and Tomato's
-# MOTHER 1 script, with a few lines patched in place; the default earthbound edition swaps in the EarthBound Beginnings script.
+# M12_EDITION=mother keeps MOTHER branding (the GBA's own title and cartridge) and Tomato's MOTHER 1 script, and takes its
+# MOTHER 2 script and tables from $alt_dir (the MaternalBound Redux port); the default earthbound edition swaps in the
+# EarthBound Beginnings script and uses the EarthBound script in $working_dir.
 $edition = if ($Env:M12_EDITION) { $Env:M12_EDITION } else { "earthbound" }
 if ($edition -notin "earthbound", "mother")
 {
@@ -136,7 +138,9 @@ $m1_script_file = "src/m1/m1-script-$edition.txt"
 $asm_edition_args = @()
 if ($edition -eq "mother")
 {
-    $scripttool_args += "-overlay", "$working_dir/m12-strings-mother.txt"
+    $scripttool_args += "-overlay", "$working_dir/m12-strings-mother.txt", "-alt", $alt_dir
+    $rendercastroll_args = "$alt_dir/cast_roll.json", $data_dir, $alt_dir
+    $setdefaultnames_args = "$alt_dir/default_names.json", $data_dir
     $input_c_files = $input_c_files | Where-Object { $_ -ne "src/c/title.c" }
     $gcc_args += "-DM12_EDITION_MOTHER"
     $asm_edition_args = "-definelabel", "m12_edition_mother", "1"

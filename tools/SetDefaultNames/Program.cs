@@ -32,7 +32,7 @@ namespace SetDefaultNames
             //Initialization
             string namesJson = File.ReadAllText(args[0]);
             string dataFolder = args[1] + Path.DirectorySeparatorChar;
-            byte[] namesBin = File.ReadAllBytes(dataFolder + "m2-default-names.bin");
+            byte[] namesBin = File.ReadAllBytes(dataFolder + "m2-default-names-template.bin");
             List<NamesEntry> entries = JsonConvert.DeserializeObject<NamesEntryRoot>(namesJson).NamesEntries;
 
             for (int i = 0; i < MaxSizes.Length; i++)

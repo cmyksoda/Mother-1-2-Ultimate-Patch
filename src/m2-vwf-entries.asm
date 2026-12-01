@@ -3321,6 +3321,8 @@ pop     {pc}
 
 .endif
 
+.ifndef m12_edition_mother
+
 //==============================================================================
 //Prevents changing the palette based on the flavour for the cast roll sequence
 prevent_cast_changed_palettes:
@@ -3363,6 +3365,8 @@ pop     {r0}
 
 @@end:
 pop     {pc}
+
+.endif
 
 //==============================================================================
 //Prints the sick tiles and then the names

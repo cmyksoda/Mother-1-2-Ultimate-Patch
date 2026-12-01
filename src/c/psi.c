@@ -4,6 +4,13 @@
 #include "locs.h"
 #include "battle.h"
 
+// "PK " is two pixels narrower than "PSI "
+#ifdef M12_EDITION_MOTHER
+#define ROCKIN_X 0x6F
+#else
+#define ROCKIN_X 0x71
+#endif
+
 void psiWindow_buffer(CHARACTER psiCharacter, PSIWindow typeOfWindow, PSIClasses printableClasses)
 {
     PC *char_data = &(m2_ness_data[psiCharacter]);
@@ -136,7 +143,7 @@ void psiPrint_buffer(byte value, WINDOW* window, bool printPSILine, PSIPrintInfo
         if(PSIID == 1)
         {
             str = (byte*)(m2_ness_name + (7 * 4) + (8 * 2)); //Go to Rockin's name
-            print_string_in_buffer(str, 0x71, ((printInfo->YPrinting) + window->window_y) << 3, (byte*)(OVERWORLD_BUFFER - ((*tile_offset) * TILESET_OFFSET_BUFFER_MULTIPLIER)));
+            print_string_in_buffer(str, ROCKIN_X, ((printInfo->YPrinting) + window->window_y) << 3, (byte*)(OVERWORLD_BUFFER - ((*tile_offset) * TILESET_OFFSET_BUFFER_MULTIPLIER)));
         }
     }
     

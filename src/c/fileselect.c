@@ -725,11 +725,19 @@ void text_flavour_setup(char String[], int selector)
     int index = 0;
     char Text_Flavour_1[] = "Which style of windows";
     char Text_Flavour_2[] = "do you prefer?";
+#ifdef M12_EDITION_MOTHER
+    char Plain[] = "Plain";
+    char Mint[] = "Mint";
+    char Strawberry[] = "Strawberry";
+    char Banana[] = "Banana";
+    char Peanut[] = "Nut";
+#else
     char Plain[] = "Plain flavor";
     char Mint[] = "Mint flavor";
     char Strawberry[] = "Strawberry flavor";
     char Banana[] = "Banana flavor";
     char Peanut[] = "Peanut flavor";
+#endif
     switch(selector)
     {
         case 0:

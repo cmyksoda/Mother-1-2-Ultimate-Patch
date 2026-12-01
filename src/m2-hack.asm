@@ -14,7 +14,11 @@
 // Font hacks
 //==============================================================================
 
+.ifdef m12_edition_mother
+.org 0x8AFED84 :: .incbin "data/m2-mainfont1-empty-mother.bin" //YOU WON!, as the MaternalBound port has it
+.else
 .org 0x8AFED84 :: .incbin "data/m2-mainfont1-empty.bin"
+.endif
 .org 0x8B0F424 :: .incbin "data/m2-mainfont2-empty.bin"
 .org 0x8B13424 :: .incbin "data/m2-mainfont3-empty.bin"
 .org 0x8B088A4 :: .incbin "data/m2-shifted-cursor.bin"
@@ -457,6 +461,17 @@ b       0x80C5726
 // C1FBC hacks (PSI window)
 //---------------------------------------------------------
 
+// "PK " is a letter and two pixels narrower than "PSI "
+.ifdef m12_edition_mother
+.definelabel psi_prefix_chars, 3
+.definelabel psi_prefix_width, 15
+.definelabel psi_rockin_x, 0x6F
+.else
+.definelabel psi_prefix_chars, 4
+.definelabel psi_prefix_width, 17
+.definelabel psi_rockin_x, 0x71
+.endif
+
 .org 0x80C203E :: mov r1,0x14 // new PSI name entry length
 .org 0x80C2096 :: mov r1,0x14
 .org 0x80C21B4 :: mov r1,0x14
@@ -470,7 +485,7 @@ str     r2,[sp]
 mov     r2,0xFE
 lsl     r2,r2,1
 add     r0,r6,r2
-mov     r1,0x71
+mov     r1,psi_rockin_x
 mov     r2,8
 bl      print_string
 
@@ -481,7 +496,7 @@ bl      print_string
 .org 0x80C23AA :: lsr r2,r2,0xD                             // tiles-to-pixels
 .org 0x80C23AE :: lsr r6,r3,0xD                             // tiles-to-pixels
 .org 0x80C23CE :: bl c239c_print_psi :: nop :: nop :: nop
-.org 0x80C23DA :: add r4,17                                 // pixel width of "PSI "
+.org 0x80C23DA :: add r4,psi_prefix_width                   // pixel width of "PSI " ("PK " in the MOTHER edition)
 .org 0x80C23F0 :: bl printstr_hlight_pixels_buffer             // print rockin'
 .org 0x80C2402 :: mov r0,3 :: lsl r0,r0,0x10                // pixel width of space
 .org 0x80C242E :: mov r0,0x14                               // new PSI name entry length
@@ -1357,8 +1372,8 @@ nop
 //---------------------------------------------------------
 // PSI Rockin in battle text
 //---------------------------------------------------------
-.org 0x80D3984 :: cmp r0,#3 //Now "PSI " is 4 letters long, not 2
-.org 0x80D399E :: sub r0,#4 //Subtract from r0 the length of "PSI "
+.org 0x80D3984 :: cmp r0,#psi_prefix_chars - 1 //Now "PSI " is 4 letters long, not 2 ("PK " is 3)
+.org 0x80D399E :: sub r0,#psi_prefix_chars //Subtract from r0 the length of "PSI "
 
 //---------------------------------------------------------
 // Flyover hacks
@@ -1609,9 +1624,11 @@ nop
 //---------------------------------------------------------
 // Movement code hacks
 //---------------------------------------------------------
+.ifndef m12_edition_mother
 // Censor the spanking sound in Pokey's house
 .org 0x8027BCB :: db 70 // Add 30 extra frames before the sound plays
 .org 0x8027BD1 :: dh 84 // Replace sound effect
+.endif
 
 // Carpainter's timing fix
 .org 0x802A75F :: db 0x30 //Add 8 extra frames before the game can start reading again.
@@ -1803,8 +1820,10 @@ nop
 //Repoint cast graphical data
 .org m2_cast_roll_pointers :: dw m2_cast_graphics :: dw m2_cast_palette :: dw m2_cast_arrangements
 
-//Remove flavour changing the palette
+//Remove flavor changing the palette (the MOTHER edition keeps the flavor colors)
+.ifndef m12_edition_mother
 .org 0x8010426 :: bl prevent_cast_changed_palettes
+.endif
 
 //Cast Roll VWF
 .org 0x800F640 :: bl writeCastText
@@ -1818,14 +1837,16 @@ nop
 .org 0x82D92C4 :: .incbin "data/cast_roll_star_master_data.bin"
 
 //==============================================================================
-// "THE END...?" hacks
+// "THE END...?" hacks (the MOTHER edition keeps "TO BE CONTINUED..")
 //==============================================================================
+.ifndef m12_edition_mother
 .org 0x88B5AA0 :: .incbin "data/the_end_graphics.bin"
 .org 0x88B62A0 :: .incbin "data/the_end_palette.bin"
 .org 0x88B62C0 :: .incbin "data/the_end_arrangements_frame0.bin"
 
 //Add an extra event for the "?" in "THE END..."
 .org 0x80A5F5C :: bl extra_event_end_question_mark
+.endif
 
 //==============================================================================
 // M2 Title hacks (the MOTHER edition keeps the original title, with an English subtitle)
@@ -2097,12 +2118,10 @@ m12_cartridge_palettes:
 .endif
 
 //==============================================================================
-// Gas station screen hacks (the pre-title screen, skipped in the MOTHER edition)
+// Gas station screen hacks (the pre-title screen)
 //==============================================================================
 
-.ifndef m12_edition_mother
 .org 0x8012BF4 :: dw m2_gas_station
-.endif
 
 //==============================================================================
 // First function hacks
@@ -2286,13 +2305,17 @@ dw      give_giver_dead_full
 dw      give_target_dead_full
 dw      give_dead_full
 
+.ifndef m12_edition_mother
 .align 4
 m2InsaneCultist:
 .incbin "data/m2-insane-cultist.bin"
+.endif
 
-.ifndef m12_edition_mother
 .align 4
 m2_gas_station:
+.ifdef m12_edition_mother
+.incbin "data/m2-gas-station-mother_[c].bin"
+.else
 .incbin "data/m2-gas-station_[c].bin"
 .endif
 
@@ -2340,9 +2363,11 @@ m2_credits_arrangements:
 m2_credits_extras:
 .incbin "data/m2-credits-extra-data.bin"
 
+.ifndef m12_edition_mother
 .align 4
 m2_end_frame1:
 .incbin "data/the_end_arrangements_frame1.bin"
+.endif
 
 .align 4
 optimized_byte_4bpp_to_1bpp_table:

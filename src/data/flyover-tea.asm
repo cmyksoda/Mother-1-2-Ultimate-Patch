@@ -45,7 +45,11 @@
 .strn   "\n"
 .strn   "\n"
 .strn   01h, 1Ch, "By the way, do you know where\n"
+.ifdef m12_edition_mother
+.strn   01h, 1Ch, "Porky went?  When this cup of\n"
+.else
 .strn   01h, 1Ch, "Pokey went?  When this cup of\n"
+.endif
 .strn   01h, 1Ch, "tea is finished, your adventure will\n"
 .strn   01h, 1Ch, "continue.  Your destiny pulls you\n"
 .strn   01h, 1Ch, "in the right direction.  Believe in\n"
@@ -60,7 +64,16 @@
 .strn   01h, 12h, "                                 \cpoo!\n"
 .strn   "\n"
 .strn   "\n"
+.ifdef m12_edition_mother
+.strn   01h, 1Ch, "May the goddess\n"
+.strn   01h, 1Ch, "of good fortune\n"
+.strn   01h, 1Ch, "smile upon you always...\n"
+.strn   "\n"
+.strn   "\n"
+.strn   "\n"
+.else
 .strn   01h, 1Ch, "I wish you luck...\n"
+.endif
 .strn   "\n"
 .strn   "\n"
 .strn   "\n"

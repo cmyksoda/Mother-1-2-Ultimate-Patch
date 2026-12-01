@@ -9,6 +9,7 @@ namespace ScriptTool
     class CommandOptions
     {
         public string WorkingDirectory { get; set; }
+        public string AltDirectory { get; set; }
         public CommandType Command { get; set; }
         public bool DoMiscText { get; set; }
         public bool DoMainText { get; set; }

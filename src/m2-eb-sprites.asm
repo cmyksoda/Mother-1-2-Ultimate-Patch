@@ -1,6 +1,7 @@
 //EarthBound's sprite touch-ups; tools/make-eb-sprites.py and tools/make-eb-townmap.py make the data
 
-//These keep sprites matching the English script, so both editions get them
+//The MOTHER edition's original art already has MOTHER 2's names, so it skips what keeps sprites matching the English script
+.ifndef m12_edition_mother
 .org 0x874D59C :: .incbin "data/m2-eb-runaway-54.bin" //Runaway Five: pixels the first port missed
 .org 0x874DAFC :: .incbin "data/m2-eb-runaway-55.bin"
 .org 0x874E51C :: .incbin "data/m2-eb-runaway-57.bin"
@@ -14,15 +15,18 @@
 .org 0x88A82A0 + (14 * 32 + 20) * 2 :: dh 0x504B, 0x504C
 .org 0x88A82A0 + (15 * 32 + 20) * 2 :: dh 0x604F
 
-//Town map: the pictures' banners and the label signs, which are OBJ sprites
+//Town map: the pictures' banners and the 'to THREEK' sign, which is an OBJ sprite
 .org 0x87E20DC :: .incbin "data/m2-eb-townmap-banners.bin", 0, 32 //Banner lettering: THREEK->THREED, SCARABI->SCARABA
 .org 0x87E249C :: .incbin "data/m2-eb-townmap-banners.bin", 32, 32
 .org 0x87F05DC :: .incbin "data/m2-eb-townmap-banners.bin", 64, 32
 .org 0x87F099C :: .incbin "data/m2-eb-townmap-banners.bin", 96, 32
+.org 0x87AD53C :: .incbin "data/m2-eb-townmap-threed-sign.bin" //'to THREEK' sign becomes 'to THREED'
+.endif
+
+//Town map: the label signs, which are OBJ sprites
 .org 0x87AC8BC :: .incbin "data/m2-eb-townmap-food-bun-sign.bin" //FOOD signs get capital O's
 .org 0x87ACA3C :: .incbin "data/m2-eb-townmap-food-burger-sign.bin"
 .org 0x87ACB9C :: .incbin "data/m2-eb-townmap-food-menu-sign.bin"
-.org 0x87AD53C :: .incbin "data/m2-eb-townmap-threed-sign.bin" //'to THREEK' sign becomes 'to THREED'
 .org 0x8CE0000 :: .incbin "data/m2-eb-townmap-dept-store-sign.bin" //DEPT. sign becomes DEPT STORE, a wider sign
 .org 0x87CEF2C :: .incbin "data/m2-eb-townmap-dept-store-frames.bin"
 .org 0x871CBB0 :: dw 0x8CE0000

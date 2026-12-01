@@ -13,6 +13,13 @@ out/
 saves/
 working/*.asm
 working/*.bin
+# Written on every build by RenderCastRoll and SetDefaultNames (the default names start from m2-default-names-template.bin)
+src/data/cast_roll_arrangements_\[c\].bin
+src/data/cast_roll_graphics_\[c\].bin
+src/data/cast_roll_first_free.bin
+src/data/cast_roll_master_belch_*.bin
+src/data/cast_roll_star_master_*.bin
+src/data/m2-default-names.bin
 working/m12-labels.txt
 armips.exe
 testing_required_data.zip.gpg
