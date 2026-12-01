@@ -29,6 +29,10 @@ SHOP_SIGN = {"record": 252, "x": 98, "y": 38, "checker_x": 103, "drop": 4}
 SHOP_SIGN_LETTERS = [(12, 363, 11), (12, 377, 8), (12, 377, 9), (12, 377, 10)]
 SHOP_SIGN_COLORS = {15: 1, 12: 10, 11: 9, 9: 12, 10: 13, 8: 14, 2: 2}
 SHOP_SIGN_KEYS = {letter[:2] for letter in SHOP_SIGN_LETTERS}
+SHOP_SIGN_OUTLINE = 15  # the SNES index of the letters' dark outline
+# EarthBound's S shows its fill against the background at two pixels; the other letters have an outline there.
+# {letter: [(row, column)]}
+SHOP_SIGN_OUTLINE_FIXES = {0: [(2, 0), (3, 6)]}
 SNES_TILESETS = {"jp": 0x2F625D, "eb": 0x2F105B}  # table: 20 graphics, 20 arrangements, ...
 RECORDS = 0x2D92CC  # GBA map records: graphics, palette, bottom layer, top layer, ..., width, height (0x28 bytes)
 RECORD_SIZE = 0x28
@@ -625,7 +629,10 @@ class Planner:
             jp_tiles, _, eb_tiles, _ = self.changes[k, m]
             if lettering(jp_tiles[i]) != pixels[start:stop]:
                 raise SystemExit("shop sign letter %d is not the Japanese letter in the GBA's layout" % n)
-            drawn = pixels[:start] + lettering(eb_tiles[i]) + pixels[stop:]
+            eb_tile = bytearray(eb_tiles[i])
+            for row, col in SHOP_SIGN_OUTLINE_FIXES.get(n, ()):
+                eb_tile[row * 8 + col] = SHOP_SIGN_OUTLINE
+            drawn = pixels[:start] + lettering(eb_tile) + pixels[stop:]
             for j, entry in enumerate(entries):
                 tile, flips = tileset.entry_bits(drawn[j * 64:j * 64 + 64])
                 new = tile | (flips & 1) << 10 | (flips >> 1) << 11 | entry >> 12 << 12

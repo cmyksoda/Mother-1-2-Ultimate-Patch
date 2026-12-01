@@ -6,7 +6,6 @@
 .org 0x874E51C :: .incbin "data/m2-eb-runaway-57.bin"
 .org 0x874E5DC :: .incbin "data/m2-eb-runaway-58.bin"
 .org 0x876461C :: .incbin "data/m2-eb-runaway-186.bin" //The Runaway Five's bus-window head gets its hat band and beard
-.org 0x876EF1C :: .incbin "data/m2-eb-atm.bin" //ATM: the "CD" lettering on its face becomes eyes
 
 //The ending's Chaos Theater photo has two Runaway Five sprites baked in; palette banks 5 and up are free
 .org 0x8890E80 :: .incbin "data/m2-eb-photo-tiles.bin"
@@ -32,6 +31,7 @@
 //EarthBound's own content edits
 .ifndef m12_edition_mother
 .org 0x874F43C :: .incbin "data/m2-eb-nurse.bin" //Nurse: the red cross on the cap is gone
+.org 0x876EF1C :: .incbin "data/m2-eb-atm.bin" //ATM: the "CD" lettering on its face becomes eyes
 .org 0x87AC6FC :: .incbin "data/m2-eb-townmap-shop-sign.bin" //Town map: DRUG sign becomes SHOP
 .org 0x87AC15C :: .incbin "data/m2-eb-townmap-hospital-sign.bin" //Town map: red cross sign becomes HOSPITAL, a wider sign
 .org 0x87CEE14 :: .incbin "data/m2-eb-townmap-hospital-frames.bin"

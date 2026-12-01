@@ -489,6 +489,10 @@ namespace ScriptTool
                                       "m12-prayers"
                                   };
 
+            var redirects = options.StringsOverlay == null
+                ? new Dictionary<string, (string Label, string Line)>()
+                : PreProcessStrings.ReadPointerRedirects(File.ReadAllText(options.StringsOverlay));
+
             using (var labelAsmFile = File.CreateText(Path.Combine(options.WorkingDirectory, "m12-main-strings.asm")))
             {
                 labelAsmFile.WriteLine(String.Format(".org 0x{0:X} :: .incbin \"m12-main-strings.bin\"", baseAddress | 0x8000000));
@@ -501,10 +505,24 @@ namespace ScriptTool
 
                     foreach (var stringRef in mainStringRefs)
                     {
+                        string label = stringRef.Label;
+                        string key = PreProcessStrings.RedirectKey(file, stringRef.Index);
+                        if (redirects.TryGetValue(key, out var redirect))
+                        {
+                            if (!m12Compiler.AddressMap.ContainsKey(redirect.Label))
+                                throw new FormatException(
+                                    "Overlay pointer line points at the unknown label " + redirect.Label + ": " + redirect.Line);
+                            label = redirect.Label;
+                            redirects.Remove(key);
+                        }
                         labelAsmFile.WriteLine(String.Format(".org 0x{0:X} :: dw 0x{1:X8}",
-                            stringRef.PointerLocation | 0x8000000, m12Compiler.AddressMap[stringRef.Label] | 0x8000000));
+                            stringRef.PointerLocation | 0x8000000, m12Compiler.AddressMap[label] | 0x8000000));
                     }
                 }
+
+                if (redirects.Count > 0)
+                    throw new FormatException("Overlay pointer line has no such table entry: "
+                        + String.Join(", ", redirects.Values.Select(pending => pending.Line)));
             }
 
             IncludeFile.WriteLine(".include \"m12-main-strings.asm\"");

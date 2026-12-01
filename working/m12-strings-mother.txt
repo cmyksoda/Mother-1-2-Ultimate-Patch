@@ -11,3 +11,10 @@
 ^L4027^@Woof! Woof![02 FF]@I'm Ruffini the dog.[02 FF]@Here comes the spirit of the[01 FF]  game designer again...[02 FF]@Ruff![02 FF]@(You're finally almost to the[01 FF]  end of the game.[02 FF]@If you want to tell me your[01 FF]  comments on this game,[02 FF]@you may write to me using[01 FF]  Nintendo's address on the box.[02 FF]@Send your comments attention[01 FF]  MOTHER 2, Ruffini the dog.[02 FF]@Now, get ready for the ending![02 FF]@It's all that's left... enjoy it![02 FF]@Bow woow wow![02 FF]@Well, I told you some strange[01 FF]  info again...[02 FF]@I'll go back to being a normal[01 FF]  dog now...)[02 FF]@Woof![1D FF][00 FF]
 ^L5679^[86 FF _L5687_][86 FF _L5688_]@<Onett Police chief still not[01 FF]  through playing MOTHER 2!>[1D FF][00 FF]
 ^L5686^[86 FF _L5687_][86 FF _L5688_]@<Onett police chief finishes[01 FF]  MOTHER 2, asks, <Where is[01 FF]  the sequel?>[1D FF][00 FF]
+// Saturn Valley's machine is a Cash Dispenser in this edition (it keeps its "CD" face); every other machine stays an ATM.
+^cashdispensertalk^[BE FF FF 00 90 00][81 FF _cashdispenser_]@Please insert your ATM card.[1D FF][00 FF]
+^cashdispenser^[BC FF 00 00][A8 FF 01]@Welcome to the Cash Dispenser.[02 FF]@Please select a transaction:[03 FF 01 00][04 FF _L5125_][05 FF _L5126_][80 FF _L5129_]
+^cashdispenseruse^[AB FF 00 00][87 FF][9A FF 90 00][81 FF _cashdispenserusemenu_]@Nothing happened.[1D FF][00 FF]
+^cashdispenserusemenu^[86 FF _cashdispenser_][00 FF]
+@tpt-primary 716 cashdispensertalk
+@tpt-secondary 716 cashdispenseruse
