@@ -21,6 +21,14 @@ BOTH_EDITIONS = {
     *((4, m) for m in range(862, 867)),                           # TOPOLLO -> TOPOLLA
     (11, 52), (11, 53), (11, 265), (11, 266), (11, 272), (11, 273),  # TONZURA BROTHERS -> RUNAWAY FIVE
 }
+# The finder sees several equally good spots for Moonside's HOTEL sign (E, L) and refuses, so (record, x, y) is given.
+MANUAL_SPOTS = {(4, 885): [(291, 104, 35)]}
+# The GBA drew the department store sign's letters 4 px below the SNES tile grid and on a checker, so they are redrawn,
+# not swapped as metatiles. checker_x is a column that shows the checker alone.
+SHOP_SIGN = {"record": 252, "x": 98, "y": 38, "checker_x": 103, "drop": 4}
+SHOP_SIGN_LETTERS = [(12, 363, 11), (12, 377, 8), (12, 377, 9), (12, 377, 10)]
+SHOP_SIGN_COLORS = {15: 1, 12: 10, 11: 9, 9: 12, 10: 13, 8: 14, 2: 2}
+SHOP_SIGN_KEYS = {letter[:2] for letter in SHOP_SIGN_LETTERS}
 SNES_TILESETS = {"jp": 0x2F625D, "eb": 0x2F105B}  # table: 20 graphics, 20 arrangements, ...
 RECORDS = 0x2D92CC  # GBA map records: graphics, palette, bottom layer, top layer, ..., width, height (0x28 bytes)
 RECORD_SIZE = 0x28
@@ -502,8 +510,12 @@ class Planner:
     def __init__(self, gba, shapes, jp, changes, finder):
         self.gba, self.shapes, self.jp, self.changes, self.finder = gba, shapes, jp, changes, finder
         self.found = finder.find()
+        for key, spots in MANUAL_SPOTS.items():
+            if key in finder.changes:
+                self.found[key] += [Placement(key, record, x, y, 16) for record, x, y in spots]
         self.tilesets = {}
         self.edits = defaultdict(dict)   # layer pointer -> {(x, y): (old entry, new entry)}
+        self.hand_drawn = set()
         self.report = []
         self.quality = Counter()  # new tiles by where their color indexes came from, see draw()
 
@@ -523,6 +535,8 @@ class Planner:
             cal = self.calibrate(ri, w, {p.key[0] for p in placements})
             for p in placements:
                 self.convert(p, w, pal, layer, cal)
+        if SHOP_SIGN_KEYS <= set(self.finder.changes):
+            self.plan_shop_sign()
 
     def vote(self, cal, jp_tiles, jp_pals, w, layer, x, y, cells):
         """Learn which GBA color index each SNES one became, per (SNES palette, GBA palette row) pair.
@@ -579,10 +593,43 @@ class Planner:
             if new is None:
                 self.report.append((p, "tile %d: no GBA colors for the new pixels" % i))
                 continue
-            self.edits[w[2]][p.x + i % 4, p.y + i // 4] = (old, new)
-            top = self.gba.layer(w[3])
-            if top and entry_at(top, w[7], p.x + i % 4, p.y + i // 4) == old:
-                self.edits[w[3]][p.x + i % 4, p.y + i // 4] = (old, new)
+            self.edit_cell(w, p.x + i % 4, p.y + i // 4, old, new)
+
+    def edit_cell(self, w, x, y, old, new):
+        """Replace a map entry in the bottom layer, and in the top layer where that repeats it."""
+        self.edits[w[2]][x, y] = (old, new)
+        top = self.gba.layer(w[3])
+        if top and entry_at(top, w[7], x, y) == old:
+            self.edits[w[3]][x, y] = (old, new)
+
+    def plan_shop_sign(self):
+        """DRUG -> SHOP on the Fourside department store sign, drawn in the layout the GBA gave its letters."""
+        sign = SHOP_SIGN
+        self.hand_drawn |= SHOP_SIGN_KEYS
+        _, w = self.gba.records[sign["record"]]
+        layer, tileset = self.gba.layer(w[2]), self.tileset(w[0])
+
+        def column(x):
+            """The 8 x 16 pixels of two stacked map tiles, row by row."""
+            entries = [entry_at(layer, w[7], x, sign["y"] + j) for j in (0, 1)]
+            return entries, b"".join(flipped(tileset.tiles[e & 0x3FF], e >> 10 & 1, e >> 11 & 1) for e in entries)
+
+        start, stop = sign["drop"] * 8, (sign["drop"] + 8) * 8
+        checker = column(sign["checker_x"])[1][start:stop]
+
+        def lettering(snes_px):
+            return bytes(checker[i] if v == 1 else SHOP_SIGN_COLORS[v] for i, v in enumerate(snes_px))
+
+        for n, (k, m, i) in enumerate(SHOP_SIGN_LETTERS):
+            entries, pixels = column(sign["x"] + n)
+            jp_tiles, _, eb_tiles, _ = self.changes[k, m]
+            if lettering(jp_tiles[i]) != pixels[start:stop]:
+                raise SystemExit("shop sign letter %d is not the Japanese letter in the GBA's layout" % n)
+            drawn = pixels[:start] + lettering(eb_tiles[i]) + pixels[stop:]
+            for j, entry in enumerate(entries):
+                tile, flips = tileset.entry_bits(drawn[j * 64:j * 64 + 64])
+                new = tile | (flips & 1) << 10 | (flips >> 1) << 11 | entry >> 12 << 12
+                self.edit_cell(w, sign["x"] + n, sign["y"] + j, entry, new)
 
     @staticmethod
     def own_pairs(jp_tile, entry, tiles):
@@ -804,6 +851,9 @@ def main():
     start = FREE_ROM
     for edition, keys in (("both", BOTH_EDITIONS & set(changes)), ("earthbound", set(changes))):
         planner, writes = make_variant(gba, shapes, jp, changes, keys, start)
+        if not writes:
+            raise SystemExit("%s: nothing to change. BASE.gba must be a build made without this change (main with the "
+                             "m2-eb-tilesets.asm include commented out), not one that already has it." % edition)
         wrong = verify(gba, planner, writes)
         placed = sum(len(v) for v in planner.found.values())
         new_tiles = sum(sum(a != b for a, b in zip(gba.gfx(p), t.tiles)) for p, t in planner.tilesets.items())
@@ -820,7 +870,7 @@ def main():
             raise SystemExit("patched maps do not read back as planned")
         results[edition] = writes
         start = (max(o + len(d) for _, o, d in writes) + 0xFF) // 0x100 * 0x100
-    unplaced = sorted(set(changes) - {k for k in planner.found})
+    unplaced = sorted(set(changes) - set(planner.found) - planner.hand_drawn)
     print("metatiles with no spot in the GBA maps (unused, already done, or not found): %s" % unplaced)
     write_outputs(results["both"], results["earthbound"])
 

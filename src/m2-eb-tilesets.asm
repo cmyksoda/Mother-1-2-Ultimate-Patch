@@ -35,15 +35,17 @@
 .org 0x84A9EFC :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x125B4, 0x245D //tileset 084A9EFC
 .org 0x8557F2C :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x14A11, 0x132C //map layer 08557F2C offsets
 .org 0x856A4C8 :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x15D3D, 0x132C //map layer 0856A4C8 offsets
-.org 0x859A5CC :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x17069, 0x32C //map layer 0859A5CC
-.org 0x85A78EC :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x17395, 0x8A0 //map layer 085A78EC offsets
-.org 0x85AD424 :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x17C35, 0x8A0 //map layer 085AD424 offsets
-.org 0x85BA47C :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x184D5, 0xDA0 //map layer 085BA47C offsets
-.org 0x8675528 :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x19275, 0x16C3 //tileset 08675528
-.org 0x8685D90 :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x1A938, 0x2FD //map layer 08685D90
-.org 0x8B2C000 :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x1AC35, 0x286C //map layer 08B2C000 offsets
-.org 0x8B48D2C :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x1D4A1, 0x286C //map layer 08B48D2C offsets
-.org 0x8B52618 :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x1FD0D, 0x2BC8 //map layer 08B52618 offsets
-.org 0x8B6B818 :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x228D5, 0x2BC8 //map layer 08B6B818 offsets
-.org 0x8D01100 :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x2549D, 0xD5DC //new tiles and map blocks
+.org 0x8571E34 :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x17069, 0x27B1 //tileset 08571E34
+.org 0x859A5CC :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x1981A, 0x32C //map layer 0859A5CC
+.org 0x859DCE4 :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x19B46, 0x1B93 //map layer 0859DCE4
+.org 0x85A78EC :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x1B6D9, 0x8A0 //map layer 085A78EC offsets
+.org 0x85AD424 :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x1BF79, 0x8A0 //map layer 085AD424 offsets
+.org 0x85BA47C :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x1C819, 0xDA0 //map layer 085BA47C offsets
+.org 0x8675528 :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x1D5B9, 0x16C3 //tileset 08675528
+.org 0x8685D90 :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x1EC7C, 0x2FD //map layer 08685D90
+.org 0x8B2C000 :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x1EF79, 0x286C //map layer 08B2C000 offsets
+.org 0x8B48D2C :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x217E5, 0x286C //map layer 08B48D2C offsets
+.org 0x8B52618 :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x24051, 0x2BC8 //map layer 08B52618 offsets
+.org 0x8B6B818 :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x26C19, 0x2BC8 //map layer 08B6B818 offsets
+.org 0x8D01100 :: .incbin "data/m2-tileset-edits-earthbound.bin", 0x297E1, 0xD5D8 //new tiles and map blocks
 .endif
