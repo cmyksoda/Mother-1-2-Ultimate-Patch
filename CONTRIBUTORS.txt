@@ -48,3 +48,4 @@ Docker:
 
 Special thanks:
   TragicManner
+  FirebrandX (MOTHER 1 color palette)

@@ -2554,6 +2554,14 @@ disclaimer_map:
 .org 0x80016CC :: dw 0x0095F89E // M2 boot wrapper's second sound-mode call
 
 //==============================================================================
+// MOTHER 1 color hacks
+//==============================================================================
+
+// The Smooth NES palette by FirebrandX, from romhacking.net hack 2695 (Mother 1 Color Restoration).
+// Tomato's IPS skips this 64-color table, so it survives being applied after armips.
+.org 0x8F6441C :: .incbin "data/m1-palette-smooth.bin"
+
+//==============================================================================
 // Code files
 //==============================================================================
 
