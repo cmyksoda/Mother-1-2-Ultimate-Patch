@@ -1,0 +1,17 @@
+# Fixes for MOTHER 2 songs found against the real SNES, read by tools/make-music-restore.py. Columns are tab separated.
+# tempo     song  -      old byte  new byte  why
+# volume    song  track  tick  old  new  why   (the VOL command of that track at that tick)
+# envelope  song  voice  attack  decay  sustain  release  why
+# wave      song  voice  SNES instrument  rate Hz  attack  decay  sustain  release  why
+# The voices are the ones the song plays (the VOICE numbers in its tracks); the tool finds their records through the song's voicegroup.
+# Decay is the per-frame multiplier /256 of the M4A envelope; the SNES envelope decays exponentially, so it is the time constant (decay 244 = 0.35 s).
+tempo	169	-	27	29	The SNES plays 2,340 ticks in 99.84 s; the GBA engine runs 1.25571 / TEMPO s per tick, so 29.43 is exact: 29 gives 101.3 s (+1.5 %), 30 gives 97.95 s (-1.9 %), and the GBA's loop repeats come about 0.17 s late, which favors 30; 29 is the closer byte for the first pass
+envelope	96	10	255	244	0	32	SNES inst 10 decays with sustain rate 17 (0.38 s); the GBA held it flat and rang on after the key-off
+envelope	96	44	255	244	0	32	Same SNES instrument 10, the long notes (the SNES is 13 dB down after 0.5 s and 35 dB after 1 s)
+envelope	87	29	255	242	0	32	SNES inst 29 decays with sustain rate 18 (0.32 s)
+envelope	87	33	255	242	0	32	Same SNES instrument 29 (230 notes; the port rang it out with release 226 instead of decaying it)
+envelope	87	30	255	247	0	127	SNES inst 30 decays with sustain rate 16 (0.51 s)
+envelope	57	38	255	247	0	127	SNES inst 27 decays with sustain rate 16 (0.51 s); the long notes held flat for 2.4 s
+envelope	57	37	255	240	0	32	SNES inst 30 of song 57 decays with sustain rate 18 (0.32 s, DSP rule 243), but its GBA wave is a longer pluck; of 48 paired notes the early curve wants 244-246, each note on its own 236, the long notes 230: 240 stays within 3 dB of the SNES up to 0.2 s
+wave	95	7	7	17876	255	0	231	127	The SNES brass organ (one 32-sample cycle) instead of a different 5,111-sample wave; the rate lands the port's note keys on the SNES pitch
+volume	95	0	5376	47	81	The brass organ sat 7 dB under the SNES with its wave already at full scale; this track-0 volume (set just before the organ starts at tick 5436) brings the organ's share of the mix from -4.7 to -0.9 dB; Jaxi chose it by ear (round 7)
