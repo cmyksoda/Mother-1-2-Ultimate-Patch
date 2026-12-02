@@ -6,6 +6,8 @@
 // An iris that is fully open or closed has one value on every line, needs no DMA and keeps the stereo.
 
 .definelabel m2_sound_area_new      ,0x3006000  // header 0x350 bytes, buffer A at +0x350, buffer B at +0x980
+// The area ends at 0x3006FB0 and the user stack grows down from 0x3007E00, leaving 3,664 bytes between them; recheck
+// this when a scene with big stack frames is added.
 .definelabel m2_sound_ram_code      ,0x3005400  // IWRAM copy of the mixer, in the old sound area
 .definelabel m2_average_ram         ,0x30057C0  // IWRAM copy of m2_stereo_average, after the mixer
 .definelabel m1_sound_main_ram      ,0x8F12D08  // MOTHER 1's mixer, 0x3A4 bytes, read in place
@@ -458,7 +460,7 @@ dw      target+1
 .org 0x80D2B4C :: ldr r1,[pc,#0x38] :: bx r1 :: nop :: nop :: nop // the rest of the old DMA2 setup is gone
 .org 0x80D2B88 :: dw m2_iris_hdma_arm+1                     // the pool word that held WIN0H's address
 
-// No test checks the MOTHER 1 mixer bytes at m1_sound_main_ram: recheck the address whenever an M1 patch changes
+// build.ps1 checks that these mixer bytes stay as the game has them; recheck the address if an M1 patch moves the routine
 .org 0x80F3364 :: dw m1_sound_main_ram+1 // m4aSoundInit: mixer routine source (thumb bit is masked off)
 .org 0x80F3368 :: dw m2_sound_ram_code  //               its IWRAM destination
 .org 0x80F336C :: dw 0x040000EA         //               and size, 0xEA words

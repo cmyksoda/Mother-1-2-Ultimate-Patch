@@ -13,6 +13,11 @@ namespace ScriptTool
         // Options
         static CommandOptions options;
 
+        // Text is packed back to back from these ROM addresses; a block has to end before the next claim begins.
+        const int MiscTextStart = 0xC00000;
+        const int MainTextStart = 0xC10000;
+        const int MainTextLimit = 0xCE0000; // the town map sign, src/m2-eb-sprites.asm
+
         // ROMs
         static byte[] ebRom;
         static byte[] m12Rom;
@@ -486,7 +491,7 @@ namespace ScriptTool
 
         static void CompileM12()
         {
-            int baseAddress = 0xC10000;
+            int baseAddress = MainTextStart;
             int referenceAddress = baseAddress;
             var buffer = new List<byte>();
 
@@ -504,6 +509,7 @@ namespace ScriptTool
             m12Compiler.ScanString(m12Strings, ref referenceAddress, ebCharLookup, false);
             referenceAddress = baseAddress;
             m12Compiler.CompileString(m12Strings, buffer, ref referenceAddress, ebCharLookup);
+            CheckTextEnd("MOTHER 2's main script text", baseAddress, referenceAddress, MainTextLimit, "the town map sign");
             File.WriteAllBytes(Path.Combine(options.WorkingDirectory, "m12-main-strings.bin"), buffer.ToArray());
 
             // Update labels
@@ -573,7 +579,7 @@ namespace ScriptTool
 
         static void CompileM12Misc()
         {
-            int referenceAddress = 0xC00000;
+            int referenceAddress = MiscTextStart;
 
             // Item names
             CompileM12MiscStringCollection("m12-itemnames", ref referenceAddress);
@@ -623,6 +629,16 @@ namespace ScriptTool
 
             // Teleport destinations
             CompileM12FixedStringCollection("m12-teleport-names", ref referenceAddress);
+
+            CheckTextEnd("MOTHER 2's misc text", MiscTextStart, referenceAddress, MainTextStart, "the main script text");
+        }
+
+        static void CheckTextEnd(string block, int start, int end, int limit, string next)
+        {
+            if (end > limit)
+                throw new InvalidOperationException(String.Format(
+                    "{0} runs from 0x{1:X} to 0x{2:X}, {3} bytes past its region's end at 0x{4:X}, where {5} starts",
+                    block, start, end, end - limit, limit, next));
         }
 
         static void CompileM12MiscStringCollection(string name, ref int referenceAddress)

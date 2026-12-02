@@ -55,6 +55,7 @@ $input_c_test_files =
     "src/c/tests/debug_printf/printf.c"
 
 $base_c_address         = 0x83755B8;
+$c_region_end           = 0x380000      # ROM offset where the game's own data continues
 $scripttool_cmd         = "bin/ScriptTool/ScriptTool.dll"
 $rendercastroll_cmd     = "bin/RenderCastRoll/RenderCastRoll.dll"
 $setdefaultnames_cmd    = "bin/SetDefaultNames/SetDefaultNames.dll"
@@ -146,6 +147,8 @@ if ($edition -eq "mother")
     $asm_edition_args = "-definelabel", "m12_edition_mother", "1"
 }
 #EndRegion Edition
+
+. "$PSScriptRoot/build-guards.ps1"
 
 #Region Functions
 class Symbol
@@ -457,9 +460,12 @@ if ($LASTEXITCODE -ne 0) { exit -1 }
 # ------------------------ ASSEMBLE GAME TEXT -----------------------
 "Assembling game text..."
 "m12_rom equ `"../$output_rom_file`"" | Out-File -FilePath $file_inc_asm_file
-& $asm_cmd -root $working_dir -sym $includes_sym_file $includes_asm_file
+$text_writes_file = [IO.Path]::GetTempFileName()
+& $asm_cmd -root $working_dir -sym $includes_sym_file -temp $text_writes_file $includes_asm_file
 if ($LASTEXITCODE -ne 0) { exit -1 }
 Remove-Item -Path $file_inc_asm_file
+$armips_writes = @(Get-ArmipsWrites $text_writes_file)
+Remove-Item -Path $text_writes_file
 
 # ----------------------------- COMPILE C ---------------------------
 $obj_files = @()
@@ -499,9 +505,12 @@ $exported_symbols | Sort-Object -Property Name | ForEach-Object { ".definelabel 
 # ------------------------ ASSEMBLE HACK CODE -----------------------
 "Assembling $hack_asm_file..."
 "m12_rom equ `"../$output_rom_file`"" | Out-File -FilePath $file_hack_asm_file
-& $asm_cmd -root $src_dir @asm_edition_args -sym $hack_sym_file $hack_asm_file
+$hack_writes_file = [IO.Path]::GetTempFileName()
+& $asm_cmd -root $src_dir @asm_edition_args -sym $hack_sym_file -temp $hack_writes_file $hack_asm_file
 if ($LASTEXITCODE -ne 0) { exit -1 }
 Remove-Item -Path $file_hack_asm_file
+$armips_writes += @(Get-ArmipsWrites $hack_writes_file)
+Remove-Item -Path $hack_writes_file
 
 # ------------------- GENERATE FINAL LINKER SCRIPT ------------------
 "Writing $link_script..."
@@ -532,6 +541,16 @@ if ($LASTEXITCODE -ne 0) { exit -1 }
 $sections = Get-SectionInfo $linked_obj_file
 if ($LASTEXITCODE -ne 0) { exit -1 }
 $text_section = $sections[".text"]
+$c_code_start = $text_section.Address - 0x8000000
+$c_code_end = $c_code_start + $text_section.Size
+if ($c_code_end -gt $c_region_end)
+{
+    Write-Host (("Error: the compiled C code ends at 0x{0:X}, {1} bytes past its region (0x{2:X}-0x{3:X}); " +
+        "the game's own data comes next.") -f $c_code_end, ($c_code_end - $c_region_end), $c_code_start, ($c_region_end - 1))
+    exit -1
+}
+"The compiled C code ends at 0x{0:X}, {1} bytes before the end of its region" -f $c_code_end, ($c_region_end - $c_code_end)
+$late_writes = @(New-Write $c_code_start $c_code_end "the compiled C code, src/c" 0 -Late)
 $linked_bytes = [IO.File]::ReadAllBytes($linked_obj_file)
 $rom_bytes = [IO.File]::ReadAllBytes($output_rom_file)
 [System.Array]::Copy($linked_bytes, $text_section.Offset, $rom_bytes, $text_section.Address - 0x8000000, $text_section.Size)
@@ -551,11 +570,13 @@ while ([Text.Encoding]::ASCII.GetString($patch_bytes, $i, 3) -ne "EOF")
     if ($offset -ge $m1_area_start -or $m1_shared_records -contains $offset -or $in_cartridge_tiles)
     {
         [System.Array]::Copy($patch_bytes, $i, $rom_bytes, $offset, $size)
+        $late_writes += New-Write $offset ($offset + $size) "Tomato's patch, $m1_patch_file" 0 -Late
     }
     $i += $size
 }
 
 [IO.File]::WriteAllBytes($output_rom_file, $rom_bytes)
+Assert-NoOverlappingWrites ($armips_writes + $late_writes)
 
 "Applying $m1_script_file to Tomato's MOTHER 1 script..."
 if ($edition -eq "mother")
@@ -567,6 +588,8 @@ else
     & dotnet $m1script_cmd $output_rom_file $m1_script_file $m1_char_table_file
 }
 if ($LASTEXITCODE -ne 0) { exit -1 }
+Assert-ArmipsBytesKept $armips_writes $rom_bytes ([IO.File]::ReadAllBytes($output_rom_file))
+Assert-M1MixerUnchanged $input_rom_file $output_rom_file ($armips_writes + $late_writes)
 
 # -------------------------- GENERATE SYMBOLS -----------------------
 "Generating $output_rom_sym_file..."
