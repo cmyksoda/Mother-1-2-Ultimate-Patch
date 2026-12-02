@@ -222,3 +222,6 @@ FakesAssemblies/
 
 # Visual Studio 6 workspace options file
 *.opt
+
+# Python bytecode
+__pycache__/

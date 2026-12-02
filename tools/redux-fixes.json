@@ -1,0 +1,116 @@
+[
+  {
+    "label": "L1315",
+    "find": "bologne sandwich",
+    "replace": "bologna sandwich",
+    "why": "typo in Redux"
+  },
+  {
+    "label": "L2313",
+    "find": "this hide out?",
+    "replace": "this hideout?",
+    "why": "typo in Redux"
+  },
+  {
+    "label": "L3430",
+    "find": "Their's somethin'",
+    "replace": "There's somethin'",
+    "why": "typo in Redux"
+  },
+  {
+    "label": "L4762",
+    "find": "any thing[01 FF]",
+    "replace": "anything[01 FF]",
+    "why": "typo in Redux"
+  },
+  {
+    "label": "L1697",
+    "find": "Wa Ha ha!",
+    "replace": "Wa ha ha!",
+    "why": "typo in Redux"
+  },
+  {
+    "label": "L2141",
+    "find": "You must be at somewhere",
+    "replace": "You must be somewhere",
+    "why": "typo in Redux"
+  },
+  {
+    "label": "L2419",
+    "find": "you.[02 FF]@just use the accompaying[01 FF]  side-car to store all that stuff!",
+    "replace": "you.",
+    "why": "the sync added a page that contradicts the page before it (the side-car does not exist here)"
+  },
+  {
+    "label": "L572",
+    "find": "@(If I eat a Fresh Egg,[1B FF 0F 00] it will cure[01 FF]  my weird animal sounds.)[02 FF]@(If I eat a [90 FF 62][1A FF 02 00],[1B FF 0F 00] I recover[01 FF]  some health.)[02 FF]",
+    "replace": "@(If I eat a [90 FF 62][1A FF 02 00],[1B FF 0F 00] it will cure[01 FF]  my weird animal sounds.)[02 FF]",
+    "why": "the sync added a second Fresh Egg page right after the first"
+  },
+  {
+    "label": "L868",
+    "find": "@Barf!  Vomit!  Barf, barf!",
+    "replace": "@Puke!  Vomit!  Barf, barf!",
+    "why": "Redux says Puke here; the sync skipped the page because it holds a code"
+  },
+  {
+    "label": "L2285",
+    "find": "@Pressing the Select Button",
+    "replace": "@Pressing the Start Button",
+    "why": "the GBA's map button is Start (Select toggles the HP/PP boxes)"
+  },
+  {
+    "label": "L2285",
+    "find": "@You know, the Select Button...[01 FF]  located near the center.[1B FF 0F 00][01 FF]  Ha ha ha.[02 FF]",
+    "replace": "",
+    "why": "Redux's joke puts the button near the center, which is only true of a SNES pad; the port's own joke page stays"
+  },
+  {
+    "label": "L1525",
+    "find": "pressing the Select[01 FF]  button",
+    "replace": "pressing the Start[01 FF]  button",
+    "why": "the GBA's map button is Start"
+  },
+  {
+    "label": "L5166",
+    "find": "OFF instead of just pressing[01 FF]  RESET.",
+    "replace": "OFF.",
+    "why": "the GBA has no RESET button; the port's text stops at OFF"
+  },
+  {
+    "label": "L4028",
+    "find": "your TV screen, no... no...",
+    "replace": "your screen, no... no...",
+    "why": "the port says screen, not TV"
+  },
+  {
+    "label": "L4028",
+    "find": "your TV...  Oops[01 FF]  again!",
+    "replace": "your screen...[01 FF]  Oops again!",
+    "why": "the port says screen, not TV"
+  },
+  {
+    "label": "L1768",
+    "find": "you have a controller...",
+    "replace": "you have a Game Boy...",
+    "why": "the port says Game Boy"
+  },
+  {
+    "label": "L3997",
+    "find": "the one[01 FF]  holding the controller.",
+    "replace": "the one[01 FF]  playing this game.",
+    "why": "the port says the one playing this game"
+  },
+  {
+    "label": "L5704",
+    "find": "You!  With the controller in[01 FF]  your hand! Have you been",
+    "replace": "You!  The one playing[01 FF]  this game! Have you been",
+    "why": "the port says the one playing this game"
+  },
+  {
+    "label": "L4139",
+    "find": "pressing the button on the[01 FF]  controller!",
+    "replace": "pressing the button!",
+    "why": "the port says pressing the button"
+  }
+]
