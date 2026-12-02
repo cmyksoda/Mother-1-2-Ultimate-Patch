@@ -4,98 +4,166 @@
 
 .org 0x876EF1C :: .incbin "data/m2-mb-atm.bin" //Saturn Valley's ATM: the "CD" on its face becomes "atm"
 .org 0x878007C :: .incbin "data/m2-runaway-bus.bin" //Redux letters the bus RUNAWAY, like EarthBound
-.org 0x874163C :: .incbin "data/m2-mb-sprites.bin", 0, 32 //sprite 0, 842, 1013, from group 1, 14, 17, 21, 335
-.org 0x874169C :: .incbin "data/m2-mb-sprites.bin", 32, 288
-.org 0x874187C :: .incbin "data/m2-mb-sprites.bin", 320, 1632
-.org 0x8741FBC :: .incbin "data/m2-mb-sprites.bin", 1952, 128
-.org 0x874207C :: .incbin "data/m2-mb-sprites.bin", 2080, 64
-.org 0x874247C :: .incbin "data/m2-mb-sprites.bin", 2144, 160 //sprite 1, from group 2, 18, 22, 336
-.org 0x874283C :: .incbin "data/m2-mb-sprites.bin", 2304, 768
-.org 0x8742FFC :: .incbin "data/m2-mb-sprites.bin", 3072, 96 //sprite 2, from group 3
-.org 0x874381C :: .incbin "data/m2-mb-sprites.bin", 3168, 160 //sprite 3, from group 4
-.org 0x874391C :: .incbin "data/m2-mb-sprites.bin", 3328, 32
-.org 0x8743B7C :: .incbin "data/m2-mb-sprites.bin", 3360, 224
-.org 0x874A97C :: .incbin "data/m2-mb-sprites.bin", 3584, 352 //sprite 40, 286, 329, 340, 380, from group 145
-.org 0x874D69C :: .incbin "data/m2-mb-sprites.bin", 3936, 96 //sprite 54, from group 149, 184
-.org 0x874D7BC :: .incbin "data/m2-mb-sprites.bin", 4032, 64
-.org 0x874D85C :: .incbin "data/m2-mb-sprites.bin", 4096, 64
-.org 0x874D8DC :: .incbin "data/m2-mb-sprites.bin", 4160, 96
-.org 0x874DAFC :: .incbin "data/m2-mb-sprites.bin", 4256, 224 //sprite 55, from group 150, 434
-.org 0x874DF9C :: .incbin "data/m2-mb-sprites.bin", 4480, 32 //sprite 56, from group 186
-.org 0x874E33C :: .incbin "data/m2-mb-sprites.bin", 4512, 96 //sprite 57, from group 185
-.org 0x874E51C :: .incbin "data/m2-mb-sprites.bin", 4608, 32
-.org 0x874E67C :: .incbin "data/m2-mb-sprites.bin", 4640, 128 //sprite 58, from group 187
-.org 0x874E77C :: .incbin "data/m2-mb-sprites.bin", 4768, 64
-.org 0x874E7FC :: .incbin "data/m2-mb-sprites.bin", 4832, 32
-.org 0x874E97C :: .incbin "data/m2-mb-sprites.bin", 4864, 128 //sprite 59, from group 346
-.org 0x875213C :: .incbin "data/m2-mb-sprites.bin", 4992, 320 //sprite 79, from group 161
-.org 0x87538DC :: .incbin "data/m2-mb-sprites.bin", 5312, 96 //sprite 85, from group 133
-.org 0x87539DC :: .incbin "data/m2-mb-sprites.bin", 5408, 96
-.org 0x8753ADC :: .incbin "data/m2-mb-sprites.bin", 5504, 192
-.org 0x8753BDC :: .incbin "data/m2-mb-sprites.bin", 5696, 96 //sprite 86, from group 160
-.org 0x8753E3C :: .incbin "data/m2-mb-sprites.bin", 5792, 96
-.org 0x875455C :: .incbin "data/m2-mb-sprites.bin", 5888, 96 //sprite 91, from group 123
-.org 0x875783C :: .incbin "data/m2-mb-sprites.bin", 5984, 32 //sprite 108, 1005, from group 69
-.org 0x87578FC :: .incbin "data/m2-mb-sprites.bin", 6016, 544
-.org 0x875D6DC :: .incbin "data/m2-mb-sprites.bin", 6560, 160 //sprite 144, from group 55
-.org 0x875F9DC :: .incbin "data/m2-mb-sprites.bin", 6720, 160 //sprite 156, from group 68
-.org 0x875FB1C :: .incbin "data/m2-mb-sprites.bin", 6880, 32
-.org 0x8761B3C :: .incbin "data/m2-mb-sprites.bin", 6912, 32 //sprite 167, from group 165
-.org 0x8761C1C :: .incbin "data/m2-mb-sprites.bin", 6944, 256
-.org 0x876321C :: .incbin "data/m2-mb-sprites.bin", 7200, 768 //sprite 175, 1003, from group 57
-.org 0x87655DC :: .incbin "data/m2-mb-sprites.bin", 7968, 32 //sprite 200, from group 49, 50
-.org 0x876565C :: .incbin "data/m2-mb-sprites.bin", 8000, 32
-.org 0x87656DC :: .incbin "data/m2-mb-sprites.bin", 8032, 64
-.org 0x876575C :: .incbin "data/m2-mb-sprites.bin", 8096, 64
-.org 0x87657DC :: .incbin "data/m2-mb-sprites.bin", 8160, 64
-.org 0x876585C :: .incbin "data/m2-mb-sprites.bin", 8224, 32
-.org 0x87658DC :: .incbin "data/m2-mb-sprites.bin", 8256, 64
-.org 0x876597C :: .incbin "data/m2-mb-sprites.bin", 8320, 32
-.org 0x8765D5C :: .incbin "data/m2-mb-sprites.bin", 8352, 256 //sprite 210, from group 399
-.org 0x876607C :: .incbin "data/m2-mb-sprites.bin", 8608, 128 //sprite 214, from group 278
-.org 0x876617C :: .incbin "data/m2-mb-sprites.bin", 8736, 128
-.org 0x876797C :: .incbin "data/m2-mb-sprites.bin", 8864, 96 //sprite 231, from group 330
-.org 0x8767A3C :: .incbin "data/m2-mb-sprites.bin", 8960, 288
-.org 0x8767BBC :: .incbin "data/m2-mb-sprites.bin", 9248, 192
-.org 0x8767EBC :: .incbin "data/m2-mb-sprites.bin", 9440, 352 //sprite 232, from group 283
-.org 0x876807C :: .incbin "data/m2-mb-sprites.bin", 9792, 96
-.org 0x876887C :: .incbin "data/m2-mb-sprites.bin", 9888, 160 //sprite 236, from group 305
-.org 0x8768BBC :: .incbin "data/m2-mb-sprites.bin", 10048, 64 //sprite 237, from group 304
-.org 0x8768C5C :: .incbin "data/m2-mb-sprites.bin", 10112, 32
-.org 0x876947C :: .incbin "data/m2-mb-sprites.bin", 10144, 256 //sprite 241, from group 302
-.org 0x876963C :: .incbin "data/m2-mb-sprites.bin", 10400, 256 //sprite 242, from group 285
-.org 0x876977C :: .incbin "data/m2-mb-sprites.bin", 10656, 256
-.org 0x87698BC :: .incbin "data/m2-mb-sprites.bin", 10912, 128
-.org 0x876997C :: .incbin "data/m2-mb-sprites.bin", 11040, 64
-.org 0x8769CFC :: .incbin "data/m2-mb-sprites.bin", 11104, 32 //sprite 244, from group 286
-.org 0x8769D7C :: .incbin "data/m2-mb-sprites.bin", 11136, 256
-.org 0x876AFFC :: .incbin "data/m2-mb-sprites.bin", 11392, 128 //sprite 253, from group 309
-.org 0x876B4FC :: .incbin "data/m2-mb-sprites.bin", 11520, 64 //sprite 259, from group 27
-.org 0x876B5BC :: .incbin "data/m2-mb-sprites.bin", 11584, 64 //sprite 261, from group 29
-.org 0x876B61C :: .incbin "data/m2-mb-sprites.bin", 11648, 64 //sprite 262, from group 30
-.org 0x876E05C :: .incbin "data/m2-mb-sprites.bin", 11712, 32 //sprite 287, from group 296
-.org 0x876E1BC :: .incbin "data/m2-mb-sprites.bin", 11744, 32
-.org 0x876E25C :: .incbin "data/m2-mb-sprites.bin", 11776, 224
-.org 0x876E39C :: .incbin "data/m2-mb-sprites.bin", 12000, 96
-.org 0x876E4FC :: .incbin "data/m2-mb-sprites.bin", 12096, 32
-.org 0x876F2DC :: .incbin "data/m2-mb-sprites.bin", 12128, 160 //sprite 293, from group 16
-.org 0x876F37C :: .incbin "data/m2-mb-sprites.bin", 12288, 32 //sprite 294, from group 393
-.org 0x876F3DC :: .incbin "data/m2-mb-sprites.bin", 12320, 32
-.org 0x877247C :: .incbin "data/m2-mb-sprites.bin", 12352, 32 //sprite 318, from group 327
-.org 0x87724FC :: .incbin "data/m2-mb-sprites.bin", 12384, 32
-.org 0x877257C :: .incbin "data/m2-mb-sprites.bin", 12416, 32
-.org 0x87725FC :: .incbin "data/m2-mb-sprites.bin", 12448, 64
-.org 0x877267C :: .incbin "data/m2-mb-sprites.bin", 12512, 64
-.org 0x877275C :: .incbin "data/m2-mb-sprites.bin", 12576, 64
-.org 0x8775FBC :: .incbin "data/m2-mb-sprites.bin", 12640, 480 //sprite 327, from group 290
-.org 0x8777C5C :: .incbin "data/m2-mb-sprites.bin", 13120, 64 //sprite 335, from group 295
-.org 0x8777CDC :: .incbin "data/m2-mb-sprites.bin", 13184, 64
-.org 0x8777D5C :: .incbin "data/m2-mb-sprites.bin", 13248, 320
-.org 0x8777EDC :: .incbin "data/m2-mb-sprites.bin", 13568, 64
-.org 0x8777F5C :: .incbin "data/m2-mb-sprites.bin", 13632, 64
-.org 0x8777FDC :: .incbin "data/m2-mb-sprites.bin", 13696, 64
-.org 0x87AAF7C :: .incbin "data/m2-mb-sprites.bin", 13760, 192 //sprite 688, from group 335
-.org 0x87AB0BC :: .incbin "data/m2-mb-sprites.bin", 13952, 64 //sprite 689, from group 336
+.org 0x869498C :: .incbin "data/m2-mb-sprites.bin", 0, 32 //sprite party Ness, from group 1, 17, 21
+.org 0x86949CC :: .incbin "data/m2-mb-sprites.bin", 32, 160
+.org 0x8694A8C :: .incbin "data/m2-mb-sprites.bin", 192, 448
+.org 0x8694D2C :: .incbin "data/m2-mb-sprites.bin", 640, 32
+.org 0x8694D8C :: .incbin "data/m2-mb-sprites.bin", 672, 224
+.org 0x8694E8C :: .incbin "data/m2-mb-sprites.bin", 896, 96
+.org 0x8694F0C :: .incbin "data/m2-mb-sprites.bin", 992, 32
+.org 0x8694F4C :: .incbin "data/m2-mb-sprites.bin", 1024, 256
+.org 0x869510C :: .incbin "data/m2-mb-sprites.bin", 1280, 64
+.org 0x869518C :: .incbin "data/m2-mb-sprites.bin", 1344, 160
+.org 0x869524C :: .incbin "data/m2-mb-sprites.bin", 1504, 64
+.org 0x86952AC :: .incbin "data/m2-mb-sprites.bin", 1568, 64
+.org 0x86953CC :: .incbin "data/m2-mb-sprites.bin", 1632, 128
+.org 0x869550C :: .incbin "data/m2-mb-sprites.bin", 1760, 64
+.org 0x869598C :: .incbin "data/m2-mb-sprites.bin", 1824, 96 //sprite party Paula, from group 2, 18, 22
+.org 0x8695A0C :: .incbin "data/m2-mb-sprites.bin", 1920, 32
+.org 0x8695D0C :: .incbin "data/m2-mb-sprites.bin", 1952, 64
+.org 0x8695D8C :: .incbin "data/m2-mb-sprites.bin", 2016, 160
+.org 0x8695E4C :: .incbin "data/m2-mb-sprites.bin", 2176, 32
+.org 0x8695E8C :: .incbin "data/m2-mb-sprites.bin", 2208, 448
+.org 0x869610C :: .incbin "data/m2-mb-sprites.bin", 2656, 64
+.org 0x86965CC :: .incbin "data/m2-mb-sprites.bin", 2720, 32 //sprite party Jeff, from group 3
+.org 0x869660C :: .incbin "data/m2-mb-sprites.bin", 2752, 32
+.org 0x8696E6C :: .incbin "data/m2-mb-sprites.bin", 2784, 32 //sprite party Poo, from group 4
+.org 0x8696EAC :: .incbin "data/m2-mb-sprites.bin", 2816, 32
+.org 0x8696EEC :: .incbin "data/m2-mb-sprites.bin", 2848, 32
+.org 0x8696F6C :: .incbin "data/m2-mb-sprites.bin", 2880, 32
+.org 0x86971CC :: .incbin "data/m2-mb-sprites.bin", 2912, 32
+.org 0x869720C :: .incbin "data/m2-mb-sprites.bin", 2944, 32
+.org 0x869724C :: .incbin "data/m2-mb-sprites.bin", 2976, 32
+.org 0x869728C :: .incbin "data/m2-mb-sprites.bin", 3008, 32
+.org 0x874163C :: .incbin "data/m2-mb-sprites.bin", 3040, 32 //sprite 0, 842, 1013, from group 1, 14, 17, 21, 335
+.org 0x874169C :: .incbin "data/m2-mb-sprites.bin", 3072, 2112
+.org 0x8741FBC :: .incbin "data/m2-mb-sprites.bin", 5184, 128
+.org 0x874207C :: .incbin "data/m2-mb-sprites.bin", 5312, 64
+.org 0x874247C :: .incbin "data/m2-mb-sprites.bin", 5376, 160 //sprite 1, from group 2, 18, 22, 336
+.org 0x874283C :: .incbin "data/m2-mb-sprites.bin", 5536, 768
+.org 0x8742FFC :: .incbin "data/m2-mb-sprites.bin", 6304, 96 //sprite 2, from group 3
+.org 0x874381C :: .incbin "data/m2-mb-sprites.bin", 6400, 160 //sprite 3, from group 4
+.org 0x874391C :: .incbin "data/m2-mb-sprites.bin", 6560, 32
+.org 0x8743B7C :: .incbin "data/m2-mb-sprites.bin", 6592, 224
+.org 0x874A97C :: .incbin "data/m2-mb-sprites.bin", 6816, 352 //sprite 40, 286, 329, 340, 380, from group 145
+.org 0x874D69C :: .incbin "data/m2-mb-sprites.bin", 7168, 96 //sprite 54, from group 149, 184
+.org 0x874D7BC :: .incbin "data/m2-mb-sprites.bin", 7264, 64
+.org 0x874D85C :: .incbin "data/m2-mb-sprites.bin", 7328, 64
+.org 0x874D8DC :: .incbin "data/m2-mb-sprites.bin", 7392, 96
+.org 0x874DAFC :: .incbin "data/m2-mb-sprites.bin", 7488, 224 //sprite 55, from group 150, 434
+.org 0x874DF9C :: .incbin "data/m2-mb-sprites.bin", 7712, 32 //sprite 56, from group 186
+.org 0x874E33C :: .incbin "data/m2-mb-sprites.bin", 7744, 96 //sprite 57, from group 185
+.org 0x874E51C :: .incbin "data/m2-mb-sprites.bin", 7840, 32
+.org 0x874E67C :: .incbin "data/m2-mb-sprites.bin", 7872, 128 //sprite 58, from group 187
+.org 0x874E77C :: .incbin "data/m2-mb-sprites.bin", 8000, 64
+.org 0x874E7FC :: .incbin "data/m2-mb-sprites.bin", 8064, 32
+.org 0x874E97C :: .incbin "data/m2-mb-sprites.bin", 8096, 128 //sprite 59, from group 346
+.org 0x875213C :: .incbin "data/m2-mb-sprites.bin", 8224, 320 //sprite 79, from group 161
+.org 0x87538DC :: .incbin "data/m2-mb-sprites.bin", 8544, 96 //sprite 85, from group 133
+.org 0x87539DC :: .incbin "data/m2-mb-sprites.bin", 8640, 96
+.org 0x8753ADC :: .incbin "data/m2-mb-sprites.bin", 8736, 192
+.org 0x8753BDC :: .incbin "data/m2-mb-sprites.bin", 8928, 96 //sprite 86, from group 160
+.org 0x8753E3C :: .incbin "data/m2-mb-sprites.bin", 9024, 96
+.org 0x875451C :: .incbin "data/m2-mb-sprites.bin", 9120, 160 //sprite 91, from group 123
+.org 0x875783C :: .incbin "data/m2-mb-sprites.bin", 9280, 32 //sprite 108, 1005, from group 69
+.org 0x87578FC :: .incbin "data/m2-mb-sprites.bin", 9312, 544
+.org 0x875D6DC :: .incbin "data/m2-mb-sprites.bin", 9856, 160 //sprite 144, from group 55
+.org 0x875F9DC :: .incbin "data/m2-mb-sprites.bin", 10016, 160 //sprite 156, from group 68
+.org 0x875FB1C :: .incbin "data/m2-mb-sprites.bin", 10176, 32
+.org 0x8761B3C :: .incbin "data/m2-mb-sprites.bin", 10208, 32 //sprite 167, from group 165
+.org 0x8761C1C :: .incbin "data/m2-mb-sprites.bin", 10240, 256
+.org 0x876321C :: .incbin "data/m2-mb-sprites.bin", 10496, 768 //sprite 175, 1003, from group 57
+.org 0x87655DC :: .incbin "data/m2-mb-sprites.bin", 11264, 32 //sprite 200, from group 49, 50
+.org 0x876565C :: .incbin "data/m2-mb-sprites.bin", 11296, 32
+.org 0x87656DC :: .incbin "data/m2-mb-sprites.bin", 11328, 64
+.org 0x876575C :: .incbin "data/m2-mb-sprites.bin", 11392, 64
+.org 0x87657DC :: .incbin "data/m2-mb-sprites.bin", 11456, 64
+.org 0x876585C :: .incbin "data/m2-mb-sprites.bin", 11520, 32
+.org 0x87658DC :: .incbin "data/m2-mb-sprites.bin", 11552, 64
+.org 0x876597C :: .incbin "data/m2-mb-sprites.bin", 11616, 32
+.org 0x8765D5C :: .incbin "data/m2-mb-sprites.bin", 11648, 256 //sprite 210, from group 399
+.org 0x876607C :: .incbin "data/m2-mb-sprites.bin", 11904, 128 //sprite 214, from group 278
+.org 0x876617C :: .incbin "data/m2-mb-sprites.bin", 12032, 128
+.org 0x876797C :: .incbin "data/m2-mb-sprites.bin", 12160, 96 //sprite 231, from group 330
+.org 0x8767A3C :: .incbin "data/m2-mb-sprites.bin", 12256, 288
+.org 0x8767BBC :: .incbin "data/m2-mb-sprites.bin", 12544, 192
+.org 0x8767EBC :: .incbin "data/m2-mb-sprites.bin", 12736, 544 //sprite 232, from group 283
+.org 0x876887C :: .incbin "data/m2-mb-sprites.bin", 13280, 160 //sprite 236, from group 305
+.org 0x8768B9C :: .incbin "data/m2-mb-sprites.bin", 13440, 224 //sprite 237, from group 304
+.org 0x876947C :: .incbin "data/m2-mb-sprites.bin", 13664, 256 //sprite 241, from group 302
+.org 0x876963C :: .incbin "data/m2-mb-sprites.bin", 13920, 256 //sprite 242, from group 285
+.org 0x876977C :: .incbin "data/m2-mb-sprites.bin", 14176, 256
+.org 0x87698BC :: .incbin "data/m2-mb-sprites.bin", 14432, 128
+.org 0x876997C :: .incbin "data/m2-mb-sprites.bin", 14560, 64
+.org 0x8769CFC :: .incbin "data/m2-mb-sprites.bin", 14624, 32 //sprite 244, from group 286
+.org 0x8769D7C :: .incbin "data/m2-mb-sprites.bin", 14656, 256
+.org 0x876AFFC :: .incbin "data/m2-mb-sprites.bin", 14912, 128 //sprite 253, from group 309
+.org 0x876B4FC :: .incbin "data/m2-mb-sprites.bin", 15040, 64 //sprite 259, from group 27
+.org 0x876B5BC :: .incbin "data/m2-mb-sprites.bin", 15104, 64 //sprite 261, from group 29
+.org 0x876B61C :: .incbin "data/m2-mb-sprites.bin", 15168, 64 //sprite 262, from group 30
+.org 0x876E05C :: .incbin "data/m2-mb-sprites.bin", 15232, 32 //sprite 287, from group 296
+.org 0x876E1BC :: .incbin "data/m2-mb-sprites.bin", 15264, 32
+.org 0x876E25C :: .incbin "data/m2-mb-sprites.bin", 15296, 224
+.org 0x876E39C :: .incbin "data/m2-mb-sprites.bin", 15520, 96
+.org 0x876E4FC :: .incbin "data/m2-mb-sprites.bin", 15616, 32
+.org 0x876F2DC :: .incbin "data/m2-mb-sprites.bin", 15648, 160 //sprite 293, from group 16
+.org 0x876F37C :: .incbin "data/m2-mb-sprites.bin", 15808, 32 //sprite 294, from group 393
+.org 0x876F3DC :: .incbin "data/m2-mb-sprites.bin", 15840, 32
+.org 0x877247C :: .incbin "data/m2-mb-sprites.bin", 15872, 32 //sprite 318, from group 327
+.org 0x87724FC :: .incbin "data/m2-mb-sprites.bin", 15904, 32
+.org 0x877257C :: .incbin "data/m2-mb-sprites.bin", 15936, 32
+.org 0x87725FC :: .incbin "data/m2-mb-sprites.bin", 15968, 64
+.org 0x877267C :: .incbin "data/m2-mb-sprites.bin", 16032, 64
+.org 0x877275C :: .incbin "data/m2-mb-sprites.bin", 16096, 64
+.org 0x8775FBC :: .incbin "data/m2-mb-sprites.bin", 16160, 480 //sprite 327, from group 290
+.org 0x8777C5C :: .incbin "data/m2-mb-sprites.bin", 16640, 64 //sprite 335, from group 295
+.org 0x8777CDC :: .incbin "data/m2-mb-sprites.bin", 16704, 64
+.org 0x8777D5C :: .incbin "data/m2-mb-sprites.bin", 16768, 320
+.org 0x8777EDC :: .incbin "data/m2-mb-sprites.bin", 17088, 64
+.org 0x8777F5C :: .incbin "data/m2-mb-sprites.bin", 17152, 64
+.org 0x8777FDC :: .incbin "data/m2-mb-sprites.bin", 17216, 64
+.org 0x87AAF7C :: .incbin "data/m2-mb-sprites.bin", 17280, 192 //sprite 688, from group 335
+.org 0x87AB0BC :: .incbin "data/m2-mb-sprites.bin", 17472, 64 //sprite 689, from group 336
+.org 0x869DD88 :: .incbin "data/m2-mb-sprites.bin", 17536, 32 //Copies of the retouched party tiles in the party's other graphics
+.org 0x869EB28 :: .incbin "data/m2-mb-sprites.bin", 17568, 32
+.org 0x869EB88 :: .incbin "data/m2-mb-sprites.bin", 17600, 192
+.org 0x869EC68 :: .incbin "data/m2-mb-sprites.bin", 17792, 320
+.org 0x869EF28 :: .incbin "data/m2-mb-sprites.bin", 18112, 288
+.org 0x869F068 :: .incbin "data/m2-mb-sprites.bin", 18400, 96
+.org 0x869F0E8 :: .incbin "data/m2-mb-sprites.bin", 18496, 32
+.org 0x869F128 :: .incbin "data/m2-mb-sprites.bin", 18528, 128
+.org 0x869FB28 :: .incbin "data/m2-mb-sprites.bin", 18656, 32
+.org 0x869FB88 :: .incbin "data/m2-mb-sprites.bin", 18688, 192
+.org 0x869FC68 :: .incbin "data/m2-mb-sprites.bin", 18880, 256
+.org 0x869FF28 :: .incbin "data/m2-mb-sprites.bin", 19136, 32
+.org 0x869FF88 :: .incbin "data/m2-mb-sprites.bin", 19168, 192
+.org 0x86A00A8 :: .incbin "data/m2-mb-sprites.bin", 19360, 64
+.org 0x86A0108 :: .incbin "data/m2-mb-sprites.bin", 19424, 32
+.org 0x86A0148 :: .incbin "data/m2-mb-sprites.bin", 19456, 32
+.org 0x86A0F28 :: .incbin "data/m2-mb-sprites.bin", 19488, 32
+.org 0x86A0F88 :: .incbin "data/m2-mb-sprites.bin", 19520, 192
+.org 0x86A10A8 :: .incbin "data/m2-mb-sprites.bin", 19712, 64
+.org 0x86A1108 :: .incbin "data/m2-mb-sprites.bin", 19776, 32
+.org 0x86A1148 :: .incbin "data/m2-mb-sprites.bin", 19808, 32
+.org 0x86A1F28 :: .incbin "data/m2-mb-sprites.bin", 19840, 32
+.org 0x86A1F88 :: .incbin "data/m2-mb-sprites.bin", 19872, 192
+.org 0x86A2068 :: .incbin "data/m2-mb-sprites.bin", 20064, 256
+.org 0x86A8214 :: .incbin "data/m2-mb-sprites.bin", 20320, 32
+.org 0x86A8254 :: .incbin "data/m2-mb-sprites.bin", 20352, 32
+.org 0x86B0984 :: .incbin "data/m2-mb-sprites.bin", 20384, 96
+.org 0x86B0A04 :: .incbin "data/m2-mb-sprites.bin", 20480, 32
+.org 0x86B8DF8 :: .incbin "data/m2-mb-sprites.bin", 20512, 32
+.org 0x86B8E38 :: .incbin "data/m2-mb-sprites.bin", 20544, 32
+.org 0x86B8E78 :: .incbin "data/m2-mb-sprites.bin", 20576, 32
+.org 0x86B8EF8 :: .incbin "data/m2-mb-sprites.bin", 20608, 32
+.org 0x86B9158 :: .incbin "data/m2-mb-sprites.bin", 20640, 32
+.org 0x86B9198 :: .incbin "data/m2-mb-sprites.bin", 20672, 32
+.org 0x86B91D8 :: .incbin "data/m2-mb-sprites.bin", 20704, 32
+.org 0x86B9218 :: .incbin "data/m2-mb-sprites.bin", 20736, 32
+.org 0x86B9DF8 :: .incbin "data/m2-mb-sprites.bin", 20768, 32
+.org 0x86B9E38 :: .incbin "data/m2-mb-sprites.bin", 20800, 32
+.org 0x86B9E78 :: .incbin "data/m2-mb-sprites.bin", 20832, 32
+.org 0x86B9EF8 :: .incbin "data/m2-mb-sprites.bin", 20864, 32
 .org 0x87E20DC :: .incbin "data/m2-mb-townmap-banners.bin", 0, 32 //Banner lettering: THREEK's K gets Redux's shading, SCARABI becomes SCARABIA
 .org 0x87E249C :: .incbin "data/m2-mb-townmap-banners.bin", 32, 32
 .org 0x87F05FC :: .incbin "data/m2-mb-townmap-banners.bin", 64, 32
