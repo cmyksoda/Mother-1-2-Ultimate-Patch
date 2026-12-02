@@ -1,0 +1,179 @@
+# Key and tuning fixes per song track and voice, read by tools/make-music-keys.py.
+# Columns: song, track, voice, semitones (KEYSH), tune (TUNE steps of 1/64 semitone), why.
+# why: kind of fix, the SNES instrument, the notes measured, how far off the SNES pitch the voice played before.
+# Measured on notes without an SNES slide or envelope; a sibling track takes the shift of a fixed track's voice.
+2	4	3	-12	-18	octave, SNES inst 3, 60 notes, 1228 cents sharp of the SNES pitch
+2	6	3	-12	-17	octave, SNES inst 3, 48 notes, 1227 cents sharp of the SNES pitch
+3	0	8	1	0	detuned, SNES inst 8, 32 notes, 78 cents flat of the SNES pitch
+3	2	8	1	0	detuned, SNES inst 8, 38 notes, 78 cents flat of the SNES pitch
+3	3	8	-11	0	octave, SNES inst 8, 15 notes, 1122 cents sharp of the SNES pitch
+3	6	8	-11	-14	octave, SNES inst 8, 15 notes, 1122 cents sharp of the SNES pitch
+3	7	8	1	0	detuned, SNES inst 8, 30 notes, 78 cents flat of the SNES pitch
+7	0	0	1	-10	unlooped voice, real SNES recording confirms -80 cents (corr 0.69); detuned, SNES inst 0, 32 notes, 85 cents flat of the SNES pitch
+7	1	9	-11	-13	octave, SNES inst 9, 35 notes, 1120 cents sharp of the SNES pitch
+7	2	9	-11	-12	octave, SNES inst 9, 39 notes, 1118 cents sharp of the SNES pitch
+7	3	9	-11	-11	octave, SNES inst 9, 35 notes, 1118 cents sharp of the SNES pitch
+7	4	9	-11	0	octave, SNES inst 9, 59 notes, 1111 cents sharp of the SNES pitch
+7	5	9	-11	0	octave, SNES inst 9, 59 notes, 1112 cents sharp of the SNES pitch
+7	6	9	-11	0	octave, SNES inst 9, 59 notes, 1110 cents sharp of the SNES pitch
+7	7	0	13	0	unlooped voice, real SNES recording confirms -1280 cents (corr 0.45); octave, SNES inst 0, 24 notes, 1292 cents flat of the SNES pitch
+10	5	27	2	-18	semitones, SNES inst 27, 16 notes, 253 cents flat of the SNES pitch, lands 81 cents flat with its song
+11	0	4	5	0	semitones, SNES inst 4, 6 notes, 490 cents flat of the SNES pitch
+11	1	4	5	-11	sibling, SNES inst 4, 8 notes, 483 cents flat of the SNES pitch
+11	3	4	5	-11	semitones, SNES inst 4, 3 notes, 483 cents flat of the SNES pitch
+11	4	4	5	-11	semitones, SNES inst 4, 7 notes, 483 cents flat of the SNES pitch
+16	3	10	-12	-13	octave, SNES inst 10, 18 notes, 1220 cents sharp of the SNES pitch
+16	4	10	-12	-13	octave, SNES inst 10, 18 notes, 1220 cents sharp of the SNES pitch
+16	7	10	-12	-13	octave, SNES inst 10, 18 notes, 1220 cents sharp of the SNES pitch
+17	1	8	1	0	detuned, SNES inst 8, 12 notes, 84 cents flat of the SNES pitch, lands 17 cents sharp with its song
+17	2	5	-12	0	octave, SNES inst 5, 12 notes, 1216 cents sharp of the SNES pitch, lands 17 cents sharp with its song
+17	4	8	1	0	detuned, SNES inst 8, 12 notes, 84 cents flat of the SNES pitch, lands 17 cents sharp with its song
+18	0	31	-9	14	unlooped voice, real SNES recording confirms +890 cents (corr 0.86); semitones, SNES inst 31, 47 notes, 896 cents sharp of the SNES pitch, lands 17 cents sharp with its song
+18	1	14	12	0	octave, SNES inst 14, 30 notes, 1181 cents flat of the SNES pitch, lands 19 cents sharp with its song
+20	0	12	7	28	unlooped voice, real SNES recording confirms -750 cents (corr 0.90); semitones, SNES inst 12, 11 notes, 743 cents flat of the SNES pitch
+20	1	8	1	-14	pair, SNES inst 8, 8 notes, 78 cents flat of the SNES pitch
+20	4	13	0	47	detuned, SNES inst 13, 24 notes, 73 cents flat of the SNES pitch
+20	5	13	1	-13	sibling, SNES inst 13, 20 notes, 80 cents flat of the SNES pitch
+22	0	2	12	0	octave, SNES inst 2, 40 notes, 1205 cents flat of the SNES pitch
+22	6	5	12	0	octave, SNES inst 5, 40 notes, 1194 cents flat of the SNES pitch
+23	1	9	-12	0	octave, SNES inst 9, 16 notes, 1219 cents sharp of the SNES pitch, lands 19 cents sharp with its song
+23	3	9	-12	0	octave, SNES inst 9, 17 notes, 1220 cents sharp of the SNES pitch, lands 19 cents sharp with its song
+23	4	9	-12	0	octave, SNES inst 9, 16 notes, 1219 cents sharp of the SNES pitch, lands 19 cents sharp with its song
+24	3	30	-12	-9	octave, SNES inst 33, 58 notes, 1214 cents sharp of the SNES pitch
+25	0	19	2	0	unlooped voice, real SNES recording confirms -190 cents (corr 0.80); semitones, SNES inst 19, 39 notes, 193 cents flat of the SNES pitch
+25	1	31	-8	0	unlooped voice, real SNES recording confirms +800 cents (corr 0.80); semitones, SNES inst 31, 48 notes, 808 cents sharp of the SNES pitch
+28	0	31	-3	13	unlooped voice, real SNES recording confirms +300 cents (corr 0.96); semitones, SNES inst 31, 81 notes, 295 cents sharp of the SNES pitch, lands 14 cents sharp with its song
+43	1	14	-12	-32	octave, SNES inst 14, 199 notes, 1250 cents sharp of the SNES pitch
+43	2	8	-12	-19	octave, SNES inst 8, 199 notes, 1229 cents sharp of the SNES pitch
+48	0	41	-1	12	unlooped voice, real SNES recording confirms +80 cents (corr 0.83); detuned, SNES inst 30, 57 notes, 81 cents sharp of the SNES pitch
+48	1	31	-2	9	unlooped voice, real SNES recording confirms +180 cents (corr 0.87); semitones, SNES inst 31, 76 notes, 186 cents sharp of the SNES pitch
+49	6	30	-1	13	unlooped voice, real SNES recording confirms +80 cents (corr 0.86); detuned, SNES inst 30, 32 notes, 79 cents sharp of the SNES pitch
+51	5	27	2	-23	unlooped voice, real SNES recording confirms -110 cents (corr 0.84); semitones, SNES inst 27, 68 notes, 106 cents flat of the SNES pitch, lands 59 cents sharp with its song
+54	0	15	-12	0	octave, SNES inst 15, 32 notes, 1219 cents sharp of the SNES pitch, lands 17 cents sharp with its song
+54	1	44	12	0	octave, SNES inst 8, 16 notes, 1182 cents flat of the SNES pitch, lands 19 cents sharp with its song
+56	1	31	11	2	octave, SNES inst 31, 198 notes, 1106 cents flat of the SNES pitch, fine-tuning measured on the real SNES recording
+56	2	30	0	-30	detuned, SNES inst 30, 33 notes, 47 cents sharp of the SNES pitch
+56	3	15	-12	0	octave, SNES inst 15, 47 notes, 1229 cents sharp of the SNES pitch
+61	0	28	4	18	unlooped voice, real SNES recording confirms -390 cents (corr 0.86); semitones, SNES inst 28, 364 notes, 393 cents flat of the SNES pitch, lands 35 cents sharp with its song
+62	1	29	-2	16	unlooped voice, real SNES recording confirms +200 cents (corr 0.76); semitones, SNES inst 29, 266 notes, 207 cents sharp of the SNES pitch, lands 32 cents sharp with its song
+62	5	29	-2	15	unlooped voice, real SNES recording confirms +200 cents (corr 0.76); semitones, SNES inst 29, 140 notes, 209 cents sharp of the SNES pitch, lands 32 cents sharp with its song
+62	6	27	-10	23	unlooped voice, real SNES recording confirms +980 cents (corr 0.66); semitones, SNES inst 27, 60 notes, 995 cents sharp of the SNES pitch, lands 32 cents sharp with its song
+63	3	8	-12	-13	octave, SNES inst 8, 104 notes, 1221 cents sharp of the SNES pitch
+63	5	21	-12	0	octave, SNES inst 21, 84 notes, 1207 cents sharp of the SNES pitch
+64	0	31	-1	0	detuned, SNES inst 31, 106 notes, 96 cents sharp of the SNES pitch
+64	6	27	-5	25	unlooped voice, real SNES recording confirms +460 cents (corr 0.62); semitones, SNES inst 27, 18 notes, 460 cents sharp of the SNES pitch
+67	0	35	2	-8	semitones, SNES inst 27, 38 notes, 188 cents flat of the SNES pitch
+67	1	35	2	-8	semitones, SNES inst 27, 38 notes, 188 cents flat of the SNES pitch
+67	2	35	2	-8	semitones, SNES inst 27, 38 notes, 188 cents flat of the SNES pitch
+67	3	35	2	-8	semitones, SNES inst 27, 38 notes, 188 cents flat of the SNES pitch
+67	4	35	2	-8	semitones, SNES inst 27, 38 notes, 187 cents flat of the SNES pitch
+67	5	35	2	-8	semitones, SNES inst 27, 38 notes, 188 cents flat of the SNES pitch
+67	6	35	2	-8	semitones, SNES inst 27, 38 notes, 188 cents flat of the SNES pitch
+68	0	27	13	-30	octave, SNES inst 27, 330 notes, 1214 cents flat of the SNES pitch, lands 39 cents sharp with its song
+68	3	15	-12	0	octave, SNES inst 15, 20 notes, 1221 cents sharp of the SNES pitch, lands 39 cents sharp with its song
+68	5	15	-12	13	octave, SNES inst 15, 20 notes, 1218 cents sharp of the SNES pitch, lands 39 cents sharp with its song
+68	5	30	12	0	unlooped voice, real SNES recording confirms -1150 cents (corr 0.67); octave, SNES inst 30, 87 notes, 1160 cents flat of the SNES pitch, lands 39 cents sharp with its song
+68	6	15	-12	0	octave, SNES inst 15, 20 notes, 1221 cents sharp of the SNES pitch, lands 39 cents sharp with its song
+71	0	31	-4	0	unlooped voice, real SNES recording confirms +410 cents (corr 0.53); sibling, SNES inst 27, 2 notes, 411 cents sharp of the SNES pitch
+71	1	31	-4	-17	unlooped voice, real SNES recording confirms +410 cents (corr 0.53); semitones, SNES inst 27, 4 notes, 426 cents sharp of the SNES pitch
+71	2	31	-4	0	unlooped voice, real SNES recording confirms +410 cents (corr 0.53); sibling, SNES inst 27, 9 notes, 404 cents sharp of the SNES pitch
+71	3	31	-4	0	unlooped voice, real SNES recording confirms +410 cents (corr 0.53); sibling, SNES inst 27, 2 notes, 411 cents sharp of the SNES pitch
+71	4	31	-4	0	unlooped voice, real SNES recording confirms +410 cents (corr 0.53); sibling, SNES inst 27, 2 notes, 411 cents sharp of the SNES pitch
+71	5	31	-4	0	unlooped voice, real SNES recording confirms +410 cents (corr 0.53); semitones, SNES inst 27, 4 notes, 402 cents sharp of the SNES pitch
+71	6	31	-4	0	unlooped voice, real SNES recording confirms +410 cents (corr 0.53); sibling, SNES inst 27, 7 notes, 404 cents sharp of the SNES pitch
+71	7	31	-4	0	unlooped voice, real SNES recording confirms +410 cents (corr 0.53); sibling, SNES inst 27, 2 notes, 411 cents sharp of the SNES pitch
+77	1	30	-5	9	unlooped voice, real SNES recording confirms +480 cents (corr 0.85); semitones, SNES inst 30, 91 notes, 487 cents sharp of the SNES pitch
+77	2	29	-1	0	detuned, SNES inst 29, 79 notes, 106 cents sharp of the SNES pitch
+80	0	29	3	-22	unlooped voice, real SNES recording confirms -260 cents (corr 0.60); semitones, SNES inst 29, 443 notes, 266 cents flat of the SNES pitch
+80	3	27	-1	8	detuned, SNES inst 27, 129 notes, 88 cents sharp of the SNES pitch
+80	3	30	0	-45	detuned, SNES inst 30, 7 notes, 70 cents sharp of the SNES pitch
+80	3	32	0	-44	detuned, SNES inst 30, 17 notes, 68 cents sharp of the SNES pitch
+80	4	0	0	-26	unlooped voice, real SNES recording confirms +40 cents (corr 0.50); detuned, SNES inst 0, 188 notes, 48 cents sharp of the SNES pitch, fine-tuning measured on the real SNES recording
+80	5	30	-1	15	detuned, SNES inst 30, 150 notes, 77 cents sharp of the SNES pitch
+80	6	30	-1	15	detuned, SNES inst 30, 125 notes, 76 cents sharp of the SNES pitch
+80	7	27	-1	0	detuned, SNES inst 27, 129 notes, 106 cents sharp of the SNES pitch
+82	1	30	6	9	unlooped voice, real SNES recording confirms -620 cents (corr 0.83); semitones, SNES inst 30, 126 notes, 614 cents flat of the SNES pitch
+83	1	27	4	8	unlooped voice, real SNES recording confirms -400 cents (corr 0.83); semitones, SNES inst 28, 96 notes, 393 cents flat of the SNES pitch, lands 19 cents sharp with its song
+86	1	8	-12	-12	octave, SNES inst 8, 32 notes, 1219 cents sharp of the SNES pitch
+86	2	8	-12	-12	octave, SNES inst 8, 32 notes, 1219 cents sharp of the SNES pitch
+86	4	8	-12	-8	octave, SNES inst 8, 6 notes, 1213 cents sharp of the SNES pitch
+87	3	30	0	-9	unlooped voice, real SNES recording confirms +30 cents (corr 0.80); detuned, SNES inst 30, 126 notes, 30 cents sharp of the SNES pitch, lands 17 cents sharp with its song
+87	7	27	-7	0	unlooped voice, real SNES recording confirms +700 cents (corr 0.92); semitones, SNES inst 27, 384 notes, 708 cents sharp of the SNES pitch, lands 17 cents sharp with its song
+89	6	13	-1	0	detuned, SNES inst 13, 8 notes, 122 cents sharp of the SNES pitch, lands 22 cents sharp with its song
+90	1	9	1	-13	detuned, SNES inst 9, 16 notes, 79 cents flat of the SNES pitch
+90	2	9	1	-12	detuned, SNES inst 9, 17 notes, 82 cents flat of the SNES pitch
+90	4	8	1	-11	pair, SNES inst 8, 39 notes, 82 cents flat of the SNES pitch
+90	4	9	1	-12	sibling, SNES inst 9, 14 notes, 81 cents flat of the SNES pitch
+90	5	9	-11	-22	pair, SNES inst 9, 24 notes, 1134 cents sharp of the SNES pitch
+90	6	8	1	-11	pair, SNES inst 8, 39 notes, 83 cents flat of the SNES pitch
+90	6	9	1	-11	sibling, SNES inst 9, 14 notes, 83 cents flat of the SNES pitch
+94	0	2	12	0	octave, SNES inst 2, 11 notes: channels 0 and 6 play the intro melody in unison on the SNES (0 cents), an octave apart on the GBA
+94	0	31	-1	0	voice 31 down a semitone (953 notes, +103 cents by the rate measure); proposal B, the version Jaxi chose
+94	1	30	-6	13	unlooped one-note voice, real SNES +573 cents (corr 0.86-0.89), 381 notes; +1 cent after the row
+94	2	29	-1	0	unlooped one-note voice, real SNES +99.7 cents (corr 0.92); hit spectra match the SNES within 9 cents after -1 st
+94	7	4	-12	0	octave, SNES inst 4, 22 notes, 1211 cents sharp (rate measure)
+94	7	29	-1	0	same voice, 3 notes
+96	3	28	1	0	unlooped voice, real SNES recording confirms -110 cents (corr 0.63); detuned, SNES inst 28, 10 notes, 121 cents flat of the SNES pitch, lands 19 cents sharp with its song
+97	3	28	13	14	unlooped voice, real SNES recording confirms -1320 cents (corr 0.59); octave, SNES inst 28, 105 notes, 1322 cents flat of the SNES pitch
+97	4	28	13	14	unlooped voice, real SNES recording confirms -1320 cents (corr 0.59); octave, SNES inst 28, 105 notes, 1322 cents flat of the SNES pitch
+97	5	28	13	13	unlooped voice, real SNES recording confirms -1320 cents (corr 0.59); octave, SNES inst 28, 36 notes, 1320 cents flat of the SNES pitch
+97	6	28	13	14	unlooped voice, real SNES recording confirms -1320 cents (corr 0.59); octave, SNES inst 28, 75 notes, 1322 cents flat of the SNES pitch
+98	2	15	-12	0	octave, SNES inst 15, 9 notes, 1219 cents sharp of the SNES pitch, lands 19 cents sharp with its song
+100	3	28	12	0	sibling, SNES inst 28, 71 notes, 1186 cents flat of the SNES pitch
+100	4	28	12	0	octave, SNES inst 28, 15 notes, 1186 cents flat of the SNES pitch
+100	6	28	12	0	sibling, SNES inst 28, 72 notes, 1186 cents flat of the SNES pitch
+102	4	11	-13	0	octave, SNES inst 11, 3 notes, 1289 cents sharp of the SNES pitch
+102	6	11	-1	0	detuned, SNES inst 11, 5 notes, 90 cents sharp of the SNES pitch
+105	0	29	13	-8	unlooped voice, real SNES recording confirms -1290 cents (corr 0.83); octave, SNES inst 29, 307 notes, 1288 cents flat of the SNES pitch
+105	1	30	-6	-22	unlooped voice, real SNES recording confirms +630 cents (corr 0.45); semitones, SNES inst 30, 436 notes, 635 cents sharp of the SNES pitch
+105	5	28	4	-20	unlooped voice, real SNES recording confirms -370 cents (corr 0.90); semitones, SNES inst 28, 291 notes, 368 cents flat of the SNES pitch
+106	1	27	6	9	unlooped voice, real SNES recording confirms -620 cents (corr 0.53); semitones, SNES inst 27, 4 notes, 614 cents flat of the SNES pitch
+106	3	28	12	12	unlooped voice, real SNES recording confirms -1210 cents (corr 0.83); sibling, SNES inst 28, 52 notes, 1218 cents flat of the SNES pitch
+106	4	28	12	0	unlooped voice, real SNES recording confirms -1210 cents (corr 0.83); octave, SNES inst 28, 16 notes, 1210 cents flat of the SNES pitch
+106	5	28	12	0	unlooped voice, real SNES recording confirms -1210 cents (corr 0.83); octave, SNES inst 28, 22 notes, 1202 cents flat of the SNES pitch
+106	6	27	6	11	unlooped voice, real SNES recording confirms -620 cents (corr 0.53); semitones, SNES inst 27, 48 notes, 618 cents flat of the SNES pitch
+106	7	27	6	9	unlooped voice, real SNES recording confirms -620 cents (corr 0.53); semitones, SNES inst 27, 24 notes, 614 cents flat of the SNES pitch
+107	0	27	0	-47	unlooped voice, real SNES recording confirms +80 cents (corr 0.63); detuned, SNES inst 27, 68 notes, 74 cents sharp of the SNES pitch
+107	1	27	-1	11	unlooped voice, real SNES recording confirms +80 cents (corr 0.63); detuned, SNES inst 27, 22 notes, 83 cents sharp of the SNES pitch
+107	2	27	-1	11	unlooped voice, real SNES recording confirms +80 cents (corr 0.63); detuned, SNES inst 27, 72 notes, 82 cents sharp of the SNES pitch
+107	3	27	-1	13	unlooped voice, real SNES recording confirms +80 cents (corr 0.63); detuned, SNES inst 27, 22 notes, 80 cents sharp of the SNES pitch
+107	4	27	-1	13	unlooped voice, real SNES recording confirms +80 cents (corr 0.63); detuned, SNES inst 27, 42 notes, 80 cents sharp of the SNES pitch
+107	5	27	-1	11	unlooped voice, real SNES recording confirms +80 cents (corr 0.63); detuned, SNES inst 27, 32 notes, 83 cents sharp of the SNES pitch
+107	6	27	-1	11	unlooped voice, real SNES recording confirms +80 cents (corr 0.63); detuned, SNES inst 27, 48 notes, 83 cents sharp of the SNES pitch
+114	0	11	-1	0	detuned, SNES inst 11, 4 notes, 95 cents sharp of the SNES pitch
+114	2	11	-1	10	sibling, SNES inst 11, 20 notes, 85 cents sharp of the SNES pitch
+114	6	11	-1	10	sibling, SNES inst 11, 24 notes, 85 cents sharp of the SNES pitch
+117	0	27	-1	-30	detuned, SNES inst 27, 64 notes, 147 cents sharp of the SNES pitch
+117	4	11	-1	9	detuned, SNES inst 11, 128 notes, 86 cents sharp of the SNES pitch
+117	5	11	-1	0	detuned, SNES inst 11, 128 notes, 92 cents sharp of the SNES pitch
+128	2	4	-12	0	octave, SNES inst 4, 7 notes, 1212 cents sharp of the SNES pitch, lands 11 cents sharp with its song
+130	1	30	-5	9	unlooped voice, real SNES recording confirms +480 cents (corr 0.86); semitones, SNES inst 30, 45 notes, 485 cents sharp of the SNES pitch
+130	2	29	-1	0	detuned, SNES inst 29, 61 notes, 106 cents sharp of the SNES pitch
+140	0	29	-13	-22	unlooped voice, real SNES recording confirms +1320 cents (corr 0.58); octave, SNES inst 29, 192 notes, 1334 cents sharp of the SNES pitch
+145	2	8	-12	-10	octave, SNES inst 8, 33 notes, 1216 cents sharp of the SNES pitch
+149	1	30	-5	9	unlooped voice, real SNES recording confirms +480 cents (corr 0.83); semitones, SNES inst 30, 26 notes, 487 cents sharp of the SNES pitch
+149	2	29	-1	0	detuned, SNES inst 29, 21 notes, 106 cents sharp of the SNES pitch
+157	4	13	12	10	unlooped voice, real SNES recording confirms -1200 cents (corr 0.95); octave, SNES inst 13, 126 notes, 1202 cents flat of the SNES pitch, lands 14 cents sharp with its song
+160	5	27	2	-18	semitones, SNES inst 27, 16 notes, 253 cents flat of the SNES pitch, lands 81 cents flat with its song
+161	1	10	-12	0	octave, SNES inst 10, 7 notes, 1122 cents sharp of the SNES pitch, lands 84 cents flat with its song
+161	2	10	-12	0	octave, SNES inst 10, 4 notes, 1122 cents sharp of the SNES pitch, lands 84 cents flat with its song
+161	3	10	-12	0	octave, SNES inst 10, 8 notes, 1122 cents sharp of the SNES pitch, lands 84 cents flat with its song
+161	5	27	2	-20	semitones, SNES inst 27, 16 notes, 253 cents flat of the SNES pitch, lands 84 cents flat with its song
+162	5	27	2	-18	semitones, SNES inst 27, 16 notes, 252 cents flat of the SNES pitch, lands 80 cents flat with its song
+163	3	10	-12	0	octave, SNES inst 10, 8 notes, 1122 cents sharp of the SNES pitch, lands 79 cents flat with its song
+163	5	27	2	-16	semitones, SNES inst 27, 16 notes, 253 cents flat of the SNES pitch, lands 79 cents flat with its song
+164	5	27	2	-16	semitones, SNES inst 27, 16 notes, 253 cents flat of the SNES pitch, lands 78 cents flat with its song
+165	3	10	-12	0	octave, SNES inst 10, 4 notes, 1122 cents sharp of the SNES pitch, lands 84 cents flat with its song
+165	5	27	2	-20	semitones, SNES inst 27, 16 notes, 253 cents flat of the SNES pitch, lands 84 cents flat with its song
+166	3	10	-12	0	octave, SNES inst 10, 8 notes, 1122 cents sharp of the SNES pitch, lands 81 cents flat with its song
+166	5	27	2	-18	semitones, SNES inst 27, 16 notes, 253 cents flat of the SNES pitch, lands 81 cents flat with its song
+167	5	27	2	-16	semitones, SNES inst 27, 16 notes, 253 cents flat of the SNES pitch, lands 78 cents flat with its song
+175	3	0	-7	0	unlooped voice, real SNES recording confirms +710 cents (corr 0.55); semitones, SNES inst 0, 16 notes, 711 cents sharp of the SNES pitch
+175	5	14	-12	0	octave, SNES inst 14, 16 notes, 1195 cents sharp of the SNES pitch, lands 6 cents flat with its song
+178	0	28	-1	10	unlooped voice, real SNES recording confirms +100 cents (corr 0.80); detuned, SNES inst 28, 84 notes, 104 cents sharp of the SNES pitch, lands 19 cents sharp with its song
+181	5	9	-12	0	octave, SNES inst 9, 24 notes, 1230 cents sharp of the SNES pitch, lands 20 cents sharp with its song
+192	4	4	-12	10	octave, SNES inst 4, 20 notes, 1185 cents sharp of the SNES pitch
+196	1	10	-12	0	octave, SNES inst 10, 5 notes, 1122 cents sharp of the SNES pitch, lands 84 cents flat with its song
+196	2	10	-12	0	octave, SNES inst 10, 5 notes, 1122 cents sharp of the SNES pitch, lands 84 cents flat with its song
+196	3	10	-12	0	octave, SNES inst 10, 8 notes, 1123 cents sharp of the SNES pitch, lands 84 cents flat with its song
+196	5	27	2	-20	semitones, SNES inst 27, 16 notes, 253 cents flat of the SNES pitch, lands 84 cents flat with its song

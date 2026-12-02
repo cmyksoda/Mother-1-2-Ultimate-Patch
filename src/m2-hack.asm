@@ -2572,6 +2572,7 @@ disclaimer_map:
 .include "m2-mb-art.asm"
 .include "m2-music-channels.asm"
 .include "m2-music-restore.asm"
+.include "m2-music-keys.asm"
 
 .org 0x80FCE6C
 .include "syscalls.asm"
