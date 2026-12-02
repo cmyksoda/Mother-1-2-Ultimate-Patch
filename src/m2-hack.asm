@@ -2586,5 +2586,6 @@ disclaimer_map:
 .endif
 .include "m2-battle-buffer.asm"
 .include "m2-stereo.asm"
+.include "m1-ebb-title.asm"
 
 .close
