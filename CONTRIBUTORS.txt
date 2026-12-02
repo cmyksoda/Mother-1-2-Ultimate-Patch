@@ -49,3 +49,4 @@ Docker:
 Special thanks:
   TragicManner
   FirebrandX (MOTHER 1 color palette)
+  989fox989 (EarthBound Beginnings title screen)

@@ -187,7 +187,7 @@
 0CA: @......[BREAK]
 0CB: @Please SING to me the[BREAK]melodies that you have[BREAK]learned.[BREAK]
 0CC: @Yes... that's right. That[BREAK]is the song.[BREAK]
-0CD: @Oh! Giegue![BREAK]
+0CD: @Oh! Giygas![BREAK]
 0CF: @In a bad dream, Magicant[BREAK]vanished into thin air.[BREAK][PAUSE]@My heart is still pounding[BREAK]so hard.[BREAK]
 0D1: @Yes, I am the cat who swims[BREAK]on the ground.[BREAK][PAUSE]@Guess what is in my hand.[BREAK]
 0D2: @Do you know what I have in[BREAK]my hand?[BREAK][PAUSE]@That is right. A Ribbon...[BREAK][PAUSE]@This Magic Ribbon will give[BREAK]strength...[BREAK]
@@ -305,7 +305,7 @@
 15A: @So nice to have my Dentures[BREAK]back once more. Your[BREAK]reward?[BREAK][PAUSE]@With you I'll share my[BREAK]secret to long, long, life.[BREAK][PAUSE]@Gargle often. Gargle proud.[BREAK]Gargle strong.[BREAK][PAUSE]@And if you catch a cold,[BREAK]gargling will help.[BREAK][PAUSE]@Here is a Mouth-wash I[BREAK]concocted myself. Take it![BREAK]
 15C: @Mouthwash again? Here it[BREAK]is. Go ahead, take it.[BREAK][PAUSE]@But, I have to charge you[BREAK]$[03 1E] this time.[BREAK][PAUSE]@Gargle gargle gargle...[BREAK]Splash![BREAK]
 15D: @I heard someone died from a[BREAK]cold. Just a cold![BREAK]
-15E: @Have you heard that their[BREAK]is a ghost house in[BREAK]Spookane?[BREAK]
+15E: @Have you heard that there[BREAK]is a ghost house in[BREAK]Spookane?[BREAK]
 15F: @I heard a spooky tale about[BREAK]that vacant house...[BREAK][PAUSE]@they say that the piano[BREAK]still plays a haunting[BREAK]melody.[BREAK]
 160: @Hey kid, what you don't[BREAK]know will never hurt you![BREAK]
 161: @Ahh - Ha ha ha...[BREAK]
@@ -636,7 +636,7 @@
 2E1: @I love this town! I[BREAK]wouldn't be caught dead in[BREAK][PAUSE]@Spookane! Ha ha![BREAK]
 2E2: @Would you like to make a[BREAK]donation to my charitable[BREAK]fund?[BREAK]
 2E3: @The store will buy good[BREAK]medicine for good money.[BREAK]
-2E4: @I'm the jolly postman, laa[BREAK]laaa, la la.[BREAK][PAUSE]@Have you heard the[BREAK]Rosemarys new address?[BREAK][PAUSE]@La la la laaa.[BREAK]
+2E4: @I'm the jolly postman, laa[BREAK]laaa, la la.[BREAK][PAUSE]@Have you heard the[BREAK]Rosemarys' new address?[BREAK][PAUSE]@La la la laaa.[BREAK]
 2E5: @Tell the postman who seeks[BREAK]the forwarding address,[BREAK][PAUSE]@that the Rosemarys have[BREAK]moved far away.[BREAK][PAUSE]@La la la laaa.[BREAK]
 2E6: @I don't like the little[BREAK]Rosemary girl![BREAK]
 2E7: @The streets are filled with[BREAK]monsters,[BREAK][PAUSE]@the people have run away.[BREAK]
@@ -839,7 +839,7 @@
 3BD: @I am Minnie.[BREAK]
 3BE:   Refresh   Soften
 3BF: @([03 13]) I'm sure you two[BREAK]would like to be alone.[BREAK][PAUSE]@I'll make a few phone calls[BREAK]and wait out here.[BREAK]
-3C0: @Oh shoot! I missed![BREAK]
+3C0: @Oh shoot! I'm too late![BREAK]
 3C1: @Oh [03 10], I've loved you[BREAK]for such a long time.[BREAK][PAUSE]@I've loved you since I saw[BREAK]you in my dream.[BREAK]
 3C2: @([03 13]) Sorry to bother[BREAK]you two...[BREAK][PAUSE]@but did you hear those loud[BREAK]noises?[BREAK]
 3C3: @([03 13]) Those noises[BREAK]coming from outside,[BREAK][PAUSE]@not in here silly.[BREAK]
@@ -1175,7 +1175,7 @@
 5EC: Raeb Yddet
 5ED: Magic Snail
 5EE: Titanees
-5EF: Giegue
+5EF: Giygas
 5F0: Eagle
 5F1: Wolf
 5F2: Seagull
@@ -1393,7 +1393,7 @@
 75A: "Fight Capsule"[BREAK]@Take this capsule to raise[BREAK]your FIGHT.[BREAK]
 75D: "Basement Key"[BREAK]@USE this Key to unlock the[BREAK]basement door.[BREAK]
 75E: "Zoo Key"[BREAK]@This Key will unlock the[BREAK]main gate at the City Zoo.[BREAK]
-75F: "Ghost House Key"[BREAK]@This is the Key to the[BREAK]Rosemary's house.[BREAK]
+75F: "Ghost House Key"[BREAK]@This is the Key to the[BREAK]Rosemarys' house.[BREAK]
 760: "Great-Grandfather's Diary"[BREAK]@It is old, ragged, and[BREAK]filled with entries.[BREAK]
 761: "Pass"[BREAK]@Printed on it, "Duncan[BREAK]Factory Employee".[BREAK]
 762: "Ticket"[BREAK]@Printed on it,[BREAK][PAUSE]@"Rock'n Roll all night and[BREAK]every day at The Live[BREAK]Show".[BREAK]
@@ -1452,7 +1452,7 @@
 // Other text
 
 // Battle messages
-7D3: [03 20] draws near!
+7D3: [03 20] drew near!
 7D4: [03 20]'s attack!
 7D5: [03 20] fired the tank gun!
 7D6: [03 21] dodged swiftly.
@@ -1462,7 +1462,7 @@
 7DA: [03 20] charged at [03 21]!
 7DB: [03 2C]
 7DC: [03 21] suffered damage of [03 23].
-7DD: YOU WIN!
+7DD: YOU WON!
 7DE: You lost the battle.
 7DF: Defeated [03 21]!
 7E0: [03 21] was hurt and beaten.
@@ -1575,7 +1575,7 @@
 84B: [03 21] was beaten!
 84C: [03 21] was destroyed!
 84D: [03 21] has returned to dust!
-84E: [03 21] doesn't move anymore!
+84E: [03 21] didn't move anymore!
 84F: [03 21] became a pile of junk!
 850: [03 21] vanished!
 851: [03 20] took away [03 21]'s [03 22]!
@@ -1596,7 +1596,7 @@
 860: But... it had no effect!
 861: [03 22] became empty.
 862: The battle lingers on.
-863: ([03 16] hears the voice of Queen Mary) [PAUSE]Giegue cannot be defeated with force... [PAUSE]You cannot defeat Giegue with a weapon of any kind. [PAUSE]You must SING my lullaby, with all your feelings... [PAUSE]SING my lullaby with all your heart. [PAUSE][03 01]
+863: ([03 16] hears the voice of Queen Mary) [PAUSE]Giygas cannot be defeated with force... [PAUSE]You cannot defeat Giygas with a weapon of any kind. [PAUSE]You must SING my lullaby, with all your feelings... [PAUSE]SING my lullaby with all your heart. [PAUSE][03 01]
 864= [03 21] recovered completely!
 866: [03 10]! [PAUSE] I am grateful to your family. [PAUSE][03 01]
 867: Your Great-Grandparents, [PAUSE] George and Maria raised me. [PAUSE][03 01]
