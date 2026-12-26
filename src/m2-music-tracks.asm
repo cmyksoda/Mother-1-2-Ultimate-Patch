@@ -15,12 +15,6 @@
 .org 0x8266590 :: dw 0x8d60854
 //song 3 track 7: voice 8 +1 st +0/64 (608 bytes)
 .org 0x8266594 :: dw 0x8d60ab0
-.org 0x8266770 :: .byte 51 //song 5 track 6: PAN 76 -> 51
-.org 0x8266776 :: .byte 13 //song 5 track 6: PAN 114 -> 13
-.org 0x826677d :: .byte 115 //song 5 track 6: PAN 12 -> 115
-.org 0x8266784 :: .byte 13 //song 5 track 6: PAN 114 -> 13
-.org 0x826678b :: .byte 115 //song 5 track 6: PAN 12 -> 115
-.org 0x8266792 :: .byte 39 //song 5 track 6: PAN 88 -> 39
 .org 0x82668cc :: .byte 53 //song 6 track 1: PAN 74 -> 53
 //song 7 track 0: voice 0 +1 st -10/64 (244 bytes)
 .org 0x8267074 :: dw 0x8d60d10

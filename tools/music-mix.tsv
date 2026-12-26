@@ -41,7 +41,6 @@ scale	92	3	3	480	999999	the aftermath was 3 dB too quiet against the build-up
 scale	92	7	3	480	999999	the aftermath was 3 dB too quiet against the build-up
 scale	95	0	4.7	5376	5376	the brass organ sat 7 dB under the SNES with its wave already at full scale; this VOL, set just before it starts at tick 5436, brings its share of the mix from -4.7 to -0.9 dB; approved by ear; VOL 47 -> 81
 
-mirror	5	6	392 of 471 clearly panned ticks on the SNES side
 mirror	6	1	13 of 13 clearly panned notes on the SNES side
 mirror	18	0	251 of 402 clearly panned ticks on the SNES side
 mirror	22	5	168 of 238 clearly panned ticks on the SNES side
