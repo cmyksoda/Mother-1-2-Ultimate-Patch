@@ -33,7 +33,7 @@
 017: @I see. I'll SAVE your[BREAK]progress.[BREAK]
 018: @I see. I know, the Earth[BREAK]faces a crisis.[BREAK]
 01B: @OK...But, I was thinking of[BREAK]going to sleep now.[BREAK][PAUSE]@I've SAVEd your progress,[BREAK]so far.[BREAK][PAUSE]@Good night.[BREAK]
-01C: @See you later![BREAK][PAUSE]@Remember, push in and hold[BREAK]RESET,[BREAK][PAUSE]@while turning the POWER[BREAK]off. OK?[BREAK]
+01C: @See you later![BREAK][PAUSE]@Remember to turn the power[BREAK]off. OK?[BREAK]
 01D: @Just like your Mom, you[BREAK]never want to stop.[BREAK][PAUSE]@Please don't push yourself[BREAK]so hard.[BREAK]
 01E: @By the way, do you want to[BREAK]SAVE?[BREAK]
 021: @Good luck.[BREAK]
@@ -87,8 +87,8 @@
 055: @Ah... cute pets aren't[BREAK]they?[BREAK]
 056: @Hmmm.[BREAK]
 057: @You stupid jerk![BREAK]
-058: @How may I help? Do you have[BREAK]some-thing to return?[BREAK]
-059: @Wait.. A voice is speaking[BREAK]into [03 16]'s mind.[BREAK]
+058: @How may I help? Do you have[BREAK]something to return?[BREAK]
+059: @Wait... A voice is speaking[BREAK]into [03 16]'s mind.[BREAK]
 05A: @Good.[BREAK]
 05B: @Thank you for shopping with[BREAK]us today.[BREAK]
 05C: @It's convenient that the[BREAK]cash machine is[BREAK][PAUSE]@next to the Service[BREAK]Counter,[BREAK][PAUSE]@but, why should I care. I[BREAK]don't have a card for it.[BREAK]
@@ -133,7 +133,7 @@
 087: @You're a strange person...[BREAK][PAUSE]@but for some reason, I like[BREAK]you.[BREAK]
 088: @That's good.[BREAK]
 089: @Boo hoo hoo... You should[BREAK]accept kindness graciously.[BREAK]
-08A: @Oh, traveller! Why don't[BREAK]you enjoy a meal at our[BREAK]house?[BREAK][PAUSE]@Well.... Today's special.[BREAK]Can you guess what it is?[BREAK]
+08A: @Oh, traveler! Why don't[BREAK]you enjoy a meal at our[BREAK]house?[BREAK][PAUSE]@Well.... Today's special.[BREAK]Can you guess what it is?[BREAK]
 08B: @Why not!? You sound so[BREAK]suspicious![BREAK]
 08C: @Yes, it's [03 15].[BREAK][PAUSE]@I knew you liked[BREAK][03 15]. Do you want[BREAK]some?[BREAK]
 08F: @This was to be a musical[BREAK]instrument store,[BREAK][PAUSE]@but the Ocarina that we[BREAK]ordered never arrived.[BREAK][PAUSE]@So I've given up.[BREAK]
@@ -153,11 +153,11 @@
 09E: @There are a great many[BREAK]holes east of town.[BREAK][PAUSE]@The sound of another world[BREAK]can be heard from one.[BREAK]
 0A1: @Pull out a Red Weed and[BREAK]place it into the fountain,[BREAK][PAUSE]@it will turn into the Magic[BREAK]Herb.[BREAK]
 0A2: @Would you like me to give[BREAK]you the Big Bag?[BREAK]
-0A3: @Can I borrow your Cash Card[BREAK]for a while?[BREAK]
+0A3: @Can I borrow your ATM Card[BREAK]for a while?[BREAK]
 0A4: @It holds 30 Magic Herbs.[BREAK]
 0A5: @Thank you, sure, sure I'll[BREAK]return it to you.[BREAK][PAUSE]@I thought that it looked[BREAK]pretty cool.[BREAK]
 0A6: @You don't trust anyone.[BREAK][PAUSE]@That may be a good[BREAK]attitude, possibly...[BREAK]
-0A7: @Oh that's right, I have to[BREAK]return your Cash Card![BREAK]
+0A7: @Oh that's right, I have to[BREAK]return your ATM Card![BREAK]
 0A8: @The Queen isn't feeling[BREAK]very well.[BREAK]
 0A9: @Suspicious man.... I'll let[BREAK]you pass,[BREAK][PAUSE]@if you solve this riddle...[BREAK]
 0AA: @That's right. The answer is[BREAK]"two alligators".[BREAK][PAUSE]@Although I haven't come up[BREAK]with the riddle yet.[BREAK]
@@ -247,7 +247,7 @@
 112: @When she was young, she was[BREAK]very pretty,[BREAK][PAUSE]@come to think of it, she's[BREAK]not that bad after all.[BREAK][PAUSE]@Would you like some tea?[BREAK]
 114: @You are a pretty good kid.[BREAK][PAUSE]@You say you need to go up[BREAK]to the roof? Follow me.[BREAK]
 115: @When you're old you'll wish[BREAK]that young punks[BREAK][PAUSE]@would respect you![BREAK]
-116: @That's dangerous, what are[BREAK]doing with that thing?[BREAK][PAUSE]@I will keep this for you.[BREAK]
+116: @That's dangerous, what[BREAK]are you doing with that[BREAK]thing?[BREAK][PAUSE]@I will keep this for you.[BREAK]
 117: @Please, please have some[BREAK]tea.[BREAK]
 118: @Don't run in the hall![BREAK]
 119: @Wait a minute, I don't[BREAK]believe I've seen you[BREAK]before.[BREAK][PAUSE]@You must not be from around[BREAK]here, are you?[BREAK]
@@ -256,7 +256,7 @@
 11D: @Who are you?! I won't come[BREAK]out.[BREAK][PAUSE]@If I do, everyone will pick[BREAK]on me.[BREAK]
 11E: @You want to be my friend?[BREAK][PAUSE]@Don't tell anyone, but I[BREAK]stole some explosives.[BREAK]
 11F: @I'm coming out now.[BREAK]
-120: @Hi, I am [03 11]. I wanted[BREAK]to fly the Bottle Rockets[BREAK][PAUSE]@that the Sweet-Little[BREAK]Factory was producing.[BREAK]
+120: @Hi, I am [03 11]. I wanted[BREAK]to fly the Bottle Rockets[BREAK][PAUSE]@that the Sweet's Little[BREAK]Factory was producing.[BREAK]
 121: @You must be tired. Why[BREAK]don't you stay here[BREAK]tonight?[BREAK]
 123: @Wow! This Bottle Rocket is[BREAK]sure to cause a bang.[BREAK][PAUSE]@We may be able to make some[BREAK]more on our own.[BREAK][PAUSE]@Come with me to the lab.[BREAK]
 124: @([03 11]) Aim on the rock...[BREAK]OK! 1-2-3 Fire!![BREAK]
@@ -302,7 +302,7 @@
 157: @High in the mountains,[BREAK]lives an old man.[BREAK][PAUSE]@Legends say he hasn't had a[BREAK]cold in 300 years.[BREAK]
 158: @Mmm, hmm meh heh, hmm, heh[BREAK]mehah, hmmm, heh hmmumm![BREAK]
 159: @I can't understand a word[BREAK]the old man says either.[BREAK]
-15A: @So nice to have my Dentures[BREAK]back once more. Your[BREAK]reward?[BREAK][PAUSE]@With you I'll share my[BREAK]secret to long, long, life.[BREAK][PAUSE]@Gargle often. Gargle proud.[BREAK]Gargle strong.[BREAK][PAUSE]@And if you catch a cold,[BREAK]gargling will help.[BREAK][PAUSE]@Here is a Mouth-wash I[BREAK]concocted myself. Take it![BREAK]
+15A: @So nice to have my Dentures[BREAK]back once more. Your[BREAK]reward?[BREAK][PAUSE]@With you I'll share my[BREAK]secret to long, long, life.[BREAK][PAUSE]@Gargle often. Gargle proud.[BREAK]Gargle strong.[BREAK][PAUSE]@And if you catch a cold,[BREAK]gargling will help.[BREAK][PAUSE]@Here is a Mouthwash I[BREAK]concocted myself. Take it![BREAK]
 15C: @Mouthwash again? Here it[BREAK]is. Go ahead, take it.[BREAK][PAUSE]@But, I have to charge you[BREAK]$[03 1E] this time.[BREAK][PAUSE]@Gargle gargle gargle...[BREAK]Splash![BREAK]
 15D: @I heard someone died from a[BREAK]cold. Just a cold![BREAK]
 15E: @Have you heard that there[BREAK]is a ghost house in[BREAK]Spookane?[BREAK]
@@ -404,11 +404,11 @@
 1CA: @The B.B. Gang members are[BREAK]really terrible...[BREAK]
 1CB: @We call Bla-Bla Gang[BREAK]members, B.B. Gangs for[BREAK]short.[BREAK]
 1CC: @Hey you! You are not a[BREAK]Bla-Bla, are you?[BREAK]
-1CD: @The black clouds that hang[BREAK]over the mountains...[BREAK][PAUSE]@They're making all the[BREAK]towns-people crazy.[BREAK]
+1CD: @The black clouds that hang[BREAK]over the mountains...[BREAK][PAUSE]@They're making all the[BREAK]townspeople crazy.[BREAK]
 1CE: @Hey, you two there.[BREAK]Sweethearts, huh!?[BREAK]
 1CF: @Love and peace, yeah![BREAK]
 1D0: @Love burns deep in your[BREAK]heart, right?[BREAK]
-1D1: @I've got a Ticket to the[BREAK]Live-Show.[BREAK][PAUSE]@You know the Store is all[BREAK]sold out.[BREAK][PAUSE]@But I could part with this[BREAK]one for only $[03 1E]?[BREAK]
+1D1: @I've got a Show Ticket to[BREAK]the Live-Show.[BREAK][PAUSE]@You know the Store is all[BREAK]sold out.[BREAK][PAUSE]@But I could part with this[BREAK]one for only $[03 1E]?[BREAK]
 1D2: @Here it is! No, don't go to[BREAK]the Store now.[BREAK]
 1D3: @Stingy kids...[BREAK]
 1D4: @It's a secret... Promise[BREAK]not to say that I told you?[BREAK]
@@ -491,7 +491,7 @@
 236: @Yes, I will keep[BREAK][03 1D] with[BREAK]utmost care.[BREAK][PAUSE]@Anything else you[BREAK]want me to keep?[BREAK]
 237: @See you later, and[BREAK]brother...[BREAK]You take care![BREAK]
 238: @You want to take[BREAK][03 1D]?[BREAK][PAUSE]@OK! Anything else[BREAK]you'd like to take[BREAK]with you?[BREAK]
-239: @There was a rock-slide near[BREAK]Union Station.[BREAK][PAUSE]@The train can't get through[BREAK]until it has been removed.[BREAK]
+239: @There was a rockslide near[BREAK]Union Station.[BREAK][PAUSE]@The train can't get through[BREAK]until it has been removed.[BREAK]
 23A: @You mean [03 1D]?[BREAK]
 23B: @I am afraid you can't carry[BREAK]anything more.[BREAK]
 23D: @Oh? You don't seem to have[BREAK]enough money.[BREAK]
@@ -522,7 +522,7 @@
 262: @Thank you, It looks so[BREAK]good![BREAK][PAUSE]@I'll share some important[BREAK]information.[BREAK][PAUSE]@Near the summit of Mount[BREAK]Itoi...[BREAK][PAUSE]@Deep in the lake, there[BREAK]lies a fantastic robot.[BREAK][PAUSE]@I think it still works.[BREAK]
 263: @I look just like Able, but[BREAK]I am Baker.[BREAK][PAUSE]@I also want to try[BREAK]Strawberry Tofu.[BREAK]
 264: @Oh! I'm so happy. Take[BREAK]these Swear Words with you.[BREAK]
-265:   LifeUp    Sleep
+265:   Lifeup    Sleep
 266: @Load is too heavy? Remember[BREAK]to come back and get it.[BREAK]
 267: @You came to get the Big[BREAK]Bag? My gift to you.[BREAK]
 268: @I give you the Big Bag. A[BREAK]gift for you.[BREAK]
@@ -568,17 +568,17 @@
 295: @I am Abbott, not the Town[BREAK]Mayor, but his assistant.[BREAK][PAUSE]@Mr. Mayor is over there.[BREAK]
 296: @I'll share the secret with[BREAK]you later.[BREAK]
 297: @You come to stay the night[BREAK]again?[BREAK]
-298: @Oh, traveller![BREAK]
+298: @Oh, traveler![BREAK]
 299: @The ghost house is not a[BREAK]place for slaying monsters.[BREAK][PAUSE]@There is a... melody,[BREAK]hee-hee, a haunting melody.[BREAK][PAUSE]@Hee-hee-hee.[BREAK]
 29B: @I believe that [03 12] may[BREAK]still be found somewhere.[BREAK]
 29C: @You're under age. I have to[BREAK]take you in to[BREAK]headquarters.[BREAK]
-29F: @I heard you stepped on the[BREAK]landmine.[BREAK][PAUSE]@I stepped in dog crap once[BREAK]myself.[BREAK][PAUSE]@Tell you some-thing else[BREAK]kid...[BREAK][PAUSE]@I didn't like it very much[BREAK]either![BREAK]
+29F: @I heard you stepped on the[BREAK]landmine.[BREAK][PAUSE]@I stepped in dog crap once[BREAK]myself.[BREAK][PAUSE]@Tell you something else[BREAK]kid...[BREAK][PAUSE]@I didn't like it very much[BREAK]either![BREAK]
 2A0: @I heard that you stepped in[BREAK]dog crap in Yucca?[BREAK][PAUSE]@That wasn't very cool[BREAK]buddy.[BREAK]
 2A1: @"Certificate"[BREAK][PAUSE]@[03 14][BREAK][PAUSE]@We acknowledge the fact[BREAK]that you did step on the[BREAK]mine[BREAK][PAUSE]@in the Yucca Desert.[BREAK][PAUSE]@Keep this place to[BREAK]yourself, please.[BREAK][PAUSE]@signed... Shigesato Itoi.[BREAK]
 2A2: @Had a good sleep? Have a[BREAK]nice trip![BREAK]
 2A3: @Oh! not visiting a patient?[BREAK][PAUSE]@If you are the patient,[BREAK]please go to the back room.[BREAK]
 2A4: @Sorry, no patient here by[BREAK]that name.[BREAK]
-2A5: @This year's flu is go bad.[BREAK]I lost so much weight.[BREAK]
+2A5: @This year's flu is so bad.[BREAK]I lost so much weight.[BREAK]
 2A6: @I don't have a cold. Cough,[BREAK]cough, hack.[BREAK][PAUSE]@I'm just talking to myself.[BREAK]Cough, hack hack.[BREAK]
 2A7: @Whenever you get tired,[BREAK]just drop by our Inn.[BREAK]
 2A8: @Hi [03 16], I'll catch you[BREAK]later,[BREAK][PAUSE]@I'm a little busy right[BREAK]now.[BREAK]
@@ -607,7 +607,7 @@
 2C4: @I've heard about your[BREAK]wonderful adventures.[BREAK][PAUSE]@You are so brave, aren't[BREAK]you?[BREAK]
 2C5: @The Canary Village is[BREAK]northwest from here.[BREAK][PAUSE]@It's a nice place to visit[BREAK]and admission is free![BREAK]
 2C6: @The receptionist at City[BREAK]Hall is so gorgeous.[BREAK]
-2C7: @Hey [03 10], how's your[BREAK]asthma?[BREAK][PAUSE]@Mine has gotten better,[BREAK][PAUSE]@but car exhausts still sets[BREAK]it off.[BREAK]
+2C7: @Hey [03 10], how's your[BREAK]asthma?[BREAK][PAUSE]@Mine has gotten better,[BREAK][PAUSE]@but car exhaust still sets[BREAK]it off.[BREAK]
 2C8: @I told my kid to study,[BREAK]then play Nintendo games.[BREAK][PAUSE]@Those are the rules around[BREAK]my house![BREAK]
 2C9: @You look so happy all of[BREAK]the time![BREAK]
 2CA: @Duncan Enterprises plans to[BREAK]build a strip-joint here.[BREAK][PAUSE]@No one in town likes the[BREAK]idea of that at all![BREAK]
@@ -669,7 +669,7 @@
 302: @Don't take me for an[BREAK]ordinary man.[BREAK][PAUSE]@Those are Dad's favorite[BREAK]words.[BREAK]
 303: @You are late, aren't you!?[BREAK]
 304: @Did you see a strange man[BREAK]in the lab?[BREAK][PAUSE]@Well... I saw him.[BREAK]
-305: @Have you played Super Mario[BREAK]Bros.7?[BREAK][PAUSE]@I'm still playing Super[BREAK]Mario Bros.3.[BREAK][PAUSE]@It's been quite a challenge[BREAK]for me.[BREAK]
+305: @Have you played Super Mario[BREAK]Bros. 7?[BREAK][PAUSE]@I'm still playing Super[BREAK]Mario Bros. 3.[BREAK][PAUSE]@It's been quite a challenge[BREAK]for me.[BREAK]
 306: @Welcome! What can I sell[BREAK]you?[BREAK]
 307: @Sorry, that item is out of[BREAK]stock.[BREAK]
 308: @Don't need that, do you?[BREAK]Come see us when you do.[BREAK]
@@ -693,7 +693,7 @@
 31C: @Well, Dad isn't home and I[BREAK]don't care about money.[BREAK][PAUSE]@So if you need a place to[BREAK]stay,[BREAK][PAUSE]@feel free to stay here[BREAK]tonight.[BREAK]
 31D: @Good morning! Please come[BREAK]back again someday.[BREAK][PAUSE]@If you do, I may not get[BREAK]quite so lonely here.[BREAK]
 31E: @Why aren't you going to[BREAK]spend the night here?[BREAK][PAUSE]@Dad may not be home, but[BREAK]it's alright, trust me.[BREAK]
-31F: @Tickets please, you must[BREAK]have a Ticket to get in.[BREAK]
+31F: @Tickets please, you must[BREAK]have a Show Ticket to[BREAK]get in.[BREAK]
 320: @However... Nothing was[BREAK]there.[BREAK]
 322:   Leave     Take
 323: @You have nothing.[BREAK]
@@ -710,7 +710,7 @@
 32F: @I have a fantastic source[BREAK]for weapons.[BREAK][PAUSE]@Check back again with me[BREAK]later...[BREAK][PAUSE]@I just may get a really[BREAK]awesome weapon or two.[BREAK]
 331: @[03 16] won the battle.[BREAK]
 332:   Withdraw  Deposit
-333= @CURRENT BALANCE: $[03 19][DOUBLEZERO][BREAK]
+333= @Your account shows[BREAK]a balance of[BREAK]$[03 19][DOUBLEZERO].[BREAK]
 334: @The door is locked.[BREAK]
 335: @That Key does not fit this[BREAK]lock.[BREAK]
 336: @[03 16] unlocked the door[BREAK]and went inside.[BREAK]
@@ -745,10 +745,10 @@
 355: @In the mean time, dawn[BREAK]breaks over the harbor...[BREAK]
 356: @Pardon me young[BREAK]whipper-snappers...[BREAK][PAUSE]@I didn't really mean to[BREAK]talk all night, but...[BREAK]
 357: @You young little... Don't[BREAK]talk to me that way![BREAK]
-358: @This game I heard of[BREAK][PAUSE]@was titled "EARTH BOUND"...[BREAK][PAUSE]@don't know exactly why...[BREAK][PAUSE]@because it really doesn't[BREAK]matter.[BREAK][PAUSE]@So if you shouldn't judge a[BREAK]book by its cover...[BREAK][PAUSE]@Don't judge a game by its[BREAK]title.[BREAK]
-35A: @A lady at Reindeer Station[BREAK]has some-thing for you...[BREAK][PAUSE]@Have you gone there and met[BREAK]her yet?[BREAK]
+358: @This game I heard of[BREAK][PAUSE]@was titled "EARTHBOUND"...[BREAK][PAUSE]@don't know exactly why...[BREAK][PAUSE]@because it really doesn't[BREAK]matter.[BREAK][PAUSE]@So if you shouldn't judge a[BREAK]book by its cover...[BREAK][PAUSE]@Don't judge a game by its[BREAK]title.[BREAK]
+35A: @A lady at Reindeer Station[BREAK]has something for you...[BREAK][PAUSE]@Have you gone there and met[BREAK]her yet?[BREAK]
 35B: @The most important hint to[BREAK]remember though is...[BREAK][PAUSE]@No matter how much it hurts[BREAK]your ears to do so...[BREAK][PAUSE]@Listen to the words in the[BREAK]song by[BREAK][PAUSE]@Magicant's guitar player.[BREAK]
-35C: @When you find some-thing[BREAK]strange,[BREAK][PAUSE]@be sure to CHECK it out[BREAK]every time.[BREAK]
+35C: @When you find something[BREAK]strange,[BREAK][PAUSE]@be sure to CHECK it out[BREAK]every time.[BREAK]
 35D: @The Singing Monkey sang[BREAK]with passion.[BREAK]
 35E: @The Cactus sang...[BREAK][PAUSE]@and for whatever reason, it[BREAK]kept on singing.[BREAK]
 35F: @The Piano began to play all[BREAK]by itself...[BREAK]
@@ -774,7 +774,7 @@
 373: @Are you going to Snowman?[BREAK]
 374: @I found this Hat. I believe[BREAK]it's the property of a girl[BREAK][PAUSE]@who lives there. Please[BREAK]take it to her.[BREAK]
 375: @Well, I had something to[BREAK]ask you.[BREAK]
-376: @The good-looking boy sang a[BREAK]quite a unique song.[BREAK][PAUSE]@[03 16] did not want to[BREAK]remember this strange[BREAK]melody.[BREAK]
+376: @The good-looking boy sang[BREAK]quite a unique song.[BREAK][PAUSE]@[03 16] did not want to[BREAK]remember this strange[BREAK]melody.[BREAK]
 377: @Excuse me... could you[BREAK]answer this questionnaire?[BREAK]
 379: @Do you think the train[BREAK]tickets are too expensive?[BREAK]
 37A: @Have you USEd the Bullhorn?[BREAK]
@@ -828,7 +828,7 @@
 3B2: @Swamp - EAST[BREAK]
 3B3: @PRIVATE PROPERTY[BREAK](signed)-The Rosemarys[BREAK]
 3B4: @Police Station City of[BREAK]Ellay[BREAK]
-3B5: @Coming this fall-Duncan's[BREAK]Debutantery[BREAK][PAUSE]@Financing by, Architectural[BREAK]by, Construction by,[BREAK][PAUSE]@The Duncan Company Inc.[BREAK]
+3B5: @Coming this fall-[BREAK]Duncan's Debutantery[BREAK][PAUSE]@Financing by, Architectural[BREAK]by, Construction by,[BREAK][PAUSE]@The Duncan Company Inc.[BREAK]
 3B6: @I heard that my brother[BREAK]died with honor in combat.[BREAK][PAUSE]@With all our love, he was[BREAK]buried in our cemetery.[BREAK][PAUSE]@It is with great pride that[BREAK]I take his place by you.[BREAK]
 3B7: @I cannot wait to serve you.[BREAK]
 3B8: @I am the Flying Man. My[BREAK]destiny is to help you.[BREAK]
@@ -859,7 +859,7 @@
 3D3: @I loved him...[BREAK][PAUSE]@I loved him, as if he was[BREAK]my own child...[BREAK]
 3D4: @He was always wagging his[BREAK]tail, just like a pup...[BREAK][PAUSE]@EXCEPT for when I tried to[BREAK]SING him lullabies...[BREAK]
 3D5: @Ahhh...George! This is your[BREAK]wife, Maria.[BREAK][PAUSE]@I'm coming to join you, my[BREAK]purpose is complete...[BREAK]
-3D6: @Please insert your Cash[BREAK]Card.[BREAK]
+3D6: @Please insert your[BREAK]ATM Card.[BREAK]
 3D7: @Don't carry so much cash[BREAK]with you.[BREAK]
 3D8: @Is it all right to go back[BREAK]to the data SAVEd earlier?[BREAK]
 3D9: @You said "Yes", but you[BREAK]don't have it. Ah ha ha[BREAK]ha...[BREAK]
@@ -874,7 +874,7 @@
 3E2: @Get on the train, or you[BREAK]will have a hard time like[BREAK]me.[BREAK]
 3E3: @Do you want anything else?[BREAK]
 3E4: @[03 16], Welcome...[BREAK][PAUSE]@I always believed that you[BREAK]would find your way here.[BREAK][PAUSE]@Your Great-Grand Mother[BREAK]Maria's love was scattered,[BREAK][PAUSE]@scattered in the form of[BREAK]melodies.[BREAK][PAUSE]@I have a melody for you.[BREAK]Listen and remember...[BREAK]
-3E5: @The crystal fragments that[BREAK]had broken off[BREAK][PAUSE]@stopped glowing and[BREAK]disappeared..[BREAK]
+3E5: @The crystal fragments that[BREAK]had broken off[BREAK][PAUSE]@stopped glowing and[BREAK]disappeared...[BREAK]
 
 // Names of items, PSI, ailments and places
 3E9: Big Bag
@@ -888,12 +888,12 @@
 3F4: Sword
 3F5: Katana
 3F6: Stun Gun
-3F7: Air Gun
-3F8: Plastic Bat
-3F9: Wooden Bat
-3FA: AluminumBat
-3FB: Hank's Bat
-3FC: Frying Pan
+3F7: Toy Air Gun
+3F8: Cracked Bat
+3F9: Teeball Bat
+3FA: Sandlot Bat
+3FB: HallFameBat
+3FC: Frypan
 3FD: NonstickPan
 3FE: IronSkillet
 3FF: Slingshot
@@ -920,8 +920,8 @@
 418: Brass Ring
 419: Silver Ring
 41A: Gold Ring
-41B: H2o Pendant
-41C: FirePendant
+41B: RainPendant
+41C: FlamePendnt
 41D: EarthPendnt
 41E: Sea Pendant
 41F= Easy Ring
@@ -954,7 +954,7 @@
 43F: Ghost Key
 440: GGF's Diary
 441: Pass
-442: Ticket
+442: Show Ticket
 447: CanaryChick
 448= ITEM 96
 449: BottlRocket
@@ -970,18 +970,18 @@
 453: Onyx Hook
 454: Last Weapon
 455: Ruler
-456: Cash Card
+456: ATM Card
 457: Red Weed
 458: Bullhorn
 459: Map
 467= Coords.
 469: Telepathy
 46A: Teleport
-470: LifeUp [ALPHA]
-471: LifeUp [BETA]
-472: LifeUp [GAMMA]
-473: LifeUp [PIZ]
-474: LifeUp [OMEGA]
+470: Lifeup [ALPHA]
+471: Lifeup [BETA]
+472: Lifeup [GAMMA]
+473: Lifeup [PIZ]
+474: Lifeup [OMEGA]
 478: Healing [ALPHA]
 479: Healing [BETA]
 47A: Healing [GAMMA]
@@ -990,15 +990,15 @@
 47D: PSIShield [ALPHA]
 47E: PSIShield [BETA]
 47F: PowerShield
-480: BrainShock
+480: Brainshock
 481: BrainCyclon
 482: Hypnosis
 483: Paralysis
 484: Darkness
-485: PSI-Magnet
+485: PSI Magnet
 486: Shield-Off
 487: PSI-Block
-488: OffenseUp
+488: Offense up
 489: DefenseUp [ALPHA]
 48A: DefenseUp [BETA]
 48B: QuickUp
@@ -1006,24 +1006,24 @@
 48D: Def.Down [BETA]
 48E: 4th-D Slip
 48F= Hypnosis
-490: PK Freeze [ALPHA]
-491: PK Freeze [BETA]
-492: PK Freeze [GAMMA]
-493: PK Freeze [OMEGA]
-494: PK Fire [ALPHA]
-495: PK Fire [BETA]
-496: PK Fire [GAMMA]
-497: PK Fire [OMEGA]
-498: PK Beam [ALPHA]
-499: PK Beam [BETA]
-49A: PK Beam [GAMMA]
-49B: PK Beam [OMEGA]
-49C: PK Thunder[ALPHA]
-49D: PK Thunder[BETA]
-49E: PK Thunder[GAMMA]
-4A8: Faintd
+490: PSI Freeze[ALPHA]
+491: PSI Freeze[BETA]
+492: PSI Freeze[GAMMA]
+493: PSI Freeze[OMEGA]
+494: PSI Fire [ALPHA]
+495: PSI Fire [BETA]
+496: PSI Fire [GAMMA]
+497: PSI Fire [OMEGA]
+498: PSI Beam [ALPHA]
+499: PSI Beam [BETA]
+49A: PSI Beam [GAMMA]
+49B: PSI Beam [OMEGA]
+49C: PSIThunder[ALPHA]
+49D: PSIThunder[BETA]
+49E: PSIThunder[GAMMA]
+4A8: Uncon.
 4A9:  Stone
-4AA: Parlzd
+4AA: Paral.
 4AB: Asleep
 4AC: Confsd
 4AD: Puzzld
@@ -1054,7 +1054,7 @@
 // Enemy descriptions
 515: Should you fight, or run?
 516: It seems to have an important secret.
-517: It there any way to defeat him?
+517: Is there any way to defeat him?
 518: Don't let him stop and unpack his trunk!
 519: Somebody ate his porridge, and he isn't too happy about it!
 51A: Surprised? It really does exist!
@@ -1116,7 +1116,7 @@
 554: Shaped like an egg, but a little tougher.
 556: It stares back at you.
 557: It hovers in the air!
-55A: It's strong poison was developed in a laboratory.
+55A: Its strong poison was developed in a laboratory.
 55B: Beware of its poison and Stone of Origin.
 55E: Good experience, if it doesn't run.
 55F: It seems that it does not have any friends.
@@ -1131,21 +1131,21 @@
 56E: Hypnotism does not work on this vehicle.
 56F: What is going to happen next, speeding, reckless driving, or..
 570: Don't alarm this ghost, he has friends!
-572: The optometrists favorite.
-573: Watch your step, Dadseyes are every where.
+572: The optometrist's favorite.
+573: Watch your step, Dadseyes are everywhere.
 574: Momseyes will spot you for sure!
 577: It has friends!
-579: He only has PK Beam.
-57A: As strong as on ox.
+579: He only has PSI Beam.
+57A: As strong as an ox.
 57B: Ragged around the edges, but do not underestimate it.
 57C: The latest in the product line.
 57D: This is as big as a manhole cover.
 57E: Do not be tricked by her beauty.
 57F: It carries, and likes to use Bombs.
-580: There is a plenty of fuel inside.
+580: There is plenty of fuel inside.
 581: She is good at, and not afraid to use a strong PSI attack.
 582: His sole purpose is to keep travelers from passing through the cave.
-583: It likes to use PK Freeze.
+583: It likes to use PSI Freeze.
 584: If you can beat it, that is great.
 585: Not only will it attack using PSI, it is a thief!
 587: Careful, he knows 'Brain Shock'.
@@ -1214,7 +1214,7 @@
 614: Groucho
 615: Ghost
 616: Lil Saucer
-617: Mr. Bat
+617: Mr. Batty
 618: Starman Jr.
 619: Skunk
 61A: Shroudley
@@ -1253,7 +1253,7 @@
 64A: BlueStarman
 64B: Rockoyle
 64C: Titanian
-64D: Oh-Mook
+64D: Mook Senior
 64F: Zombie
 650: NastyZombie
 651: Silver Wolf
@@ -1276,7 +1276,7 @@
 6B2: increased by [03 1E].[BREAK]
 6B3: @[03 1A]'s HP is[BREAK]
 6B4: @[03 1A]'s PP is[BREAK]
-6B5: @[03 1A]'s ENERGY is[BREAK]
+6B5: @[03 1A]'s FIGHT is[BREAK]
 6B6: @[03 1A]'s SPEED is[BREAK]
 6B7: @[03 1A]'s WISDOM is[BREAK]
 6B8: @[03 1A]'s STRENGTH is[BREAK]
@@ -1286,7 +1286,7 @@
 6BC: @You can't USE Bread until[BREAK]old Crumbs are USEd up.[BREAK]
 6BD: @[03 16] returned to the head[BREAK]of the trail...[BREAK][PAUSE]@by following the Crumbs[BREAK]that had been dropped.[BREAK]
 6BE: @[03 1A] tied the[BREAK]Ribbon into her hair.[BREAK]
-6BF: @If that is true, push the[BREAK]POWER off,[BREAK][PAUSE]@but remember to hold in[BREAK]RESET![BREAK]
+6BF: @If that is true, turn the[BREAK]power off.[BREAK]
 6C0: @[03 1A] measured the[BREAK]lengths of many things.[BREAK]
 6C1: @When the Big Bag was[BREAK]emptied,[BREAK][PAUSE]@it disappeared into thin[BREAK]air.[BREAK]
 6C2: @The credit limit of the[BREAK]Telephone Card has been[BREAK]reached.[BREAK]
@@ -1310,7 +1310,7 @@
 6D8= @The entire party was[BREAK]healed![BREAK]
 6D9= @[03 10] sensed a faint[BREAK]memory of his[BREAK]great-grandfather![BREAK]
 6DA= @Huh? There still seems to[BREAK]be something inside EVE's[BREAK]body...[BREAK]
-6DB= @I found your Cash Card on[BREAK]the floor in your room.[BREAK]
+6DB= @I found your ATM Card on[BREAK]the floor in your room.[BREAK]
 6DC= @Oh, it looks like you can't[BREAK]carry any more stuff.[BREAK]
 6E0= @Danger seems to be lurking[BREAK]nearby...[BREAK]
 6E1= @Things are going crazy![BREAK]
@@ -1323,7 +1323,7 @@
 703: [03 11] returns to a hero's[BREAK]welcome at Twinkle[BREAK]Elementary School.[BREAK]
 704: Son, your sisters and I are[BREAK]so happy to see you back in[BREAK]one piece. How unbelievable[BREAK]that you are not hungry.[BREAK]
 705: A letter from [03 10],[BREAK]I miss him so much. I hope[BREAK]we can get together again[BREAK]soon.[BREAK]
-706: Well, now that the Earth's[BREAK]crisis is finally over, I[BREAK]think I'll just lay down[BREAK]for a moment and Zzzzzzzzz[BREAK]
+706: Well, now that the Earth's[BREAK]crisis is finally over, I[BREAK]think I'll just lie down[BREAK]for a moment and Zzzzzzzzz[BREAK]
 707: I know that boy is home.[BREAK]Come on son and answer the[BREAK]phone. Something new has[BREAK]come up and...[BREAK]
 
 // Item descriptions
@@ -1337,12 +1337,12 @@
 714: "Sword"[BREAK]@Few people can master it.[BREAK]
 715: "Katana"[BREAK]@This Japanese sword is the[BREAK]best [03 13] has seen yet.[BREAK]
 716: "Stun Gun"[BREAK]@[03 11] seems to be able to[BREAK]USE it.[BREAK]
-717: "Air Gun"[BREAK]@A strong weapon,[BREAK][PAUSE]@but only [03 11] seems to be[BREAK]able to USE it.[BREAK]
-718: "Plastic Bat"[BREAK]@This weapon is OK for[BREAK][03 10]. USE it![BREAK]
-719: "Wooden Bat"[BREAK]@[03 10], USE this weapon to[BREAK]fight with weak enemies.[BREAK]
-71A: "Aluminum Bat"[BREAK]@With this weapon[BREAK][PAUSE]@[03 10] can easily fight[BREAK]tougher enemies.[BREAK]
-71B: "Hank's Bat"[BREAK]@This awesome bat was[BREAK]personally autographed.[BREAK]
-71C: "Frying Pan"[BREAK]@[03 12] can USE this weapon[BREAK]best.[BREAK]
+717: "Toy Air Gun"[BREAK]@A strong weapon,[BREAK][PAUSE]@but only [03 11] seems to be[BREAK]able to USE it.[BREAK]
+718: "Cracked Bat"[BREAK]@This weapon is OK for[BREAK][03 10]. USE it![BREAK]
+719: "Teeball Bat"[BREAK]@[03 10], USE this weapon to[BREAK]fight with weak enemies.[BREAK]
+71A: "Sandlot Bat"[BREAK]@With this weapon[BREAK][PAUSE]@[03 10] can easily fight[BREAK]tougher enemies.[BREAK]
+71B: "Hall of Fame Bat"[BREAK]@This awesome bat was[BREAK]personally autographed.[BREAK]
+71C: "Frypan"[BREAK]@[03 12] can USE this weapon[BREAK]best.[BREAK]
 71D: "Non-stick Pan"[BREAK]@A good weapon for [03 12],[BREAK]with no messy clean up.[BREAK]
 71E: "Iron Skillet"[BREAK]@[03 12] can USE this heavy[BREAK]metal pan to rock strong[BREAK]enemies.[BREAK]
 71F: "Slingshot"[BREAK]@A handy weapon, that anyone[BREAK]can USE.[BREAK]
@@ -1366,9 +1366,9 @@
 738: "Brass Ring"[BREAK]@When you USE it, DEFENSE[BREAK]goes up a bit.[BREAK]
 739: "Silver Ring"[BREAK]@When you USE it, DEFENSE[BREAK]goes up.[BREAK]
 73A: "Gold Ring"[BREAK]@When you USE it, DEFENSE[BREAK]really goes up.[BREAK]
-73B: "H2o Pendant"[BREAK]@When you USE it, it will[BREAK]defend against PK Fire.[BREAK]
-73C: "Fire Pendant"[BREAK]@When you USE it, it will[BREAK]defend against PK Freeze.[BREAK]
-73D: "Earth Pendant"[BREAK]@When you USE it, it will[BREAK]defend against PK Thunder.[BREAK]
+73B: "Rain Pendant"[BREAK]@When you USE it, it will[BREAK]defend against PSI Fire.[BREAK]
+73C: "Flame Pendant"[BREAK]@When you USE it, it will[BREAK]defend against PSI Freeze.[BREAK]
+73D: "Earth Pendant"[BREAK]@When you USE it, it will[BREAK]defend against PSI Thunder.[BREAK]
 73E: "Sea Pendant"[BREAK]@When you USE it,[BREAK][PAUSE]@it will defend against all[BREAK]PSI attack.[BREAK]
 73F= "Easy Ring"[BREAK]@Equip this ring to increase[BREAK]EXP and money from enemies[BREAK]and reduce random battles.
 744: "Orange Juice"[BREAK]@Vitamin C is always good[BREAK]for a few HP.[BREAK]
@@ -1396,7 +1396,7 @@
 75F: "Ghost House Key"[BREAK]@This is the Key to the[BREAK]Rosemarys' house.[BREAK]
 760: "Great-Grandfather's Diary"[BREAK]@It is old, ragged, and[BREAK]filled with entries.[BREAK]
 761: "Pass"[BREAK]@Printed on it, "Duncan[BREAK]Factory Employee".[BREAK]
-762: "Ticket"[BREAK]@Printed on it,[BREAK][PAUSE]@"Rock'n Roll all night and[BREAK]every day at The Live[BREAK]Show".[BREAK]
+762: "Show Ticket"[BREAK]@Printed on it,[BREAK][PAUSE]@"Rock'n Roll all night and[BREAK]every day at The Live[BREAK]Show".[BREAK]
 767: "Canary Chick"[BREAK]@Its eyes show sadness.[BREAK]
 769: "Bottle Rocket"[BREAK]@[03 11] seems to know how to[BREAK]use it.[BREAK]
 76A: "Hat"[BREAK]@A pretty hat embroidered[BREAK]with the name [03 12].[BREAK]
@@ -1407,7 +1407,7 @@
 773: "Onyx Hook"[BREAK]@As long as you have it, you[BREAK]can warp back to Magicant.[BREAK]
 774: "Last Weapon"[BREAK]@???[BREAK]
 775: "Ruler"[BREAK]@It is 12 inches long.[BREAK]
-776: "[03 10]'s Cash Card"[BREAK]@Use it for all your banking[BREAK]needs.[BREAK]
+776: "[03 10]'s ATM Card"[BREAK]@Use it for all your banking[BREAK]needs.[BREAK]
 777: "Red Weed"[BREAK]@It looks like just grass,[BREAK]but...[BREAK]
 778: "Bullhorn"[BREAK]@Your amplified voice may[BREAK]intimidate an enemy.[BREAK]
 
@@ -1531,7 +1531,7 @@
 81F: [03 21] was shielded.
 820: Miss!!
 821: But, the PSI was blocked.
-822: But, [03 21]'s FranklinBadge bounced back the Beam!
+822: But, [03 21]'s Franklin Badge bounced back the Beam!
 823: [03 21] bounced back the attack!
 824: Not enough PP's.
 825: There was no effect on [03 21].
@@ -1543,7 +1543,7 @@
 82B: [03 20] is guarding.
 82C: [03 20] approached slowly!
 82D: Poison has dissipated from [03 21]'s body.
-82E: [03 21] senses were regained.
+82E: [03 21]'s senses were regained.
 82F: [03 21] became itchy all over.
 830: [03 21] can move now.
 831: [03 21] woke up.
@@ -1556,10 +1556,10 @@
 838: [03 20] is day-dreaming.
 839: Destroyed [03 21]'s shield.
 83A: [03 20] CHECKed [03 21].
-83B: [03 3C] Strong against PK Fire.
-83C: [03 3C] Strong against PK Freeze.
-83D: [03 3C] Strong against PK Thunder.
-83E: [03 3C] Strong against PK Beam.
+83B: [03 3C] Strong against PSI Fire.
+83C: [03 3C] Strong against PSI Freeze.
+83D: [03 3C] Strong against PSI Thunder.
+83E: [03 3C] Strong against PSI Beam.
 83F: [03 3C] Weak against Sprays.
 840: [03 21]'s asthma attack has passed.
 841: [03 21] recovered from being a stone.
@@ -1581,13 +1581,13 @@
 851: [03 20] took away [03 21]'s [03 22]!
 852: [03 20] advanced to the next Level! [PAUSE][03 01]
 853: [03 20] learned a new PSI-Power through battle! [PAUSE][03 01]
-854: Maximum HP has increased by [03 23]. [PAUSE][03 01]
-855: Maximum PP has increased by [03 23]. [PAUSE][03 01]
-856: FIGHT has increased by [03 23]. [PAUSE][03 01]
-857: SPEED has increased by [03 23]. [PAUSE][03 01]
-858: WISDOM has increased by [03 23]. [PAUSE][03 01]
-859: STRENGTH has increased by [03 23]. [PAUSE][03 01]
-85A: FORCE has increased by [03 23]. [PAUSE][03 01]
+854: Maximum HP has increased by [03 23].[BREAK][PAUSE][03 01]
+855: Maximum PP has increased by [03 23].[BREAK][PAUSE][03 01]
+856: FIGHT has increased by [03 23].[BREAK][PAUSE][03 01]
+857: SPEED has increased by [03 23].[BREAK][PAUSE][03 01]
+858: WISDOM has increased by [03 23].[BREAK][PAUSE][03 01]
+859: STRENGTH has increased by [03 23].[BREAK][PAUSE][03 01]
+85A: FORCE has increased by [03 23].[BREAK][PAUSE][03 01]
 85B: [03 20] escaped from the Rope.
 85C: Picked up [03 1D]! [PAUSE][03 01]
 85D: [03 21] wasn't confused anymore!
@@ -1623,16 +1623,24 @@
 
 // Opening story, "80 years have passed", naming prompts and the names players can't use
 @F7DC00: In the early 1900's, a dark[BREAK]shadow covered a small[BREAK]country town in rural[BREAK]America.  At that time, a[BREAK]young married couple[BREAK]vanished mysteriously from[BREAK]their home.[BREAK][BREAK]The man's name was George,[BREAK]the woman's name was Maria.[BREAK][BREAK]Two years later, as suddenly[BREAK]as he left, George returned.[BREAK]He never told anyone where[BREAK]he had been or what he had[BREAK]done.  But, he began an odd[BREAK]study, all by himself.[BREAK]As for Maria, his wife...[BREAK]She never returned.[END]
-@FE7C00: What's this boy's name?[END]
+@FE7C00: What is this boy's name?[END]
 @FE7C30: What's this girl's name?[END]
 @FE7C60: This other boy's name?[END]
 @FE7C90: This last boy's name?[END]
 @F7E000: 80 years have passed[BREAK][BREAK]since then.[END]
 @FE80C0: ABC[BREAK]George[BREAK]Mimmie[BREAK]Minnie[BREAK]Pippi[BREAK]Duncan[BREAK]Suzy[BREAK]Abbot[BREAK]Abbott[BREAK]Laura[BREAK]Gyiyg[BREAK]Giegue[BREAK]Giygas[BREAK]Mary[BREAK]Maria[BREAK]EVE[BREAK]Eve[BREAK]Nancy[BREAK]Ullrich[BREAK]Wally[BREAK]Kelly[BREAK]Juana[BREAK] [BREAK]  [BREAK]   [BREAK]    [BREAK]     [BREAK]      [BREAK][END]
 // Menu labels in EarthBound Beginnings' words. Each line runs to the end of its window's string, so the window keeps its width.
-@FE4825: [DB][DB][DB][DB][DB]State[DB][DB][DB][DB][DB][03 09][03 08][DB] [03 0F]PSI[DB][DB][DB][DB][DB][DB][03 09][BREAK][03 0A][03 04 07] [03 24] [03 0B][03 0A][03 04 0C] [03 0B][BREAK][03 0A] Lvl  [03 2D][03 04 05] [03 0B][03 0A][03 04 0C] [03 0B][BREAK][03 0A] HP  [03 2E]/[03 2F] [03 0B][03 0A][03 04 0C] [03 0B][BREAK][03 0A] PP  [03 30]/[03 31] [03 0B][03 0A][03 04 0C] [03 0B][BREAK][03 0A][03 04 0E] [03 0B][03 0A][03 04 0C] [03 0B][BREAK][03 0A] Offense [03 32] [03 0B][03 0C][03 04 0C][FB][03 0D][BREAK][03 3D][03 0A] Defense [03 33] [03 0B][03 08][DB][DB]Equip[DB][DB][DB][DB][DB][03 09][BREAK][03 0A] Fight   [03 34] [03 0B][03 0A][03 04 0C] [03 0B][BREAK][03 0A] Speed   [03 35] [03 0B][03 0A][03 04 0C] [03 0B][BREAK][03 0A] Wisdom  [03 36] [03 0B][03 0A][03 04 0C] [03 0B][BREAK][03 0A] Strength[03 37] [03 0B][03 0A][03 04 0C] [03 0B][BREAK][03 0A] Force   [03 38] [03 0B][03 0C][03 04 0C][FB][03 0D][BREAK][03 0A][03 04 0E] [03 0B][03 08][DB][DB]Melody[03 04 02][DB][DB][DB][03 09][BREAK][03 0A] Exp [03 39] [03 0B][03 0A]  [03 3A]  [03 0B][BREAK][03 0C][03 04 0E][FB][03 0D][03 0C][03 04 0C][FB][03 0D]
-@FE4B3E: Look [03 0B][BREAK][03 0C][FB][FB][FB][FB][FB][FB][03 0D]
-@FE500B: Lvl[DB][DB][DB][DB][DB][DB][DB][DB][DB]Speed[03 09][BREAK][03 0A][03 04 1A] [03 0B][BREAK][03 0A] Continue Copy Erase      [03 0B][BREAK][03 0C][03 04 1A][FB][03 0D][BREAK][03 04 1B][01]
+@FE4825: [DB][DB][DB][DB][DB]Status[DB][DB][DB][DB][03 09][03 08][DB] [03 0F]PSI[DB][DB][DB][DB][DB][DB][03 09][BREAK][03 0A][03 04 07] [03 24] [03 0B][03 0A][03 04 0C] [03 0B][BREAK][03 0A] Level[03 2D][03 04 05] [03 0B][03 0A][03 04 0C] [03 0B][BREAK][03 0A] HP  [03 2E]/[03 2F] [03 0B][03 0A][03 04 0C] [03 0B][BREAK][03 0A] PP  [03 30]/[03 31] [03 0B][03 0A][03 04 0C] [03 0B][BREAK][03 0A][03 04 0E] [03 0B][03 0A][03 04 0C] [03 0B][BREAK][03 0A] Offense [03 32] [03 0B][03 0C][03 04 0C][FB][03 0D][BREAK][03 3D][03 0A] Defense [03 33] [03 0B][03 08][DB][DB]Equip[DB][DB][DB][DB][DB][03 09][BREAK][03 0A] Fight   [03 34] [03 0B][03 0A][03 04 0C] [03 0B][BREAK][03 0A] Speed   [03 35] [03 0B][03 0A][03 04 0C] [03 0B][BREAK][03 0A] Wisdom  [03 36] [03 0B][03 0A][03 04 0C] [03 0B][BREAK][03 0A] Strength[03 37] [03 0B][03 0A][03 04 0C] [03 0B][BREAK][03 0A] Force   [03 38] [03 0B][03 0C][03 04 0C][FB][03 0D][BREAK][03 0A][03 04 0E] [03 0B][03 08][DB][DB]Melody[03 04 02][DB][DB][DB][03 09][BREAK][03 0A] Exp.[03 39] [03 0B][03 0A]  [03 3A]  [03 0B][BREAK][03 0C][03 04 0E][FB][03 0D][03 0C][03 04 0C][FB][03 0D]
+@FE4B3E: Help![03 0B][BREAK][03 0C][FB][FB][FB][FB][FB][FB][03 0D]
+@FE5009: Level[DB][DB][DB][DB][DB][DB][DB][DB][DB]Speed[03 09][BREAK][03 0A][03 04 1A] [03 0B][BREAK][03 0A] Continue Copy Erase      [03 0B][BREAK][03 0C][03 04 1A][FB][03 0D][BREAK][03 04 1B][01]
 @FE602F: Start up             [03 0B][BREAK][03 0C][03 04 1A][FB][03 0D][BREAK][03 04 1B][01]
-@FE7403: NAME[DB][DB][DB][DB][DB]HP[DB][DB]PP[DB][DB]LV[DB][DB][DB][DB][DB][DB]EX[03 09][BREAK]
+@FE7403: Name[DB][DB][DB][DB][DB]HP[DB][DB]PP[DB]Level[DB][DB]Exp.[03 09][BREAK]
 @FE8017: Lvl           [03 0B][BREAK][03 0A] Erase this file?     [03 0B][BREAK][03 0A]    Yes   No          [03 0B][BREAK][03 0C][03 04 16][FB][03 0D]
+// Naming screen: the End button; the teleport prompt asks "Where?" as MOTHER 2 and EarthBound Beginnings do.
+@FE7B76: @End  [03 0B][BREAK][03 0C][03 04 1A][FB][03 0D][END]
+@F7E200:  Where?[END][END][END][END]
+// Battle commands as MOTHER 2 words them: whole windows (Tomato left most old bytes alone), pointed to from src/m2-hack.asm.
+@FE7E00: [03 03 0A 14][03 08][03 04 12][DB][03 09][BREAK][03 0A] Bash     Auto    [03 0B][BREAK][03 0A] PSI      Defend  [03 0B][BREAK][03 0A] Goods    Run Away[03 0B][BREAK][03 0A] Check    Setup   [03 0B][BREAK][03 0C][03 04 12][FB][03 0D][END]
+@FE7E80: [03 03 0A 14][03 08][03 04 12][DB][03 09][BREAK][03 0A] Bash     Auto    [03 0B][BREAK][03 0A] PSI      Defend  [03 0B][BREAK][03 0A] Goods    [NOTE]Sing   [03 0B][BREAK][03 0A] Check    Setup   [03 0B][BREAK][03 0C][03 04 12][FB][03 0D][END]
+// Copy onto a used file: the English confirm window Tomato never made (pointer in src/m2-hack.asm); Lvl as in Erase.
+@FE7D00: [03 03][03 0F][03 08][03 04 16][DB][03 09][BREAK][03 0A]        Lvl           [03 0B][BREAK][03 0A] Overwrite this file? [03 0B][BREAK][03 0A]    Yes   No          [03 0B][BREAK][03 0C][03 04 16][FB][03 0D][END]

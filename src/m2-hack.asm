@@ -2562,6 +2562,21 @@ disclaimer_map:
 .org 0x8F6441C :: .incbin "data/m1-palette-smooth.bin"
 
 //==============================================================================
+// MOTHER 1 window hacks
+//==============================================================================
+
+// Tomato redid the Erase window but left Copy's "overwrite this file?" window on the Japanese original.
+// The English one is a script line (@FE7D00 in src/m1/m1-script-*.txt).
+.org 0x8F0D380 :: dw 0x8FE7D00
+
+// The battle command windows: Tomato's patch writes only the words it changed, so the EarthBound edition's Bash / Defend / Run Away
+// are whole windows (@FE7E00 and @FE7E80 in src/m1/m1-script-earthbound.txt) that these pointers move to.
+.ifndef m12_edition_mother
+.org 0x8F29F08 :: dw 0x8FE7E00
+.org 0x8F29F4C :: dw 0x8FE7E80
+.endif
+
+//==============================================================================
 // Code files
 //==============================================================================
 

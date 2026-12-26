@@ -1,3 +1,7 @@
 // MOTHER edition: Tomato's text, edited in place (the same @ADDRESS lines as m1-script-earthbound.txt).
 // 36A: the Goods-Keepers' small window holds 19 characters, so "I can't hold on to your" and "I'm selfish like that." clipped.
 @F8B996: @Oh, whoops.[BREAK][PAUSE]@I can't hold on to[BREAK]your [03 1D].[BREAK][PAUSE]@I'm selfish like[BREAK]that.[BREAK]
+// 83F: the Japanese says the Check bullet is weak against sprays; the padding keeps the old string's length.
+@F91B13: [03 3C] Weak against sprays[END][END][END]
+// Copy onto a used file: Tomato redid the Erase window but not this one (pointer 0xF0D380 -> here, see src/m2-hack.asm).
+@FE7D00: [03 03][03 0F][03 08][03 04 16][DB][03 09][BREAK][03 0A]        Lv.           [03 0B][BREAK][03 0A] Overwrite this file? [03 0B][BREAK][03 0A]    Yes   No          [03 0B][BREAK][03 0C][03 04 16][FB][03 0D][END]
