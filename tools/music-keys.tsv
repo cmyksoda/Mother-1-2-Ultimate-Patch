@@ -111,6 +111,10 @@
 90	5	9	-11	-22	pair, SNES inst 9, 24 notes, 1134 cents sharp of the SNES pitch
 90	6	8	1	-11	pair, SNES inst 8, 39 notes, 83 cents flat of the SNES pitch
 90	6	9	1	-11	sibling, SNES inst 9, 14 notes, 83 cents flat of the SNES pitch
+92	4	32	0	9	the chord voice, 14 cents flat of the SNES pitch
+92	5	32	0	9	the chord voice, 14 cents flat of the SNES pitch
+92	6	32	0	9	the chord voice, 14 cents flat of the SNES pitch
+92	7	8	4	-13	the sliding whistle over the opening chords, 380 cents flat of the SNES pitch
 94	0	2	12	0	octave, SNES inst 2, 11 notes: channels 0 and 6 play the intro melody in unison on the SNES (0 cents), an octave apart on the GBA
 94	0	31	-1	0	voice 31 down a semitone (953 notes, +103 cents by the rate measure); proposal B, the version Jaxi chose
 94	1	30	-6	13	unlooped one-note voice, real SNES +573 cents (corr 0.86-0.89), 381 notes; +1 cent after the row
@@ -155,6 +159,25 @@
 130	2	29	-1	0	detuned, SNES inst 29, 61 notes, 106 cents sharp of the SNES pitch
 140	0	29	-13	-22	unlooped voice, real SNES recording confirms +1320 cents (corr 0.58); octave, SNES inst 29, 192 notes, 1334 cents sharp of the SNES pitch
 145	2	8	-12	-10	octave, SNES inst 8, 33 notes, 1216 cents sharp of the SNES pitch
+148	0	13	-12	-9	the opening's ticking, 1215 cents sharp of the SNES pitch
+148	0	20	3	-4	drum, 294 cents flat of the SNES pitch
+148	0	32	0	8	main instrument, 13 cents flat of the SNES pitch
+148	1	8	-12	-10	the falling tone from tick 960, an octave sharp (GBA 3200 Hz, SNES 1600 Hz)
+148	1	30	-5	10	drum, 484 cents sharp of the SNES pitch
+148	1	32	0	8	main instrument, 11 to 18 cents flat of the SNES pitch
+148	2	22	5	-3	drum, 495 cents flat (GBA 175 Hz, SNES 240 Hz)
+148	2	32	0	8	main instrument, 11 to 18 cents flat of the SNES pitch
+148	3	0	0	-22	bass, 35 cents sharp of the SNES pitch
+148	3	32	0	8	main instrument, 11 to 18 cents flat of the SNES pitch
+148	4	32	0	8	main instrument, 11 to 18 cents flat of the SNES pitch
+148	5	8	-12	-10	the falling tone from tick 960, an octave sharp (GBA 3200 Hz, SNES 1600 Hz)
+148	5	29	-1	-4	drum, 107 cents sharp of the SNES pitch
+148	5	32	0	8	main instrument, 11 to 18 cents flat of the SNES pitch
+148	6	8	-12	-10	the falling tone from tick 960, an octave sharp (GBA 3200 Hz, SNES 1600 Hz)
+148	6	17	-33	-13	the frog's croak, about 3320 cents sharp of the SNES pitch
+148	6	31	1	-4	drum, 94 cents flat of the SNES pitch
+148	6	32	2	8	main instrument, third chord voice from tick 192, 213 cents flat of the SNES pitch
+148	7	17	-33	-17	the frog's croak, about 3320 cents sharp of the SNES pitch
 149	1	30	-5	9	unlooped voice, real SNES recording confirms +480 cents (corr 0.83); semitones, SNES inst 30, 26 notes, 487 cents sharp of the SNES pitch
 149	2	29	-1	0	detuned, SNES inst 29, 21 notes, 106 cents sharp of the SNES pitch
 157	4	13	12	10	unlooped voice, real SNES recording confirms -1200 cents (corr 0.95); octave, SNES inst 13, 126 notes, 1202 cents flat of the SNES pitch, lands 14 cents sharp with its song
