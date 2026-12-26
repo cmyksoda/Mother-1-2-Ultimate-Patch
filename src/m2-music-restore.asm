@@ -12,4 +12,3 @@
 .org 0x810AE10 :: .byte 255,240,0,32 //song 57 voice 37 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 240, 0, 32]
 .org 0x810A788 :: dw 0x8D10000 //song 95 voice 7: SNES instrument 7, 288 samples, loop from 256, 17876 Hz
 .org 0x810A78C :: .byte 255,0,231,127 //song 95 voice 7 attack/decay/sustain/release [64, 0, 231, 127] -> [255, 0, 231, 127]
-.org 0x828DFFB :: .byte 0x51 //song 95 track 0 VOL 47 -> 81 at tick 5376

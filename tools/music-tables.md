@@ -1,0 +1,28 @@
+# The music tables
+
+MOTHER 2's songs were ported from the SNES to the GBA, and some came out off key, out of balance or without their slides and vibrato. These tables hold the fixes, one per row, measured against the SNES game or chosen by ear next to it.
+
+| To change | Table | Rows |
+|---|---|---|
+| the key or tuning of a voice, for all its notes in a track | `music-keys.tsv` | |
+| the key, tuning or velocity of some of a voice's notes | `music-notes.tsv` | `SHIFT`, `VELOCITY` |
+| what a track does while it plays: slides, vibrato, fades, a new value at some tick | `music-commands.tsv` | `SLIDE`, and the engine's commands by name |
+| how loud a track is, which side it plays on, or a song's reverb | `music-mix.tsv` | `scale`, `mirror`, `reverb` |
+| a song's tempo, or an instrument's envelope or wave | `music-restore.tsv` | `tempo`, `envelope`, `wave` |
+
+The first four are read by `make-music-tracks.py`, the last one by `make-music-restore.py`. Parts that the port left out altogether come from `make-music-channels.py`, which has no table.
+
+## Rules for all tables
+
+- Tabs separate the columns, and the last column says why the row is there. The top of each table lists its columns.
+- Songs, tracks and voices have the numbers the GBA game uses. A row for the songs `45,133` counts for both.
+- Ticks count from the start of the song. The first and the last tick of a row are both included.
+- A row that can't do what it says stops the tool with a message that names its line, and nothing is written.
+- To leave a fix out, delete its rows and run the tool again. Leave the song's other rows in: its `mirror` rows and its levels approved by ear are fixes of their own.
+
+## Running the tools
+
+Both start from the unpatched game, `bin/m12fresh.gba`, so they can run in any order. Their output in `src/` is part of the repository.
+
+    python3 tools/make-music-tracks.py
+    python3 tools/make-music-restore.py "Mother 2 (Japan).sfc"

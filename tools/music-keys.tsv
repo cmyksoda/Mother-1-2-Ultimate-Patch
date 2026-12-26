@@ -1,4 +1,4 @@
-# Key and tuning fixes per song track and voice, read by tools/make-music-keys.py.
+# Key and tuning of a voice, for all its notes in a track. Read by tools/make-music-tracks.py; tools/music-tables.md has the rules that all music tables share.
 # Columns: song, track, voice, semitones (KEYSH), tune (TUNE steps of 1/64 semitone), why.
 # why: kind of fix, the SNES instrument, the notes measured, how far off the SNES pitch the voice played before.
 # Measured on notes without an SNES slide or envelope; a sibling track takes the shift of a fixed track's voice.

@@ -1,0 +1,5 @@
+# Key, tuning or velocity of some of a voice's notes. Read by tools/make-music-tracks.py; tools/music-tables.md has the rules that all music tables share.
+# SHIFT: song, track, SHIFT, first tick, last tick, voice, semitones, tune (steps of 1/64 semitone), why.
+#   For a voice that plays in tune in one part of a track and off in another; music-keys.tsv shifts all of a voice's notes.
+# VELOCITY: song, track, VELOCITY, first tick, last tick, voice, old velocity, new velocity, why.
+# These rows change bytes in place, so notes that share a byte, as in a part that plays twice, have to change alike.

@@ -466,3 +466,9 @@ dw      target+1
 .org 0x80F336C :: dw 0x040000EA         //               and size, 0xEA words
 .org 0x80F3370 :: dw m2_sound_area_new  //               sound area
 .org 0x80F2758 :: dw m2_sound_ram_code+1 // SoundMain jumps into the IWRAM routine
+
+// The port kept the SNES's pan numbers, which run from right to left; the GBA engine reads them from left to right.
+// ChnVolSetAsm stores a channel's right volume at byte 2 and its left at byte 3; swapping the two stores moves PCM and
+// PSG voices, music and effects to their SNES sides.
+.org 0x80F2FC4 :: strb r0,[r4,#3]
+.org 0x80F2FD8 :: strb r0,[r4,#2]
