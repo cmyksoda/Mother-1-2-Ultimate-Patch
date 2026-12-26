@@ -10,5 +10,14 @@
 .org 0x8109250 :: .byte 255,247,0,127 //song 87 voice 30 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 247, 0, 127]
 .org 0x810AE1C :: .byte 255,247,0,127 //song 57 voice 38 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 247, 0, 127]
 .org 0x810AE10 :: .byte 255,240,0,32 //song 57 voice 37 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 240, 0, 32]
+.org 0x810B03C :: .byte 0,60,0,0,32,129,37,8 //song 136 voice 1 becomes a copy of voice 30
+.org 0x810B044 :: .byte 255,245,0,127 //song 136 voice 1 attack/decay/sustain/release [255, 0, 231, 127] -> [255, 245, 0, 127]
+.org 0x810B054 :: .byte 0,60,0,0,128,182,37,8 //song 136 voice 3 becomes a copy of voice 33
+.org 0x810B05C :: .byte 255,240,0,127 //song 136 voice 3 attack/decay/sustain/release [255, 0, 231, 127] -> [255, 240, 0, 127]
+.org 0x81078E8 :: .byte 255,247,0,127 //song 173 voice 32 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 247, 0, 127]
+.org 0x8107B14 :: .byte 0,60,0,0,164,211,22,8 //song 188 voice 79 becomes a copy of voice 32
+.org 0x8107B1C :: .byte 255,0,206,127 //song 188 voice 79 attack/decay/sustain/release [255, 0, 231, 127] -> [255, 0, 206, 127]
+.org 0x81094CC :: .byte 255,244,0,32 //song 170 voice 10 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 244, 0, 32]
+.org 0x81095C8 :: .byte 255,244,0,244 //song 170 voice 31 attack/decay/sustain/release [255, 0, 231, 242] -> [255, 244, 0, 244]
 .org 0x810A788 :: dw 0x8D10000 //song 95 voice 7: SNES instrument 7, 288 samples, loop from 256, 17876 Hz
 .org 0x810A78C :: .byte 255,0,231,127 //song 95 voice 7 attack/decay/sustain/release [64, 0, 231, 127] -> [255, 0, 231, 127]

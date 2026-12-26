@@ -1,6 +1,7 @@
 # Tempo, instrument envelopes and instrument waves. Read by tools/make-music-restore.py; tools/music-tables.md has the rules that all music tables share.
 # tempo: tempo, song, -, old byte, new byte, why.
 # envelope: envelope, song, voice, attack, decay, sustain, release, why.
+# copy: copy, song, voice, voice to copy, attack, decay, sustain, release, why. The voice's slot is overwritten with a copy that has its own envelope, so pick a slot that no song plays.
 # wave: wave, song, voice, SNES instrument, rate in Hz, attack, decay, sustain, release, why.
 # The voices are the ones the song plays (the VOICE numbers in its tracks); the tool finds their records through the song's voicegroup.
 # Decay is the per-frame multiplier /256 of the M4A envelope; the SNES envelope decays exponentially, so it is the time constant (decay 244 = 0.35 s).
@@ -12,4 +13,10 @@ envelope	87	33	255	242	0	32	Same SNES instrument 29 (230 notes; the port rang it
 envelope	87	30	255	247	0	127	SNES inst 30 decays with sustain rate 16 (0.51 s)
 envelope	57	38	255	247	0	127	SNES inst 27 decays with sustain rate 16 (0.51 s); the long notes held flat for 2.4 s
 envelope	57	37	255	240	0	32	SNES inst 30 of song 57 decays with sustain rate 18 (0.32 s, DSP rule 243), but its GBA wave is a longer pluck; of 48 paired notes the early curve wants 244-246, each note on its own 236, the long notes 230: 240 stays within 3 dB of the SNES up to 0.2 s
+copy	136	1	30	255	245	0	127	SNES inst 30 decays with sustain rate 17 (0.38 s); a copy, because song 49 plays voice 30 too and stays as it is
+copy	136	3	33	255	240	0	127	SNES inst 33 decays with sustain rate 19 (0.26 s); a copy, because song 48 plays voice 33 too and stays as it is
+envelope	173	32	255	247	0	127	SNES inst 32 decays with sustain rate 16 (0.51 s); song 25 plays the same voice and SNES instrument, and songs 27 and 188 play a copy that stays held (the copy row below)
+copy	188	79	32	255	0	206	127	voice 79 is voice 32 as it was, with its held notes: song 188 plays it because the SNES holds that song's notes, and song 27 keeps its old sound with it; music-commands.tsv has their VOICE rows
+envelope	170	10	255	244	0	32	SNES inst 10 decays with sustain rate 17 (0.38 s), as in song 96
+envelope	170	31	255	244	0	244	Same SNES instrument 10; the port keeps these notes shorter, so the fade goes on after the key-off
 wave	95	7	7	17876	255	0	231	127	The SNES brass organ (one 32-sample cycle) instead of a different 5,111-sample wave; the rate lands the port's note keys on the SNES pitch

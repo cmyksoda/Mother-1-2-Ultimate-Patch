@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Changes MOTHER 2's song tracks: keys, tuning, velocities, volumes, sides and added commands, all from the tables in tools/.
+"""Changes MOTHER 2's song tracks: their notes, volumes, sides and added commands, all from the tables in tools/.
 
 Reads music-keys.tsv, music-notes.tsv, music-commands.tsv and music-mix.tsv; tools/music-tables.md says what each is for.
 Writes src/m2-music-tracks.asm and src/data/m2-music-tracks.bin.
 
 Usage: make-music-tracks.py [GBA_ROM]; GBA_ROM defaults to bin/m12fresh.gba, the unpatched game.
 
-SHIFT, VELOCITY, scale and mirror rows change bytes in place. Key rows and commands make a track longer, so those tracks
-move to free ROM with all their changes.
+SHIFT, VELOCITY, LENGTH, scale and mirror rows change bytes in place. Key rows and commands make a track longer,
+so those tracks move to free ROM with all their changes.
 """
 import math
 import struct
@@ -84,6 +84,23 @@ class Velocity(Row):
     def __post_init__(self):
         super().__post_init__()
         assert 0 <= self.new <= 127, "a velocity goes from 0 to 127"
+        assert self.new != self.old, "the old and the new velocity are the same"
+
+    def subject(self):
+        return self.kind, self.voice, self.old
+
+
+@dataclass
+class Length(Row):
+    """Holds the notes of a voice that last `old` ticks for `new` ticks instead."""
+    voice: int
+    old: int
+    new: int
+
+    def __post_init__(self):
+        super().__post_init__()
+        assert self.old in CLOCKS[1:] and self.new in CLOCKS[1:], "the engine has no note of that length"
+        assert self.new != self.old, "the old and the new length are the same"
 
     def subject(self):
         return self.kind, self.voice, self.old
@@ -170,7 +187,7 @@ def read_tables(tracks):
 
     def note_row(label, song, track, kind, *numbers_and_why):
         *numbers, _why = numbers_and_why
-        row_type = {"SHIFT": Shift, "VELOCITY": Velocity}[kind]
+        row_type = {"SHIFT": Shift, "VELOCITY": Velocity, "LENGTH": Length}[kind]
         add(song, track, row_type(label, kind, *map(int, numbers)))
 
     def command_row(label, song, track, kind, *numbers_and_why):
@@ -257,12 +274,12 @@ def check_key_range(data, start, rows):
 # Changes in place
 
 def changes_in_place(rom, start, rows):
-    """{(offset, name): new value} of the bytes that the SHIFT, VELOCITY, scale and mirror rows change in one track.
+    """{(offset, name): new value} of the bytes that the SHIFT, VELOCITY, LENGTH, scale and mirror rows change in one track.
 
-    A byte can play many times: patterns play again, and a note leaves out the key and velocity it shares with the last one.
+    A byte can play many times: patterns play again, and a note leaves out what it shares with the last one.
     So each function here notes what every play of a byte wants, and they have to agree."""
     wanted = defaultdict(dict)  # (offset, name) -> {new value: where it plays}
-    want_notes(rom, start, of_kind(rows, "SHIFT", "VELOCITY"), wanted)
+    want_notes(rom, start, of_kind(rows, "SHIFT", "VELOCITY", "LENGTH"), wanted)
     want_volumes(rom, start, of_kind(rows, "scale"), of_kind(rows, "VOL"), wanted)
     want_pans(rom, start, of_kind(rows, "mirror"), wanted)
     for (offset, name), places in wanted.items():
@@ -276,7 +293,7 @@ def want_notes(rom, start, rows, wanted):
     loop, end = loop_ticks(rom, start)
     voice = 0
     # (offset, value) of what the next note plays with
-    sources = {"key": (None, 60), "velocity": (None, 127), "TUNE": (None, TUNE_CENTER)}
+    sources = {"key": (None, 60), "velocity": (None, 127), "length": (None, 0), "TUNE": (None, TUNE_CENTER)}
     unused = {row.label for row in rows}
     # a TUNE lasts until the next one, past the loop too, so the loop plays twice
     for tick, token in play(rom, start, two_passes(rom, start)):
@@ -295,30 +312,35 @@ def want_notes(rom, start, rows, wanted):
             sources["key"] = None, token.args[0]
         if token.cmd < TIE:
             continue
+        if not token.implicit:
+            sources["length"] = start + token.off, CLOCKS[token.cmd - TIE]
         sources.update(zip(("key", "velocity"), enumerate(token.args, args_at)))
         old = {name: value for name, (_, value) in sources.items()}
         new, applied = shifted_note(rows, tick, voice, old)
         unused -= {row.label for row in applied}
         place += " (%s)" % (applied[0].label if applied else "no row")
         for name, (offset, _) in sources.items():
-            assert 0 <= new[name] <= 127, "%s: the %s becomes %d" % (place, name, new[name])
-            assert offset or new[name] == old[name], "%s: the note has no %s byte of its own" % (place, name)
+            value = new[name]
+            assert 0 <= value <= 127, "%s: the %s becomes %d" % (place, name, value)
+            assert offset or value == old[name], "%s: the note has no %s byte of its own" % (place, name)
+            if name == "length":
+                name, value = "note command", TIE + CLOCKS.index(value)
             if offset:
-                wanted[offset, name].setdefault(new[name], place)
+                wanted[offset, name].setdefault(value, place)
     assert not unused, "%s: no note there to change" % min(unused, default="")
 
 
 def shifted_note(rows, tick, voice, note):
-    """What the rows make of a note {"key", "velocity", "TUNE": value}, and the rows that apply to it."""
+    """What the rows make of a note {"key", "velocity", "length", "TUNE": value}, and the rows that apply to it."""
     applied = [row for row in rows if row.voice == voice and row.covers(tick)
-               and (row.kind == "SHIFT" or row.old == note["velocity"])]
+               and (row.kind == "SHIFT" or row.old == note[row.kind.lower()])]
     note = dict(note)
     for row in applied:
         if row.kind == "SHIFT":
             note["key"] += row.semitones
             note["TUNE"] += row.steps
         else:
-            note["velocity"] = row.new
+            note[row.kind.lower()] = row.new
     return note, applied
 
 

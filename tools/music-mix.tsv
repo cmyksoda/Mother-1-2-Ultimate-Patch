@@ -8,12 +8,12 @@
 #   A mirror row turns the PAN commands of a track that was on its SNES side before the swap, so it stays there.
 # reverb: song, value (0 to 127), why.
 
-scale	136	0	2.0	0	999999	approved by ear against the SNES
-scale	136	1	2.4	0	999999	approved by ear against the SNES
-scale	136	2	-5.8	0	999999	approved by ear against the SNES
-scale	136	4	-6.5	0	999999	approved by ear against the SNES
-scale	136	5	-5.4	0	999999	approved by ear against the SNES
-scale	136	6	20.4	0	999999	silent in the released game; approved by ear against the SNES
+scale	136	0	-2.2	0	999999	the SNES balance, measured over one loop; VOL 49 -> 38
+scale	136	1	1.5	0	999999	the SNES balance, measured over one loop; VOL 27 -> 32
+scale	136	2	-6.3	0	999999	the SNES balance, measured over one loop; VOL 60 -> 29
+scale	136	4	-3.9	0	999999	the SNES balance, measured over one loop; VOL 44 -> 28
+scale	136	5	1.1	0	999999	the SNES balance, measured over one loop; VOL 22 -> 25
+scale	136	6	16.3	0	999999	the SNES balance, measured over one loop; VOL 2 -> 13
 scale	76	0	1.9	0	999999	approved by ear against the SNES
 scale	76	1	5.9	0	999999	approved by ear against the SNES; the boost stops at VOL 127, which is +5.2 dB
 scale	76	3	-3.9	0	999999	approved by ear against the SNES
@@ -38,8 +38,46 @@ scale	92	1	-5	0	479	the build-up bars were 5 dB louder against the aftermath tha
 scale	92	2	-5	0	479	the build-up bars were 5 dB louder against the aftermath than on the SNES
 scale	92	2	2.5	480	999999	the aftermath was 2.5 dB too quiet against the build-up
 scale	92	3	3	480	999999	the aftermath was 3 dB too quiet against the build-up
-scale	92	7	3	480	999999	the aftermath was 3 dB too quiet against the build-up
+# 92's track 7 stays at its released level: it plays only the late copies of track 1's snares, and 3 dB more makes them 2 dB too loud.
 scale	95	0	4.7	5376	5376	the brass organ sat 7 dB under the SNES with its wave already at full scale; this VOL, set just before it starts at tick 5436, brings its share of the mix from -4.7 to -0.9 dB; approved by ear; VOL 47 -> 81
+
+scale	45	1	2.5	0	999999	the rising melody's first voice was about 3.5 dB under its SNES level, measured without the SNES sample's DC offset; VOL 12 -> 16
+scale	45	2	0.8	0	999999	the rising melody was 1 to 2 dB under its SNES level, measured without the SNES sample's DC offset; VOL 20 -> 22
+scale	45	3	17.7	0	401	the second slide whistle was 21 dB under its SNES level; the SNES plays both whistles about equally loud; VOL 12 -> 92
+scale	45	3	1.8	402	1055	the rising melody was 1 to 2 dB under its SNES level, measured without the SNES sample's DC offset; VOL 82 -> 101
+scale	45	3	17.7	1056	1343	the second slide whistle was 21 dB under its SNES level; the SNES plays both whistles about equally loud; VOL 12 -> 92
+scale	45	5	7.0	0	999999	the quiet drone was 8 dB under its SNES level, which is as loud as the other drone's; VOL 16 -> 36
+scale	133	1	3.3	0	999999	the rising melody's first voice was about 3.5 dB under its SNES level, measured without the SNES sample's DC offset; VOL 11 -> 16
+scale	133	2	1.3	0	999999	the rising melody was 1 to 2 dB under its SNES level, measured without the SNES sample's DC offset; VOL 19 -> 22
+scale	133	3	18.2	0	401	the second slide whistle was 21 dB under its SNES level; the SNES plays both whistles about equally loud; VOL 11 -> 89
+scale	133	3	2.2	402	1055	the rising melody was 1 to 2 dB under its SNES level, measured without the SNES sample's DC offset; VOL 78 -> 100
+scale	133	3	18.2	1056	1343	the second slide whistle was 21 dB under its SNES level; the SNES plays both whistles about equally loud; VOL 11 -> 89
+scale	133	5	7.6	0	999999	the quiet drone was 8 dB under its SNES level, which is as loud as the other drone's; VOL 15 -> 36
+
+scale	78	5	-2.9	0	999999	the organ was 1.4 to 3.8 dB too loud against the SNES balance and covered the horns; VOL 80 -> 57
+scale	78	6	2.5	0	999999	second horn, chosen by ear next to the SNES, a little above the measured balance; VOL 60 -> 80
+scale	78	7	6.0	0	2303	main horn, chosen by ear next to the SNES, a little above the measured balance; VOL 40 -> 80
+scale	78	7	4.1	2304	999999	main horn, chosen by ear next to the SNES, a little above the measured balance; VOL 50 -> 80
+
+scale	173	0	5.8	0	382	intro: SNES track 60.5 dB, whole mix 70.4 dB
+scale	173	0	1.1	383	999999	loop: SNES track 63.1 dB, whole mix 65.2 dB
+scale	173	1	4.7	0	382	intro: SNES track 64.6 dB, whole mix 70.4 dB
+scale	173	2	0.9	0	382	intro: SNES track 49.7 dB, whole mix 70.4 dB
+scale	173	2	4.2	383	999999	loop: the SNES balance of the fading notes; VOL 70 -> 114
+scale	173	3	-1.0	0	382	intro: SNES track 51.2 dB, whole mix 70.4 dB
+scale	173	3	3.4	383	999999	loop: the SNES balance of the fading notes; VOL 85 -> 126
+scale	173	4	6.4	0	382	intro: SNES track 61.8 dB, whole mix 70.4 dB
+scale	173	4	0.5	383	999999	loop: the SNES balance of the fading notes; VOL 85 -> 90
+scale	173	5	6.5	0	382	intro: SNES track 61.7 dB, whole mix 70.4 dB
+scale	173	5	1.9	383	999999	loop: SNES track 45.8 dB, whole mix 65.2 dB
+scale	173	6	7.4	0	382	intro: SNES track 62.6 dB, whole mix 70.4 dB
+scale	173	6	-2.3	383	999999	loop: the SNES balance of the fading notes; VOL 90 -> 69
+
+scale	170	1	-1.5	0	999999	the drum's level at its new key; VOL 58 -> 49
+scale	170	3	2.5	192	999999	its notes fade now, so their starts come up to the SNES level; VOL 18 -> 24
+scale	170	6	-10.4	0	999999	the bell was 15 dB over its SNES level; VOL 54 -> 16
+scale	170	7	-7.2	0	999999	the bell's echo was 12 dB over its SNES level; VOL 37 -> 16
+reverb	170	60	chosen by ear next to the SNES; the SNES song plays with a strong echo: volume 126 of 128, feedback 60, every 48 ms
 
 mirror	6	1	13 of 13 clearly panned notes on the SNES side
 mirror	18	0	251 of 402 clearly panned ticks on the SNES side
@@ -64,6 +102,7 @@ mirror	72	5	32 of 34 clearly panned notes on the SNES side
 mirror	74,191	3	180 of 180 clearly panned ticks on the SNES side
 mirror	90	2	945 of 1,233 clearly panned ticks on the SNES side
 mirror	91	2	21 of 22 clearly panned notes on the SNES side
+mirror	92	3	from the beat on (tick 675), 820 of 1,330 clearly panned ticks on the SNES side; PAN rows in music-commands.tsv set the part before it
 mirror	96	5	487 of 566 clearly panned ticks on the SNES side
 mirror	98	7	4 of 5 clearly panned notes on the SNES side
 mirror	102	6	4 of 5 clearly panned notes on the SNES side

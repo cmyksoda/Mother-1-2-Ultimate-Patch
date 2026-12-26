@@ -1,5 +1,29 @@
-# Key, tuning or velocity of some of a voice's notes. Read by tools/make-music-tracks.py; tools/music-tables.md has the rules that all music tables share.
+# Key, tuning, velocity or length of some of a voice's notes. Read by tools/make-music-tracks.py; tools/music-tables.md has the rules that all music tables share.
 # SHIFT: song, track, SHIFT, first tick, last tick, voice, semitones, tune (steps of 1/64 semitone), why.
 #   For a voice that plays in tune in one part of a track and off in another; music-keys.tsv shifts all of a voice's notes.
 # VELOCITY: song, track, VELOCITY, first tick, last tick, voice, old velocity, new velocity, why.
+# LENGTH: song, track, LENGTH, first tick, last tick, voice, old length in ticks, new length, why.
 # These rows change bytes in place, so notes that share a byte, as in a part that plays twice, have to change alike.
+
+78	1	SHIFT	0	3552	30	-5	0	snare, 487 cents sharp of the SNES pitch
+78	6	SHIFT	0	96	2	12	0	the top line of the opening hits plays an octave flat (GBA 438 Hz, SNES 883 Hz); the voice's other notes are in tune
+78	6	SHIFT	2016	2280	2	12	0	five more notes of that line with the same octave missing
+
+92	0	SHIFT	483	669	30	4	0	the snare roll, 414 cents flat of the SNES pitch
+92	1	SHIFT	96	456	29	-1	0	the build-up's drums, 107 cents sharp of the SNES pitch
+92	1	SHIFT	675	2059	29	4	0	the kick, 393 cents flat of the SNES pitch from here on
+
+136	2	LENGTH	192	917	5	7	4	the SNES holds the bass's short notes for 4 of their 24 ticks
+
+170	6	SHIFT	0	95	29	1	0	the bell, 93 cents flat of the SNES pitch here
+170	6	SHIFT	96	959	29	13	0	the bell, 1293 cents flat from here on, which made it clang; song 59 has the same row for it
+170	7	SHIFT	0	98	29	1	0	the bell's echo, like track 6
+170	7	SHIFT	99	959	29	13	0	the bell's echo, like track 6
+
+173	1	VELOCITY	420	564	32	48	62	loop: the SNES balance of the fading notes; the track's VOL is at 127 already
+173	4	LENGTH	102	150	9	44	48	the SNES joins the opening's chords; the port left a hole of 70 ms in front of each
+173	4	LENGTH	198	198	9	32	36	same, a shorter chord
+173	5	LENGTH	104	152	9	44	48	same, second chord voice
+173	5	LENGTH	200	200	9	32	36	same, a shorter chord
+173	6	LENGTH	106	154	9	44	48	same, third chord voice
+173	6	LENGTH	202	202	9	32	36	same, a shorter chord

@@ -9,14 +9,283 @@
 # An SNES vibrato (delay, rate, extent) becomes LFODL delay (at least 1, so each note starts the wave afresh), LFOS rate and MOD extent / 16.
 # "SNES note 67 overflows": a slide went over the 14 bits of the SNES's pitch register, so the note falls to zero and climbs again.
 #   BEND rows play that, with KEYSH rows that lower the key while the bend goes further down than BENDR can.
+
+27	1	VOICE	384	384	79	79	voice 32 fades now (music-restore.tsv, song 173); this song keeps its sound by playing voice 79, which is voice 32 as it was
+27	2	VOICE	377	377	79	79	same
+27	3	VOICE	362	362	79	79	same
+27	4	VOICE	378	378	79	79	same
+27	6	VOICE	382	382	79	79	same
+
+45,133	1	BENDR	455	1343	2	2	room for the slides, fine steps elsewhere
+45,133	1	SLIDE	455	599	-1	0	0	2	SNES pitch envelope
+45,133	1	SLIDE	647	647	0	-1	23	96	SNES pitch envelope
+45,133	1	LFODL	455	1343	1	1	SNES vibrato (1, 27, 140)
+45,133	1	LFOS	455	1343	27	27	SNES vibrato (1, 27, 140)
+45,133	1	MOD	455	1343	9	9	SNES vibrato (1, 27, 140)
+45,133	2	BENDR	421	1343	2	2	room for the slides, fine steps elsewhere
+45,133	2	SLIDE	421	565	-1	0	0	2	SNES pitch envelope
+45,133	2	SLIDE	613	613	0	-1	23	96	SNES pitch envelope
+45,133	2	LFODL	421	1343	20	20	SNES vibrato (20, 31, 180)
+45,133	2	LFOS	421	1343	31	31	SNES vibrato (20, 31, 180)
+45,133	2	MOD	421	1343	11	11	SNES vibrato (20, 31, 180)
+45,133	3	KEYSH	115	115	0	0	back to this voice's key
+45,133	3	KEYSH	193	193	-32	-32	room under the overflow
+45,133	3	KEYSH	199	199	0	0	back to this voice's key
+45,133	3	KEYSH	255	255	-32	-32	room under the overflow
+45,133	3	KEYSH	264	264	0	0	back to this voice's key
+45,133	3	KEYSH	283	306	12	12	this one whistle note is keyed an octave low; the next voice brings its own key
+45,133	3	KEYSH	403	403	-8	-8	back to this voice's key
+45,133	3	KEYSH	1075	1075	0	0	back to this voice's key
+45,133	3	KEYSH	1153	1153	-32	-32	room under the overflow
+45,133	3	KEYSH	1159	1159	0	0	back to this voice's key
+45,133	3	KEYSH	1215	1215	-32	-32	room under the overflow
+45,133	3	KEYSH	1224	1224	0	0	back to this voice's key
+45,133	3	BENDR	115	594	16	16	room for the slides, fine steps elsewhere
+45,133	3	BENDR	595	1074	2	2	room for the slides, fine steps elsewhere
+45,133	3	BENDR	1075	1343	16	16	room for the slides, fine steps elsewhere
+45,133	3	SLIDE	115	115	0	-12	0	36	SNES pitch envelope
+45,133	3	SLIDE	151	151	0	3	0	12	SNES pitch envelope
+45,133	3	SLIDE	199	211	0	5	0	36	SNES pitch envelope
+45,133	3	SLIDE	283	283	0	-9	0	24	SNES pitch envelope
+45,133	3	SLIDE	403	547	-2	0	0	2	SNES pitch envelope
+45,133	3	SLIDE	595	595	0	-1	23	96	SNES pitch envelope
+45,133	3	SLIDE	1075	1075	0	-12	0	36	SNES pitch envelope
+45,133	3	SLIDE	1111	1111	0	3	0	12	SNES pitch envelope
+45,133	3	SLIDE	1159	1171	0	5	0	36	SNES pitch envelope
+45,133	3	SLIDE	1243	1243	0	-9	0	24	SNES pitch envelope
+45,133	3	BEND	163	192	64	80	SNES note 67 overflows
+45,133	3	BEND	193	198	0	0	SNES note 67 overflows
+45,133	3	BEND	247	254	66	80	SNES note 67 overflows
+45,133	3	BEND	255	256	0	2	SNES note 67 overflows
+45,133	3	BEND	257	258	35	58	SNES note 67 overflows
+45,133	3	BEND	259	262	76	113	SNES note 67 overflows
+45,133	3	BEND	263	263	122	122	SNES note 67 overflows
+45,133	3	BEND	264	270	3	43	SNES note 67 overflows
+45,133	3	BEND	271	282	43	43	SNES note 67 overflows
+45,133	3	BEND	1123	1152	64	80	SNES note 67 overflows
+45,133	3	BEND	1153	1158	0	0	SNES note 67 overflows
+45,133	3	BEND	1207	1214	66	80	SNES note 67 overflows
+45,133	3	BEND	1215	1216	0	2	SNES note 67 overflows
+45,133	3	BEND	1217	1218	35	58	SNES note 67 overflows
+45,133	3	BEND	1219	1222	76	113	SNES note 67 overflows
+45,133	3	BEND	1223	1223	122	122	SNES note 67 overflows
+45,133	3	BEND	1224	1230	3	43	SNES note 67 overflows
+45,133	3	BEND	1231	1242	43	43	SNES note 67 overflows
+45,133	3	LFODL	115	1343	3	3	SNES vibrato (3, 29, 90) from tick 403 on
+45,133	3	LFOS	115	1343	29	29	SNES vibrato (3, 29, 90) from tick 403 on
+45,133	3	MOD	115	402	0	0	no vibrato here on the SNES
+45,133	3	MOD	403	1074	6	6	SNES vibrato (3, 29, 90)
+45,133	3	MOD	1075	1343	0	0	no vibrato here on the SNES
+45,133	4	KEYSH	97	97	0	0	back to this voice's key
+45,133	4	KEYSH	175	175	-32	-32	room under the overflow
+45,133	4	KEYSH	181	181	0	0	back to this voice's key
+45,133	4	KEYSH	237	237	-32	-32	room under the overflow
+45,133	4	KEYSH	246	246	0	0	back to this voice's key
+45,133	4	KEYSH	511	511	-32	-32	room under the overflow
+45,133	4	KEYSH	517	517	0	0	back to this voice's key
+45,133	4	KEYSH	573	573	-32	-32	room under the overflow
+45,133	4	KEYSH	582	582	0	0	back to this voice's key
+45,133	4	KEYSH	1135	1135	-32	-32	room under the overflow
+45,133	4	KEYSH	1141	1141	0	0	back to this voice's key
+45,133	4	KEYSH	1197	1197	-32	-32	room under the overflow
+45,133	4	KEYSH	1206	1206	0	0	back to this voice's key
+45,133	4	BENDR	97	1343	16	16	room for the slides, fine steps elsewhere
+45,133	4	SLIDE	97	97	0	-12	0	36	SNES pitch envelope
+45,133	4	SLIDE	133	133	0	3	0	12	SNES pitch envelope
+45,133	4	SLIDE	181	193	0	5	0	36	SNES pitch envelope
+45,133	4	SLIDE	265	265	0	-9	0	24	SNES pitch envelope
+45,133	4	SLIDE	433	433	0	-12	0	36	SNES pitch envelope
+45,133	4	SLIDE	469	469	0	3	0	12	SNES pitch envelope
+45,133	4	SLIDE	517	529	0	5	0	36	SNES pitch envelope
+45,133	4	SLIDE	601	601	0	-9	0	24	SNES pitch envelope
+45,133	4	SLIDE	1057	1057	0	-12	0	36	SNES pitch envelope
+45,133	4	SLIDE	1093	1093	0	3	0	12	SNES pitch envelope
+45,133	4	SLIDE	1141	1153	0	5	0	36	SNES pitch envelope
+45,133	4	SLIDE	1225	1225	0	-9	0	24	SNES pitch envelope
+45,133	4	BEND	145	174	64	80	SNES note 67 overflows
+45,133	4	BEND	175	180	0	0	SNES note 67 overflows
+45,133	4	BEND	229	236	66	80	SNES note 67 overflows
+45,133	4	BEND	237	238	0	2	SNES note 67 overflows
+45,133	4	BEND	239	240	35	58	SNES note 67 overflows
+45,133	4	BEND	241	244	76	113	SNES note 67 overflows
+45,133	4	BEND	245	245	122	122	SNES note 67 overflows
+45,133	4	BEND	246	252	3	43	SNES note 67 overflows
+45,133	4	BEND	253	264	43	43	SNES note 67 overflows
+45,133	4	BEND	481	510	64	80	SNES note 67 overflows
+45,133	4	BEND	511	516	0	0	SNES note 67 overflows
+45,133	4	BEND	565	572	66	80	SNES note 67 overflows
+45,133	4	BEND	573	574	0	2	SNES note 67 overflows
+45,133	4	BEND	575	576	35	58	SNES note 67 overflows
+45,133	4	BEND	577	580	76	113	SNES note 67 overflows
+45,133	4	BEND	581	581	122	122	SNES note 67 overflows
+45,133	4	BEND	582	588	3	43	SNES note 67 overflows
+45,133	4	BEND	589	600	43	43	SNES note 67 overflows
+45,133	4	BEND	1105	1134	64	80	SNES note 67 overflows
+45,133	4	BEND	1135	1140	0	0	SNES note 67 overflows
+45,133	4	BEND	1189	1196	66	80	SNES note 67 overflows
+45,133	4	BEND	1197	1198	0	2	SNES note 67 overflows
+45,133	4	BEND	1199	1200	35	58	SNES note 67 overflows
+45,133	4	BEND	1201	1204	76	113	SNES note 67 overflows
+45,133	4	BEND	1205	1205	122	122	SNES note 67 overflows
+45,133	4	BEND	1206	1212	3	43	SNES note 67 overflows
+45,133	4	BEND	1213	1224	43	43	SNES note 67 overflows
+
+92	0	VOL	0	0	0	0	the port played the build-up's snares here; track 1 has them now, as on the SNES
 92	0	VOL	483	579	20	10	the port's velocities already rise 28 to 56 here; the SNES roll stays at volume 50, 24 dB under the beat that ends it
 92	0	VOL	579	651	10	84	SNES volume fade 50 to 170 on channel 0
 92	1	KEYSH	0	0	-12	-12	the first bass note is an octave up in the port
 92	1	KEYSH	96	96	0	0	back to the track's own key
+92	1	VOICE	120	120	30	30	snare: the SNES has a snare on 49 of this track's drum hits, where the port wrote the kick
+92	1	KEYSH	120	120	-4	-4	the snare's key; the kick's rows are in music-notes.tsv
+92	1	VOICE	144	144	29	29	kick
+92	1	KEYSH	144	144	0	0	same
+92	1	VOICE	168	168	30	30	snare
+92	1	KEYSH	168	168	-4	-4	same
+92	1	VOICE	192	192	29	29	kick
+92	1	KEYSH	192	192	0	0	same
+92	1	VOICE	216	216	30	30	snare
+92	1	KEYSH	216	216	-4	-4	same
+92	1	VOICE	236	236	29	29	kick
+92	1	KEYSH	236	236	0	0	same
+92	1	VOICE	264	264	30	30	snare
+92	1	KEYSH	264	264	-4	-4	same
+92	1	VOICE	288	288	29	29	kick
+92	1	KEYSH	288	288	0	0	same
+92	1	VOICE	312	312	30	30	snare
+92	1	KEYSH	312	312	-4	-4	same
+92	1	VOICE	336	336	29	29	kick
+92	1	KEYSH	336	336	0	0	same
+92	1	VOICE	360	360	30	30	snare
+92	1	KEYSH	360	360	-4	-4	same
+92	1	VOICE	384	384	29	29	kick
+92	1	KEYSH	384	384	0	0	same
+92	1	VOICE	408	408	30	30	snare
+92	1	KEYSH	408	408	-4	-4	same
+92	1	VOICE	428	428	29	29	kick
+92	1	KEYSH	428	428	0	0	same
+92	1	VOICE	456	456	30	30	snare
+92	1	KEYSH	456	456	-4	-4	same
+92	1	KEYSH	480	480	0	0	back for the sweeping voice
 92	1	VOL	480	483	8	8	sweeping voice, SNES channel 1 starts at volume 40
 92	1	VOL	483	665	8	22	SNES volume fade 40 to 60, and 2 dB for what the GBA voice loses as it rises
 92	1	BENDR	480	480	32	32	room for the sweep
 92	1	SLIDE	483	483	-18	18	0	182	SNES F1 (0, 182, 36): note 19 is GBA key 27, the port wrote 45 and rose 12
+92	1	VOICE	675	675	29	29	kick
+92	1	KEYSH	675	675	0	0	same
+92	1	VOICE	699	699	30	30	snare
+92	1	KEYSH	699	699	-4	-4	same
+92	1	VOICE	723	723	29	29	kick
+92	1	KEYSH	723	723	0	0	same
+92	1	VOICE	747	747	30	30	snare
+92	1	KEYSH	747	747	-4	-4	same
+92	1	VOICE	771	771	29	29	kick
+92	1	KEYSH	771	771	0	0	same
+92	1	VOICE	795	795	30	30	snare
+92	1	KEYSH	795	795	-4	-4	same
+92	1	VOICE	815	815	29	29	kick
+92	1	KEYSH	815	815	0	0	same
+92	1	VOICE	843	843	30	30	snare
+92	1	KEYSH	843	843	-4	-4	same
+92	1	VOICE	867	867	29	29	kick
+92	1	KEYSH	867	867	0	0	same
+92	1	VOICE	891	891	30	30	snare
+92	1	KEYSH	891	891	-4	-4	same
+92	1	VOICE	915	915	29	29	kick
+92	1	KEYSH	915	915	0	0	same
+92	1	VOICE	939	939	30	30	snare
+92	1	KEYSH	939	939	-4	-4	same
+92	1	VOICE	963	963	29	29	kick
+92	1	KEYSH	963	963	0	0	same
+92	1	VOICE	987	987	30	30	snare
+92	1	KEYSH	987	987	-4	-4	same
+92	1	VOICE	1011	1011	29	29	kick
+92	1	KEYSH	1011	1011	0	0	same
+92	1	VOICE	1035	1035	30	30	snare
+92	1	KEYSH	1035	1035	-4	-4	same
+92	1	VOICE	1059	1059	29	29	kick
+92	1	KEYSH	1059	1059	0	0	same
+92	1	VOICE	1083	1083	30	30	snare
+92	1	KEYSH	1083	1083	-4	-4	same
+92	1	VOICE	1107	1107	29	29	kick
+92	1	KEYSH	1107	1107	0	0	same
+92	1	VOICE	1131	1131	30	30	snare
+92	1	KEYSH	1131	1131	-4	-4	same
+92	1	VOICE	1155	1155	29	29	kick
+92	1	KEYSH	1155	1155	0	0	same
+92	1	VOICE	1179	1179	30	30	snare
+92	1	KEYSH	1179	1179	-4	-4	same
+92	1	VOICE	1199	1199	29	29	kick
+92	1	KEYSH	1199	1199	0	0	same
+92	1	VOICE	1227	1227	30	30	snare
+92	1	KEYSH	1227	1227	-4	-4	same
+92	1	VOICE	1251	1251	29	29	kick
+92	1	KEYSH	1251	1251	0	0	same
+92	1	VOICE	1275	1275	30	30	snare
+92	1	KEYSH	1275	1275	-4	-4	same
+92	1	VOICE	1299	1299	29	29	kick
+92	1	KEYSH	1299	1299	0	0	same
+92	1	VOICE	1323	1323	30	30	snare
+92	1	KEYSH	1323	1323	-4	-4	same
+92	1	VOICE	1347	1347	29	29	kick
+92	1	KEYSH	1347	1347	0	0	same
+92	1	VOICE	1371	1371	30	30	snare
+92	1	KEYSH	1371	1371	-4	-4	same
+92	1	VOICE	1395	1395	29	29	kick
+92	1	KEYSH	1395	1395	0	0	same
+92	1	VOICE	1419	1419	30	30	snare
+92	1	KEYSH	1419	1419	-4	-4	same
+92	1	VOICE	1443	1443	29	29	kick
+92	1	KEYSH	1443	1443	0	0	same
+92	1	VOICE	1467	1467	30	30	snare
+92	1	KEYSH	1467	1467	-4	-4	same
+92	1	VOICE	1491	1491	29	29	kick
+92	1	KEYSH	1491	1491	0	0	same
+92	1	VOICE	1515	1515	30	30	snare
+92	1	KEYSH	1515	1515	-4	-4	same
+92	1	VOICE	1539	1539	29	29	kick
+92	1	KEYSH	1539	1539	0	0	same
+92	1	VOICE	1563	1563	30	30	snare
+92	1	KEYSH	1563	1563	-4	-4	same
+92	1	VOICE	1583	1583	29	29	kick
+92	1	KEYSH	1583	1583	0	0	same
+92	1	VOICE	1611	1611	30	30	snare
+92	1	KEYSH	1611	1611	-4	-4	same
+92	1	VOICE	1635	1635	29	29	kick
+92	1	KEYSH	1635	1635	0	0	same
+92	1	VOICE	1659	1659	30	30	snare
+92	1	KEYSH	1659	1659	-4	-4	same
+92	1	VOICE	1679	1679	29	29	kick
+92	1	KEYSH	1679	1679	0	0	same
+92	1	VOICE	1707	1707	30	30	snare
+92	1	KEYSH	1707	1707	-4	-4	same
+92	1	VOICE	1719	1719	29	29	kick
+92	1	KEYSH	1719	1719	0	0	same
+92	1	VOICE	1755	1755	30	30	snare
+92	1	KEYSH	1755	1755	-4	-4	same
+92	1	VOICE	1779	1779	29	29	kick
+92	1	KEYSH	1779	1779	0	0	same
+92	1	VOICE	1803	1803	30	30	snare
+92	1	KEYSH	1803	1803	-4	-4	same
+92	1	VOICE	1827	1827	29	29	kick
+92	1	KEYSH	1827	1827	0	0	same
+92	1	VOICE	1851	1851	30	30	snare
+92	1	KEYSH	1851	1851	-4	-4	same
+92	1	VOICE	1875	1875	29	29	kick
+92	1	KEYSH	1875	1875	0	0	same
+92	1	VOICE	1899	1899	30	30	snare
+92	1	KEYSH	1899	1899	-4	-4	same
+92	1	VOICE	1923	1923	29	29	kick
+92	1	KEYSH	1923	1923	0	0	same
+92	1	VOICE	1947	1947	30	30	snare
+92	1	KEYSH	1947	1947	-4	-4	same
+92	1	VOICE	1971	1971	29	29	kick
+92	1	KEYSH	1971	1971	0	0	same
+92	1	VOICE	2007	2007	30	30	snare
+92	1	KEYSH	2007	2007	-4	-4	same
+92	1	VOICE	2031	2031	29	29	kick
+92	1	KEYSH	2031	2031	0	0	same
+92	1	VOICE	2055	2055	30	30	snare
+92	1	KEYSH	2055	2055	-4	-4	same
 92	2	KEYSH	0	0	-12	-12	the low chord note and the bass are an octave up in the port
 92	2	KEYSH	675	675	0	0	back to the track's own key at the next note, after the last chord note has faded
 92	2	TUNE	0	95	72	72	voice 32 is 13 cents flat
@@ -30,6 +299,11 @@
 92	3	TUNE	675	675	49	49	back to the track's own tuning
 92	3	VOL	480	579	13	13	SNES channel 3 at volume 80 in the quiet break
 92	3	VOL	579	651	13	66	SNES volume fade 80 to 180
+92	3	PAN	0	0	95	95	the SNES's pans up to the beat, which the track's mirror row in music-mix.tsv would turn around
+92	3	PAN	96	96	57	57	same
+92	3	PAN	385	385	57	57	same; the port goes back to the left 98 ticks early
+92	3	PAN	483	483	95	95	same
+92	3	PAN	627	671	95	24	the SNES sweeps from left to right before the beat, the port doesn't
 92	4	VOL	480	579	15	15	SNES channel 4 at volume 80 in the quiet break
 92	4	VOL	579	651	15	68	SNES volume fade 80 to 170
 92	4	VOL	675	675	30	30	back to the track's own volume
@@ -87,6 +361,124 @@
 92	7	BEND	472	472	122	122	SNES note 67 overflows
 92	7	BEND	473	479	3	43	SNES note 67 overflows
 92	7	BEND	480	488	43	43	SNES note 67 overflows
+
+136	0	VOICE	0	0	1	1	the copy of voice 30 that fades, from music-restore.tsv
+136	3	LFODL	0	0	0	0	the wobble never waits
+136	3	LFOS	0	0	76	76	SNES vibrato rate 180 of 256 per tick, mirrored: stepped once per tick, 76 also sounds at the SNES's 27.5 Hz
+136	3	MOD	0	0	7	7	side tones as strong as on the SNES
+136	4	VOICE	0	0	3	3	the copy of voice 33 that fades, from music-restore.tsv
+136	4	VOICE	192	192	3	3	the port sets its voice again here
+136	4	VOICE	386	386	3	3	the port sets its voice again here
+136	4	VOICE	772	772	3	3	the port sets its voice again here
+136	5	KEYSH	0	0	-12	-12	back to this voice's key
+136	5	KEYSH	78	78	-44	-44	room under the overflow
+136	5	KEYSH	84	84	-12	-12	back to this voice's key
+136	5	KEYSH	140	140	-44	-44	room under the overflow
+136	5	KEYSH	149	149	-12	-12	back to this voice's key
+136	5	KEYSH	288	288	-12	-12	back to this voice's key
+136	5	KEYSH	366	366	-44	-44	room under the overflow
+136	5	KEYSH	372	372	-12	-12	back to this voice's key
+136	5	KEYSH	428	428	-44	-44	room under the overflow
+136	5	KEYSH	437	437	-12	-12	back to this voice's key
+136	5	KEYSH	750	750	-44	-44	room under the overflow
+136	5	KEYSH	756	756	-12	-12	back to this voice's key
+136	5	KEYSH	812	812	-44	-44	room under the overflow
+136	5	KEYSH	821	821	-12	-12	back to this voice's key
+136	5	BENDR	0	959	16	16	room for the slides, fine steps elsewhere
+136	5	SLIDE	0	0	0	-12	0	36	SNES pitch envelope
+136	5	SLIDE	36	36	0	3	0	12	SNES pitch envelope
+136	5	SLIDE	84	96	0	5	0	36	SNES pitch envelope
+136	5	SLIDE	168	168	0	-9	0	24	SNES pitch envelope
+136	5	SLIDE	288	288	0	-12	0	36	SNES pitch envelope
+136	5	SLIDE	324	324	0	3	0	12	SNES pitch envelope
+136	5	SLIDE	372	384	0	5	0	36	SNES pitch envelope
+136	5	SLIDE	456	456	0	-9	0	24	SNES pitch envelope
+136	5	SLIDE	672	672	0	-12	0	36	SNES pitch envelope
+136	5	SLIDE	708	708	0	3	0	12	SNES pitch envelope
+136	5	SLIDE	756	768	0	5	0	36	SNES pitch envelope
+136	5	SLIDE	840	840	0	-9	0	24	SNES pitch envelope
+136	5	BEND	48	77	64	80	SNES note 67 overflows
+136	5	BEND	78	83	0	0	SNES note 67 overflows
+136	5	BEND	132	139	66	80	SNES note 67 overflows
+136	5	BEND	140	141	0	2	SNES note 67 overflows
+136	5	BEND	142	143	35	58	SNES note 67 overflows
+136	5	BEND	144	147	76	113	SNES note 67 overflows
+136	5	BEND	148	148	122	122	SNES note 67 overflows
+136	5	BEND	149	155	3	43	SNES note 67 overflows
+136	5	BEND	156	167	43	43	SNES note 67 overflows
+136	5	BEND	336	365	64	80	SNES note 67 overflows
+136	5	BEND	366	371	0	0	SNES note 67 overflows
+136	5	BEND	420	427	66	80	SNES note 67 overflows
+136	5	BEND	428	429	0	2	SNES note 67 overflows
+136	5	BEND	430	431	35	58	SNES note 67 overflows
+136	5	BEND	432	435	76	113	SNES note 67 overflows
+136	5	BEND	436	436	122	122	SNES note 67 overflows
+136	5	BEND	437	443	3	43	SNES note 67 overflows
+136	5	BEND	444	455	43	43	SNES note 67 overflows
+136	5	BEND	720	749	64	80	SNES note 67 overflows
+136	5	BEND	750	755	0	0	SNES note 67 overflows
+136	5	BEND	804	811	66	80	SNES note 67 overflows
+136	5	BEND	812	813	0	2	SNES note 67 overflows
+136	5	BEND	814	815	35	58	SNES note 67 overflows
+136	5	BEND	816	819	76	113	SNES note 67 overflows
+136	5	BEND	820	820	122	122	SNES note 67 overflows
+136	5	BEND	821	827	3	43	SNES note 67 overflows
+136	5	BEND	828	839	43	43	SNES note 67 overflows
+136	6	KEYSH	4	4	-12	-12	back to this voice's key
+136	6	KEYSH	82	82	-44	-44	room under the overflow
+136	6	KEYSH	88	88	-12	-12	back to this voice's key
+136	6	KEYSH	144	144	-44	-44	room under the overflow
+136	6	KEYSH	153	153	-12	-12	back to this voice's key
+136	6	KEYSH	296	296	-12	-12	back to this voice's key
+136	6	KEYSH	374	374	-44	-44	room under the overflow
+136	6	KEYSH	380	380	-12	-12	back to this voice's key
+136	6	KEYSH	436	436	-44	-44	room under the overflow
+136	6	KEYSH	445	445	-12	-12	back to this voice's key
+136	6	KEYSH	758	758	-44	-44	room under the overflow
+136	6	KEYSH	764	764	-12	-12	back to this voice's key
+136	6	KEYSH	820	820	-44	-44	room under the overflow
+136	6	KEYSH	829	829	-12	-12	back to this voice's key
+136	6	BENDR	4	959	16	16	room for the slides, fine steps elsewhere
+136	6	SLIDE	4	4	0	-12	0	36	SNES pitch envelope
+136	6	SLIDE	40	40	0	3	0	12	SNES pitch envelope
+136	6	SLIDE	88	100	0	5	0	36	SNES pitch envelope
+136	6	SLIDE	172	172	0	-9	0	24	SNES pitch envelope
+136	6	SLIDE	296	296	0	-12	0	36	SNES pitch envelope
+136	6	SLIDE	332	332	0	3	0	12	SNES pitch envelope
+136	6	SLIDE	380	392	0	5	0	36	SNES pitch envelope
+136	6	SLIDE	464	464	0	-9	0	24	SNES pitch envelope
+136	6	SLIDE	680	680	0	-12	0	36	SNES pitch envelope
+136	6	SLIDE	716	716	0	3	0	12	SNES pitch envelope
+136	6	SLIDE	764	776	0	5	0	36	SNES pitch envelope
+136	6	SLIDE	848	848	0	-9	0	24	SNES pitch envelope
+136	6	BEND	52	81	64	80	SNES note 67 overflows
+136	6	BEND	82	87	0	0	SNES note 67 overflows
+136	6	BEND	136	143	66	80	SNES note 67 overflows
+136	6	BEND	144	145	0	2	SNES note 67 overflows
+136	6	BEND	146	147	35	58	SNES note 67 overflows
+136	6	BEND	148	151	76	113	SNES note 67 overflows
+136	6	BEND	152	152	122	122	SNES note 67 overflows
+136	6	BEND	153	159	3	43	SNES note 67 overflows
+136	6	BEND	160	171	43	43	SNES note 67 overflows
+136	6	BEND	344	373	64	80	SNES note 67 overflows
+136	6	BEND	374	379	0	0	SNES note 67 overflows
+136	6	BEND	428	435	66	80	SNES note 67 overflows
+136	6	BEND	436	437	0	2	SNES note 67 overflows
+136	6	BEND	438	439	35	58	SNES note 67 overflows
+136	6	BEND	440	443	76	113	SNES note 67 overflows
+136	6	BEND	444	444	122	122	SNES note 67 overflows
+136	6	BEND	445	451	3	43	SNES note 67 overflows
+136	6	BEND	452	463	43	43	SNES note 67 overflows
+136	6	BEND	728	757	64	80	SNES note 67 overflows
+136	6	BEND	758	763	0	0	SNES note 67 overflows
+136	6	BEND	812	819	66	80	SNES note 67 overflows
+136	6	BEND	820	821	0	2	SNES note 67 overflows
+136	6	BEND	822	823	35	58	SNES note 67 overflows
+136	6	BEND	824	827	76	113	SNES note 67 overflows
+136	6	BEND	828	828	122	122	SNES note 67 overflows
+136	6	BEND	829	835	3	43	SNES note 67 overflows
+136	6	BEND	836	847	43	43	SNES note 67 overflows
+
 148	1	KEYSH	0	0	0	0	back to this voice's key
 148	1	KEYSH	48	48	-16	-16	room under the overflow
 148	1	KEYSH	84	84	0	0	back to this voice's key
@@ -268,3 +660,122 @@
 148	6	MOD	976	1535	15	15	SNES vibrato (0, 39, 240)
 148	6	MOD	1536	2303	0	0	no vibrato here on the SNES
 148	7	VOL	192	192	89	89	the frog: 5 to 6 dB under the SNES after the intro
+
+170	3	TUNE	0	0	51	51	voice 30, 20 cents sharp of the SNES in the quiet opening; music-keys.tsv can't do it, because the loop brings another TUNE along
+
+173	0	SLIDE	90	210	0	-2	3	12	SNES F1 (3, 12, -2) on ch 0, instrument 15, 9 notes
+173	0	SLIDE	234	234	0	-2	2	96	SNES F1 (2, 96, -2) on ch 0, instrument 15, 1 note
+173	0	LFODL	384	384	1	1	SNES vibrato (0, 3, 90)
+173	0	LFOS	384	384	3	3	SNES vibrato (0, 3, 90)
+173	0	MOD	384	384	6	6	SNES vibrato (0, 3, 90)
+173	1	SLIDE	420	564	0	-1	1	12	SNES F1 (1, 12, -1) on ch 1, instrument 32, 2 notes
+173	1	LFODL	0	0	1	1	SNES vibrato (0, 7, 200)
+173	1	LFODL	402	402	3	3	SNES vibrato (3, 7, 120)
+173	1	LFOS	0	0	7	7	SNES vibrato (0, 7, 200)
+173	1	LFOS	402	402	7	7	SNES vibrato (3, 7, 120)
+173	1	MOD	0	0	12	12	SNES vibrato (0, 7, 200)
+173	1	MOD	402	402	8	8	SNES vibrato (3, 7, 120)
+173	2	BENDR	0	0	32	32	room for the slides
+173	2	BENDR	384	384	2	2	finer steps for the small slides
+173	2	SLIDE	0	0	0	10	0	4	SNES F9 on ch 2: note 45 slides to 55
+173	2	SLIDE	8	8	0	15	0	6	SNES F9 on ch 2: note 45 slides to 60
+173	2	SLIDE	17	17	0	15	0	3	SNES F9 on ch 2: note 45 slides to 60
+173	2	SLIDE	25	25	0	10	0	8	SNES F9 on ch 2: note 45 slides to 55
+173	2	SLIDE	33	33	0	10	0	4	SNES F9 on ch 2: note 45 slides to 55
+173	2	SLIDE	45	45	0	10	0	5	SNES F9 on ch 2: note 45 slides to 55
+173	2	SLIDE	53	53	0	19	0	4	SNES F9 on ch 2: note 45 slides to 64
+173	2	SLIDE	61	61	0	15	0	7	SNES F9 on ch 2: note 45 slides to 60
+173	2	SLIDE	73	73	0	15	0	3	SNES F9 on ch 2: note 45 slides to 60
+173	2	SLIDE	81	81	0	15	0	2	SNES F9 on ch 2: note 45 slides to 60
+173	2	SLIDE	89	89	0	10	0	8	SNES F9 on ch 2: note 45 slides to 55
+173	2	SLIDE	97	97	0	10	0	4	SNES F9 on ch 2: note 45 slides to 55
+173	2	SLIDE	153	153	0	10	0	6	SNES F9 on ch 2: note 45 slides to 55
+173	2	SLIDE	161	161	0	19	0	5	SNES F9 on ch 2: note 45 slides to 64
+173	2	SLIDE	169	169	0	10	0	8	SNES F9 on ch 2: note 45 slides to 55
+173	2	SLIDE	177	177	0	17	0	4	SNES F9 on ch 2: note 47 slides to 64
+173	2	SLIDE	185	185	0	10	0	5	SNES F9 on ch 2: note 45 slides to 55
+173	2	SLIDE	193	193	0	19	0	2	SNES F9 on ch 2: note 45 slides to 64
+173	2	SLIDE	201	201	0	14	0	7	SNES F9 on ch 2: note 45 slides to 59
+173	2	SLIDE	209	209	0	14	0	5	SNES F9 on ch 2: note 45 slides to 59
+173	2	SLIDE	384	600	0	-2	2	24	SNES F1 (2, 24, -2) on ch 2, instrument 32, 7 notes
+173	2	LFODL	384	384	1	1	SNES vibrato (0, 4, 190)
+173	2	LFOS	384	384	4	4	SNES vibrato (0, 4, 190)
+173	2	MOD	0	0	0	0	the port's warble off: it stood in for the slides, the same on every note
+173	2	MOD	384	384	12	12	SNES vibrato (0, 4, 190)
+173	3	BENDR	0	0	4	4	room for the slides
+173	3	SLIDE	242	242	0	-4	3	96	SNES F1 (3, 96, -4) on ch 3, instrument 15, 1 note
+173	3	SLIDE	396	612	0	-4	3	96	SNES F1 (3, 96, -4) on ch 3, instrument 32, 4 notes
+173	3	LFODL	0	0	1	1	SNES vibrato (0, 11, 180)
+173	3	LFODL	384	384	1	1	SNES vibrato (0, 8, 150)
+173	3	LFOS	0	0	11	11	SNES vibrato (0, 11, 180)
+173	3	LFOS	384	384	8	8	SNES vibrato (0, 8, 150)
+173	3	MOD	0	0	11	11	SNES vibrato (0, 11, 180)
+173	3	MOD	384	384	9	9	SNES vibrato (0, 8, 150)
+173	4	LFODL	0	0	1	1	SNES vibrato (0, 13, 140)
+173	4	LFODL	384	384	1	1	SNES vibrato (0, 11, 140)
+173	4	LFOS	0	0	13	13	SNES vibrato (0, 13, 140)
+173	4	LFOS	384	384	11	11	SNES vibrato (0, 11, 140)
+173	4	MOD	0	0	9	9	SNES vibrato (0, 13, 140)
+173	4	MOD	384	384	9	9	SNES vibrato (0, 11, 140)
+173	5	BENDR	0	0	4	4	room for the slide
+173	5	BENDR	384	384	32	32	room for the slides
+173	5	SLIDE	236	236	0	-3	36	180	SNES F1 (36, 180, -3) on ch 5, instrument 9, 1 note
+173	5	SLIDE	432	432	0	14	0	4	SNES F9 on ch 5: note 41 slides to 55
+173	5	SLIDE	440	440	0	19	0	6	SNES F9 on ch 5: note 41 slides to 60
+173	5	SLIDE	448	448	0	19	0	3	SNES F9 on ch 5: note 41 slides to 60
+173	5	SLIDE	456	456	0	14	0	8	SNES F9 on ch 5: note 41 slides to 55
+173	5	SLIDE	464	464	0	14	0	4	SNES F9 on ch 5: note 41 slides to 55
+173	5	SLIDE	472	472	0	14	0	5	SNES F9 on ch 5: note 41 slides to 55
+173	5	SLIDE	480	480	0	23	0	4	SNES F9 on ch 5: note 41 slides to 64
+173	5	SLIDE	488	488	0	19	0	7	SNES F9 on ch 5: note 41 slides to 60
+173	5	SLIDE	496	496	0	19	0	3	SNES F9 on ch 5: note 41 slides to 60
+173	5	SLIDE	504	504	0	19	0	2	SNES F9 on ch 5: note 41 slides to 60
+173	5	SLIDE	512	512	0	14	0	8	SNES F9 on ch 5: note 41 slides to 55
+173	5	SLIDE	520	520	0	14	0	4	SNES F9 on ch 5: note 41 slides to 55
+173	5	SLIDE	576	576	0	14	0	6	SNES F9 on ch 5: note 41 slides to 55
+173	5	SLIDE	584	584	0	23	0	5	SNES F9 on ch 5: note 41 slides to 64
+173	5	SLIDE	592	592	0	14	0	8	SNES F9 on ch 5: note 41 slides to 55
+173	5	SLIDE	600	600	0	21	0	4	SNES F9 on ch 5: note 43 slides to 64
+173	5	SLIDE	608	608	0	14	0	5	SNES F9 on ch 5: note 41 slides to 55
+173	5	SLIDE	616	616	0	23	0	2	SNES F9 on ch 5: note 41 slides to 64
+173	5	SLIDE	624	624	0	18	0	7	SNES F9 on ch 5: note 41 slides to 59
+173	5	SLIDE	632	632	0	18	0	5	SNES F9 on ch 5: note 41 slides to 59
+173	5	LFODL	0	0	1	1	SNES vibrato (0, 1, 90)
+173	5	LFOS	0	0	1	1	SNES vibrato (0, 1, 90)
+173	5	MOD	0	0	6	6	SNES vibrato (0, 1, 90)
+173	5	MOD	384	384	0	0	the port's warble off: it stood in for the slides, the same on every note
+173	6	BENDR	0	0	4	4	room for the slides
+173	6	SLIDE	384	600	0	-3	1	30	SNES F1 (1, 30, -3) on ch 6, instrument 32, 4 notes
+173	6	LFODL	0	0	1	1	SNES vibrato (0, 17, 90)
+173	6	LFOS	0	0	17	17	SNES vibrato (0, 17, 90)
+173	6	MOD	0	0	6	6	SNES vibrato (0, 17, 90)
+173	6	MOD	384	384	6	6	SNES vibrato (0, 17, 90) goes on in the loop
+173	7	VOL	0	0	4	4	SNES channel 7 is a faint echo of channel 2, 18 dB under it
+173	7	BENDR	0	0	32	32	room for the slides
+173	7	SLIDE	4	4	0	10	0	4	SNES F9 on ch 7: note 45 slides to 55
+173	7	SLIDE	12	12	0	15	0	6	SNES F9 on ch 7: note 45 slides to 60
+173	7	SLIDE	21	21	0	15	0	3	SNES F9 on ch 7: note 45 slides to 60
+173	7	SLIDE	29	29	0	10	0	8	SNES F9 on ch 7: note 45 slides to 55
+173	7	SLIDE	37	37	0	10	0	4	SNES F9 on ch 7: note 45 slides to 55
+173	7	SLIDE	49	49	0	10	0	5	SNES F9 on ch 7: note 45 slides to 55
+173	7	SLIDE	57	57	0	19	0	4	SNES F9 on ch 7: note 45 slides to 64
+173	7	SLIDE	65	65	0	15	0	7	SNES F9 on ch 7: note 45 slides to 60
+173	7	SLIDE	77	77	0	15	0	3	SNES F9 on ch 7: note 45 slides to 60
+173	7	SLIDE	85	85	0	15	0	2	SNES F9 on ch 7: note 45 slides to 60
+173	7	SLIDE	93	93	0	10	0	8	SNES F9 on ch 7: note 45 slides to 55
+173	7	SLIDE	101	101	0	10	0	4	SNES F9 on ch 7: note 45 slides to 55
+173	7	SLIDE	157	157	0	10	0	6	SNES F9 on ch 7: note 45 slides to 55
+173	7	SLIDE	165	165	0	19	0	5	SNES F9 on ch 7: note 45 slides to 64
+173	7	SLIDE	173	173	0	10	0	8	SNES F9 on ch 7: note 45 slides to 55
+173	7	SLIDE	181	181	0	17	0	4	SNES F9 on ch 7: note 47 slides to 64
+173	7	SLIDE	189	189	0	10	0	5	SNES F9 on ch 7: note 45 slides to 55
+173	7	SLIDE	197	197	0	19	0	2	SNES F9 on ch 7: note 45 slides to 64
+173	7	SLIDE	205	205	0	14	0	7	SNES F9 on ch 7: note 45 slides to 59
+173	7	SLIDE	213	213	0	14	0	5	SNES F9 on ch 7: note 45 slides to 59
+173	7	MOD	0	0	0	0	the port's warble off: it stood in for the slides, the same on every note
+
+188	1	VOICE	0	0	79	79	voice 32 fades now, as song 173's SNES instrument does; the SNES holds this song's notes, and voice 79 is voice 32 as it was
+188	2	VOICE	0	0	79	79	same
+188	3	VOICE	0	0	79	79	same
+188	4	VOICE	0	0	79	79	same
+188	6	VOICE	0	0	79	79	same

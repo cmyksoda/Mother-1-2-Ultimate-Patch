@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not look next to the script
-from song_tracks import REPO, ROM_BASE, TEMPO, all_tracks, play, read_rows, song_header, u32  # noqa: E402
+from song_tracks import REPO, ROM_BASE, SONG_TABLE, TEMPO, VOICE, all_tracks, play, read_rows, song_header, u32  # noqa: E402
 
 WAVE_ROM = 0xD10000    # unused ROM offsets 0xD10000-0xD5FFFF are left to music work; this tool takes the start
 INST_TABLE, DIR_TABLE = 0x6E00, 0x6C00  # addresses in SPC RAM
@@ -106,9 +106,20 @@ def main():
     def write(at, kind, values, song, change):
         lines.append(f".org 0x{ROM_BASE + at:X} :: {kind} {values} //song {song} {change}")
 
+    def voicegroup(song):
+        return u32(rom, song_header(rom, song) + 4) - ROM_BASE
+
+    group_ends = {voicegroup(song) for song, _ in tracks} | {SONG_TABLE}  # a group ends where the next one or the song table starts
+    played = {voicegroup(song) + 12 * token.args[0]
+              for (song, _), start in tracks.items() for _, token in play(rom, start) if token.cmd == VOICE}
+    changed, copies, originals = set(), set(), set()  # voice records: changed by any row, made by copy rows, copied by them
+
     def voice_record(song, voice):
         """Offset of a 12-byte voice record: type, key, length, pan, wave pointer, attack, decay, sustain, release."""
-        return u32(rom, song_header(rom, song) + 4) - ROM_BASE + 12 * voice
+        group = voicegroup(song)
+        voices = (min(end for end in group_ends if end > group) - group) // 12
+        assert 0 <= voice < voices, f"the song has no voice {voice}, its voices go from 0 to {voices - 1}"
+        return group + 12 * voice
 
     def tempo(song, _, old, new, _why):
         assert (song, 0) not in moved, "track 0 of the song moves, and its TEMPO command with it"
@@ -118,9 +129,21 @@ def main():
         write(at, ".byte", f"0x{int(new):02X}", song, f"TEMPO {old} -> {new}")
 
     def envelope(song, voice, attack, decay, sustain, release, _why):
-        at = voice_record(song, int(voice)) + 8
-        old, new = [*rom[at:at + 4]], [int(attack), int(decay), int(sustain), int(release)]
-        write(at, ".byte", ",".join(map(str, new)), song, f"voice {voice} attack/decay/sustain/release {old} -> {new}")
+        record = voice_record(song, int(voice))
+        assert record not in changed, f"another row changes voice {voice} already"
+        changed.add(record)
+        old, new = [*rom[record + 8:record + 12]], [int(attack), int(decay), int(sustain), int(release)]
+        assert all(0 <= value <= 255 for value in new), "the envelope's values go from 0 to 255"
+        write(record + 8, ".byte", ",".join(map(str, new)), song, f"voice {voice} attack/decay/sustain/release {old} -> {new}")
+
+    def copy(song, voice, source, *envelope_and_why):
+        at, original = voice_record(song, int(voice)), voice_record(song, int(source))
+        assert at not in played, f"a song plays voice {voice}, so it can't become a copy"
+        originals.add(original)
+        copies.add(at)
+        assert not originals & copies, "a copy can't be copied itself"
+        write(at, ".byte", ",".join(map(str, rom[original:original + 8])), song, f"voice {voice} becomes a copy of voice {source}")
+        envelope(song, voice, *envelope_and_why)
 
     def wave(song, voice, instrument, rate, *envelope_and_why):
         assert (song, int(voice)) not in keyed, "music-keys.tsv has a row for this voice, measured on its old wave"
@@ -130,8 +153,13 @@ def main():
         waves.extend(gba_wave(pcm, loop_start, float(rate)))
         envelope(song, voice, *envelope_and_why)
 
-    kinds = {"tempo": tempo, "envelope": envelope, "wave": wave}
-    read_rows("music-restore.tsv", lambda _label, kind, song, *columns: kinds[kind](int(song), *columns), song_column=1)
+    kinds = {"tempo": tempo, "envelope": envelope, "copy": copy, "wave": wave}
+
+    def restore_row(_label, kind, song, *columns):
+        assert (int(song), 0) in tracks, "there is no such song"
+        kinds[kind](int(song), *columns)
+
+    read_rows("music-restore.tsv", restore_row, song_column=1)
     if waves:
         lines.insert(0, f".org 0x{ROM_BASE + WAVE_ROM:X} :: .incbin \"data/m2-music-restore.bin\"")
     (REPO / "src" / "data" / "m2-music-restore.bin").write_bytes(waves)
