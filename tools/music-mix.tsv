@@ -59,6 +59,11 @@ scale	78	6	2.5	0	999999	second horn, chosen by ear next to the SNES, a little ab
 scale	78	7	6.0	0	2303	main horn, chosen by ear next to the SNES, a little above the measured balance; VOL 40 -> 80
 scale	78	7	4.1	2304	999999	main horn, chosen by ear next to the SNES, a little above the measured balance; VOL 50 -> 80
 
+scale	104	3	2.0	0	0	the droning riff was 2 dB under its SNES level all along
+scale	104	4	10.4	2112	2112	the quick arpeggio was about 10 dB too quiet; VOL 16 -> 53
+scale	104	5	-2.8	1728	1728	the lower plucks were 3 to 6 dB too loud; VOL 37 -> 27
+scale	104	6	-5.3	2125	2125	their second voice was 6.4 to 8.5 dB too loud; VOL 37 -> 20
+
 scale	173	0	5.8	0	382	intro: SNES track 60.5 dB, whole mix 70.4 dB
 scale	173	0	1.1	383	999999	loop: SNES track 63.1 dB, whole mix 65.2 dB
 scale	173	1	4.7	0	382	intro: SNES track 64.6 dB, whole mix 70.4 dB

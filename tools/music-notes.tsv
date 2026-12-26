@@ -13,6 +13,44 @@
 92	1	SHIFT	96	456	29	-1	0	the build-up's drums, 107 cents sharp of the SNES pitch
 92	1	SHIFT	675	2059	29	4	0	the kick, 393 cents flat of the SNES pitch from here on
 
+104	1	SHIFT	2391	3673	22	5	0	the snare drops 5 semitones here and stays there; it is in tune before
+104	1	VELOCITY	194	3673	22	52	24	the snare's quiet notes were 5 to 16 dB too loud, because the SNES squares its volumes and the GBA doesn't
+104	1	VELOCITY	194	3673	22	40	18	same, quieter notes
+104	1	VELOCITY	194	3673	22	28	18	same, quietest notes
+104	2	SHIFT	194	2492	40	13	0	open hi-hat, 1294 cents flat of the SNES pitch
+104	2	SHIFT	2498	3673	20	15	0	closed hi-hat, 1497 cents flat; music-restore.tsv gives it waves that the mixer can play this high
+104	2	VELOCITY	2498	3673	20	80	127	the closed hi-hat is 3 to 5 dB too quiet at its new key
+104	3	SHIFT	638	644	35	2	0	this voice of the riff plays the same SNES note on three keys; now on one, like the other voices
+104	3	SHIFT	830	836	35	1	0	same
+104	3	SHIFT	872	872	35	1	0	same
+104	3	SHIFT	1022	1028	35	2	0	same
+104	3	SHIFT	1052	1064	35	1	0	same
+104	3	SHIFT	1214	1412	35	2	0	same
+104	3	SHIFT	1436	1640	35	1	0	same
+104	3	SHIFT	1790	1796	35	2	0	same
+104	3	SHIFT	1820	1988	35	1	0	same
+104	3	SHIFT	2012	2024	35	2	0	same
+104	3	SHIFT	2174	2372	35	1	0	same
+104	3	SHIFT	2396	2408	35	2	0	same
+104	3	SHIFT	2558	2792	35	1	0	same
+104	3	SHIFT	2956	2998	35	2	0	same
+104	3	SHIFT	3148	3397	35	1	0	same
+104	3	SHIFT	3547	3553	35	2	0	same
+104	3	SHIFT	3577	3589	35	1	0	same
+104	4	SHIFT	65	1643	35	1	0	the same voice in the riff's quiet copy, on one key already
+104	4	SHIFT	2114	2495	37	-12	0	the quick arpeggio plays an octave sharp (GBA 1882 Hz, SNES 934 Hz)
+104	4	VELOCITY	2114	2495	37	116	105	its softer notes were up to 8 dB too loud, as with the snare
+104	4	VELOCITY	2114	2495	37	104	83	same
+104	4	VELOCITY	2114	2495	37	92	63	same
+104	4	VELOCITY	2114	2495	37	76	46	same
+104	4	VELOCITY	2114	2495	37	64	32	same
+104	4	VELOCITY	2114	2495	37	52	20	same
+104	4	SHIFT	2908	3667	40	1	0	open hi-hat, 93 cents flat
+104	5	SHIFT	2114	2876	38	24	0	lower plucks, 2354 cents flat; their fine tuning is in music-commands.tsv
+104	5	VELOCITY	2114	2876	38	52	21	every second pluck is a soft one and was 8 to 13 dB too loud
+104	6	SHIFT	2126	2876	38	24	-29	second voice of the lower plucks, 2354 cents flat
+104	6	VELOCITY	2126	2876	38	52	21	the soft plucks, as on track 5
+
 136	2	LENGTH	192	917	5	7	4	the SNES holds the bass's short notes for 4 of their 24 ticks
 
 170	6	SHIFT	0	95	29	1	0	the bell, 93 cents flat of the SNES pitch here

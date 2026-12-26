@@ -3,6 +3,11 @@
 # envelope: envelope, song, voice, attack, decay, sustain, release, why.
 # copy: copy, song, voice, voice to copy, attack, decay, sustain, release, why. The voice's slot is overwritten with a copy that has its own envelope, so pick a slot that no song plays.
 # wave: wave, song, voice, SNES instrument, rate in Hz, attack, decay, sustain, release, why.
+# clean: clean, song, voice, voice whose wave it takes, key, lowest Hz, why.
+#   The mixer has no filter: what a wave holds over 7.9 kHz folds back down as wrong tones. This leaves that out, and what lies under the lowest Hz.
+#   The key says how high the voice plays, with its shifts. Two parts of a song far apart need a voice each; take one that no song plays. The wave is always the port's own, even if another row changes that voice.
+# glide: glide, song, voice, SNES instrument, key, SNES note, semitones, milliseconds, why.
+#   One SNES note that slides evenly, recorded as a wave without a loop. It sounds right at the key; the voice keeps its envelope.
 # The voices are the ones the song plays (the VOICE numbers in its tracks); the tool finds their records through the song's voicegroup.
 # Decay is the per-frame multiplier /256 of the M4A envelope; the SNES envelope decays exponentially, so it is the time constant (decay 244 = 0.35 s).
 tempo	169	-	27	29	The SNES plays 2,340 ticks in 99.84 s; the GBA engine runs 1.25571 / TEMPO s per tick, so 29.43 is exact: 29 gives 101.3 s (+1.5 %), 30 gives 97.95 s (-1.9 %), and the GBA's loop repeats come about 0.17 s late, which favors 30; 29 is the closer byte for the first pass
@@ -19,4 +24,9 @@ envelope	173	32	255	247	0	127	SNES inst 32 decays with sustain rate 16 (0.51 s);
 copy	188	79	32	255	0	206	127	voice 79 is voice 32 as it was, with its held notes: song 188 plays it because the SNES holds that song's notes, and song 27 keeps its old sound with it; music-commands.tsv has their VOICE rows
 envelope	170	10	255	244	0	32	SNES inst 10 decays with sustain rate 17 (0.38 s), as in song 96
 envelope	170	31	255	244	0	244	Same SNES instrument 10; the port keeps these notes shorter, so the fade goes on after the key-off
+clean	104	38	38	75	0	lower plucks: their overtones over 7.9 kHz fold back into wrong tones, which makes them shrill
+clean	104	26	38	78	0	their second voice plays higher, where more overtones fold back; this keeps the 12th, at 7 kHz, and takes out the 16th and up
+wave	104	35	35	30590	255	0	206	127	the port's copy has 109 samples in its loop instead of the 112 of the riff's other voices; the rate lands it on the SNES pitch
+clean	104	16	20	63	4000	closed hi-hat at the SNES pitch: hiss over 7.9 kHz folds back and makes it dull; without the hiss under 4 kHz it sounds as bright as on the SNES
+clean	104	19	20	70	4000	the same where it plays higher
 wave	95	7	7	17876	255	0	231	127	The SNES brass organ (one 32-sample cycle) instead of a different 5,111-sample wave; the rate lands the port's note keys on the SNES pitch

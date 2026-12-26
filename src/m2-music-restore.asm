@@ -19,5 +19,11 @@
 .org 0x8107B1C :: .byte 255,0,206,127 //song 188 voice 79 attack/decay/sustain/release [255, 0, 231, 127] -> [255, 0, 206, 127]
 .org 0x81094CC :: .byte 255,244,0,32 //song 170 voice 10 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 244, 0, 32]
 .org 0x81095C8 :: .byte 255,244,0,244 //song 170 voice 31 attack/decay/sustain/release [255, 0, 231, 242] -> [255, 244, 0, 244]
-.org 0x810A788 :: dw 0x8D10000 //song 95 voice 7: SNES instrument 7, 288 samples, loop from 256, 17876 Hz
+.org 0x8108550 :: dw 0x8D10000 //song 104 voice 38: the wave of voice 38, 0 to 7884 Hz at key 75, 442 samples
+.org 0x81084C0 :: dw 0x8D101CC //song 104 voice 26: the wave of voice 38, 0 to 7884 Hz at key 78, 442 samples
+.org 0x810852C :: dw 0x8D10398 //song 104 voice 35: SNES instrument 35, 272 samples, loop from 160, 30590 Hz
+.org 0x8108530 :: .byte 255,0,206,127 //song 104 voice 35 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 0, 206, 127]
+.org 0x8108448 :: dw 0x8D104BC //song 104 voice 16: the wave of voice 20, 4000 to 7884 Hz at key 63, 808 samples
+.org 0x810846C :: dw 0x8D107F8 //song 104 voice 19: the wave of voice 20, 4000 to 7884 Hz at key 70, 808 samples
+.org 0x810A788 :: dw 0x8D10B34 //song 95 voice 7: SNES instrument 7, 288 samples, loop from 256, 17876 Hz
 .org 0x810A78C :: .byte 255,0,231,127 //song 95 voice 7 attack/decay/sustain/release [64, 0, 231, 127] -> [255, 0, 231, 127]

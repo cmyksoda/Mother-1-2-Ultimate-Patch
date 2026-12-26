@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Gives a few MOTHER 2 songs their SNES tempo, instrument envelopes and one instrument wave back.
+"""Gives a few MOTHER 2 songs their SNES tempo, instrument envelopes and waves back, and cleans waves that the mixer distorts.
 
 Reads tools/music-restore.tsv and writes src/m2-music-restore.asm and src/data/m2-music-restore.bin.
 Run with -h for the arguments."""
 import argparse
 import importlib.util
+import math
 import struct
 import sys
 from pathlib import Path
@@ -15,6 +16,10 @@ from song_tracks import REPO, ROM_BASE, SONG_TABLE, TEMPO, VOICE, all_tracks, pl
 
 WAVE_ROM = 0xD10000    # unused ROM offsets 0xD10000-0xD5FFFF are left to music work; this tool takes the start
 INST_TABLE, DIR_TABLE = 0x6E00, 0x6C00  # addresses in SPC RAM
+MIXER_RATE = 15768            # samples per second of the GBA mixer
+MIXER_LIMIT = MIXER_RATE / 2  # Hz; the mixer has no filter, so what lies above folds back down as wrong tones
+GLIDE_RATE = 2 * MIXER_RATE   # samples per second of a glide wave at its key; at the mixer's own rate the high end would get softer
+SNES_RATE = 32000             # samples per second of the SNES's DSP
 
 
 def load_channels_tool():
@@ -54,6 +59,7 @@ def snes_wave(ram, inst):
     """(PCM, loop start): the sample once through, then one cycle of the loop in its steady state.
 
     The first pass of a loop block is decoded from the block before it, later passes from the loop's own end, so they differ."""
+    assert 0 <= inst < 64, "SNES instruments go from 0 to 63"
     srcn, = ram[INST_TABLE + 6 * inst:INST_TABLE + 6 * inst + 1]
     start, loop = struct.unpack_from("<HH", ram, DIR_TABLE + 4 * (srcn & 0x1F if srcn & 0x80 else srcn))
     blocks, pos = 1, start
@@ -67,11 +73,65 @@ def snes_wave(ram, inst):
     return first + steady, len(first)
 
 
+def read_wave(rom, address):
+    """(samples, loop start or None, rate in Hz at key 60) of a direct-sound wave in the ROM."""
+    _, status, rate, loop_start, size = struct.unpack_from("<HHIII", rom, address)
+    samples = struct.unpack_from(f"{size}b", rom, address + 16)
+    return samples, loop_start if status & 0x4000 else None, rate / 1024
+
+
+def band_pass(low, high):
+    """An odd number of filter weights that keep what lies between two frequencies, given as shares of the sampling rate."""
+    reach = round(8 / high)
+
+    def low_pass(cutoff, i):
+        return 2 * cutoff if i == 0 else math.sin(2 * math.pi * cutoff * i) / (math.pi * i)
+
+    def blackman(i):
+        turn = math.pi * i / (reach + 1)
+        return 0.42 + 0.5 * math.cos(turn) + 0.08 * math.cos(2 * turn)
+
+    return [(low_pass(high, i) - low_pass(low, i)) * blackman(i) for i in range(-reach, reach + 1)]
+
+
+def clean_wave(samples, loop_start, low, high):
+    """(filtered samples, loop start): a loop comes out once more behind the wave, where the filter sees nothing but the loop."""
+    weights = band_pass(low, high)
+    reach = len(weights) // 2
+    if loop_start is None:
+        size, following = len(samples), [0] * reach
+    else:
+        loop = samples[loop_start:]
+        size = len(samples) + len(loop)
+        following = [loop[i % len(loop)] for i in range(len(loop) + reach)]
+    padded = [0] * reach + [*samples] + following
+    cleaned = [sum(w * x for w, x in zip(weights, padded[i:i + len(weights)])) for i in range(size)]
+    return cleaned, None if loop_start is None else len(samples)
+
+
+def glide_wave(pcm, loop_start, pitch, semitones, seconds):
+    """Samples at GLIDE_RATE of a looping SNES wave that starts at `pitch` samples per second and slides evenly by `semitones`."""
+    size, position, out = round(seconds * GLIDE_RATE), 0.0, []
+    release = round(0.008 * GLIDE_RATE)  # the SNES fades a released note out in 8 ms
+    for i in range(size + release):
+        index, share = int(position), position % 1
+        here, there = pcm[index], pcm[index + 1] if index + 1 < len(pcm) else pcm[loop_start]
+        out.append((here + (there - here) * share) * min(1, (size + release - i) / release))
+        position += pitch * 2 ** (semitones * min(1, i / size) / 12) / GLIDE_RATE
+        while position >= len(pcm):
+            position -= len(pcm) - loop_start
+    return out
+
+
 def gba_wave(pcm, loop_start, rate_hz):
-    """Looping 8-bit direct-sound wave scaled to full range: type 0, loop flag 0x4000, rate in 1/1024 Hz, loop start, size, samples."""
+    """8-bit direct-sound wave scaled to full range: type 0, loop flag 0x4000, rate in 1/1024 Hz, loop start, size, samples.
+
+    One more sample stands behind the last, because the mixer glides to it: the loop's first, or silence."""
+    looping = loop_start is not None
+    after = pcm[loop_start] if looping else 0
     scale = 127.0 / max(abs(s) for s in pcm)
-    data = bytes(max(-128, min(127, round(s * scale))) & 0xFF for s in pcm)
-    body = struct.pack("<HHIII", 0, 0x4000, round(rate_hz * 1024), loop_start, len(pcm)) + data
+    data = bytes(max(-128, min(127, round(s * scale))) & 0xFF for s in [*pcm, after])
+    body = struct.pack("<HHIII", 0, 0x4000 * looping, round(rate_hz * 1024), loop_start or 0, len(pcm)) + data
     return body + bytes(-len(body) % 4)
 
 
@@ -113,6 +173,7 @@ def main():
     played = {voicegroup(song) + 12 * token.args[0]
               for (song, _), start in tracks.items() for _, token in play(rom, start) if token.cmd == VOICE}
     changed, copies, originals = set(), set(), set()  # voice records: changed by any row, made by copy rows, copied by them
+    rewired = set()  # voice records that get another wave
 
     def voice_record(song, voice):
         """Offset of a 12-byte voice record: type, key, length, pan, wave pointer, attack, decay, sustain, release."""
@@ -120,6 +181,22 @@ def main():
         voices = (min(end for end in group_ends if end > group) - group) // 12
         assert 0 <= voice < voices, f"the song has no voice {voice}, its voices go from 0 to {voices - 1}"
         return group + 12 * voice
+
+    def rewire(song, voice):
+        """Offset of the voice record that a row gives another wave."""
+        record = voice_record(song, int(voice))
+        assert record not in rewired, f"another row gives voice {voice} a wave already"
+        rewired.add(record)
+        return record
+
+    def check_plays_wave(song, voice):
+        kind = rom[voice_record(song, int(voice))]
+        assert not kind & 0xC7, f"voice {voice} doesn't play a wave, it is of type {kind}"
+
+    def add_wave(song, voice, pcm, loop_start, rate_hz, change):
+        check_plays_wave(song, voice)
+        write(rewire(song, voice) + 4, "dw", f"0x{ROM_BASE + WAVE_ROM + len(waves):X}", song, f"voice {voice}: {change}")
+        waves.extend(gba_wave(pcm, loop_start, rate_hz))
 
     def tempo(song, _, old, new, _why):
         assert (song, 0) not in moved, "track 0 of the song moves, and its TEMPO command with it"
@@ -137,7 +214,7 @@ def main():
         write(record + 8, ".byte", ",".join(map(str, new)), song, f"voice {voice} attack/decay/sustain/release {old} -> {new}")
 
     def copy(song, voice, source, *envelope_and_why):
-        at, original = voice_record(song, int(voice)), voice_record(song, int(source))
+        at, original = rewire(song, voice), voice_record(song, int(source))
         assert at not in played, f"a song plays voice {voice}, so it can't become a copy"
         originals.add(original)
         copies.add(at)
@@ -148,12 +225,35 @@ def main():
     def wave(song, voice, instrument, rate, *envelope_and_why):
         assert (song, int(voice)) not in keyed, "music-keys.tsv has a row for this voice, measured on its old wave"
         pcm, loop_start = snes_wave(channels.load_snes_ram(snes, song), int(instrument))
-        write(voice_record(song, int(voice)) + 4, "dw", f"0x{ROM_BASE + WAVE_ROM + len(waves):X}", song,
-              f"voice {voice}: SNES instrument {instrument}, {len(pcm)} samples, loop from {loop_start}, {float(rate):.0f} Hz")
-        waves.extend(gba_wave(pcm, loop_start, float(rate)))
+        add_wave(song, voice, pcm, loop_start, float(rate),
+                 f"SNES instrument {instrument}, {len(pcm)} samples, loop from {loop_start}, {float(rate):.0f} Hz")
         envelope(song, voice, *envelope_and_why)
 
-    kinds = {"tempo": tempo, "envelope": envelope, "copy": copy, "wave": wave}
+    def clean(song, voice, source, key, low, _why):
+        key, low = int(key), int(low)
+        assert 0 <= key <= 127, "a key goes from 0 to 127"
+        assert 0 <= low < MIXER_LIMIT, f"the lowest frequency goes from 0 to {MIXER_LIMIT:.0f} Hz"
+        check_plays_wave(song, source)
+        samples, loop_start, rate = read_wave(rom, u32(rom, voice_record(song, int(source)) + 4) - ROM_BASE)
+        reading = rate * 2 ** ((key - 60) / 12)  # samples per second
+        assert reading > MIXER_RATE, f"at key {key} the mixer reads the wave slowly enough, nothing folds back"
+        samples, loop_start = clean_wave(samples, loop_start, low / reading, MIXER_LIMIT / reading)
+        add_wave(song, voice, samples, loop_start, rate,
+                 f"the wave of voice {source}, {low} to {MIXER_LIMIT:.0f} Hz at key {key}, {len(samples)} samples")
+
+    def glide(song, voice, instrument, key, note, semitones, milliseconds, _why):
+        instrument, key, note, semitones, milliseconds = int(instrument), int(key), int(note), float(semitones), int(milliseconds)
+        assert 0 <= key <= 127, "a key goes from 0 to 127"
+        assert 0 <= note <= 71, "SNES notes go from 0 to 71"
+        assert 1 <= milliseconds <= 1000, "the note lasts 1 to 1000 ms"
+        ram = channels.load_snes_ram(snes, song)
+        pcm, loop_start = snes_wave(ram, instrument)
+        pitch = channels.dsp_pitch(note, channels.Instruments(ram)[instrument].mult) / 0x1000 * SNES_RATE
+        samples = glide_wave(pcm, loop_start, pitch, semitones, milliseconds / 1000)
+        add_wave(song, voice, samples, None, GLIDE_RATE * 2 ** ((60 - key) / 12),
+                 f"SNES instrument {instrument}, note {note} sliding by {semitones:g} semitones in {milliseconds} ms at key {key}, {len(samples)} samples")
+
+    kinds = {"tempo": tempo, "envelope": envelope, "copy": copy, "wave": wave, "clean": clean, "glide": glide}
 
     def restore_row(_label, kind, song, *columns):
         assert (int(song), 0) in tracks, "there is no such song"

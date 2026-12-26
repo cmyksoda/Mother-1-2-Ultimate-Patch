@@ -31,7 +31,7 @@ LAST_TICK = 1 << 30  # after the end of every song
 
 CURVE_COMMANDS = {"KEYSH": KEYSH, "VOICE": VOICE, "VOL": VOL, "PAN": PAN, "BEND": BEND, "BENDR": BENDR,
                   "LFOS": LFOS, "LFODL": LFODL, "MOD": MOD, "TUNE": TUNE}
-MOVING_KINDS = {"KEY", "SLIDE", *CURVE_COMMANDS}  # rows that make a track longer, so it needs a new place
+MOVING_KINDS = {"KEY", "SLIDE", "NOTE", "LOOP", *CURVE_COMMANDS}  # rows that make a track longer, so it needs a new place
 # commands that change what another one does: a bend goes as far as BENDR says, and a voice's key row is a KEYSH and a TUNE
 DEPENDS_ON = {BEND: {BENDR}, VOICE: {KEYSH, TUNE}}
 # values a track has before its first command
@@ -161,6 +161,31 @@ class Slide(Row):
         return self.start + (self.end - self.start) * min(1, max(0, share))
 
 
+@dataclass
+class Note(Row):
+    """A note that the port left out, held from the first to the last tick."""
+    key: int
+    velocity: int
+
+    def __post_init__(self):
+        super().__post_init__()
+        assert self.length in CLOCKS, "the engine has no note of that length"
+        assert 0 <= self.key <= 127 and 0 <= self.velocity <= 127, "a key and a velocity go from 0 to 127"
+
+    @property
+    def length(self):
+        return self.last - self.first + 1
+
+
+@dataclass
+class LaterLoop(Row):
+    """The track jumps back at tick `last` instead of tick `first`."""
+
+    def __post_init__(self):
+        super().__post_init__()
+        assert self.first < self.last, "the loop would stay where it is"
+
+
 def of_kind(rows, *kinds):
     return [row for row in rows if row.kind in kinds]
 
@@ -192,7 +217,7 @@ def read_tables(tracks):
 
     def command_row(label, song, track, kind, *numbers_and_why):
         *numbers, _why = numbers_and_why
-        row_type = {**dict.fromkeys(CURVE_COMMANDS, Curve), "SLIDE": Slide}[kind]
+        row_type = {**dict.fromkeys(CURVE_COMMANDS, Curve), "SLIDE": Slide, "NOTE": Note, "LOOP": LaterLoop}[kind]
         add(song, track, row_type(label, kind, *map(int, numbers)))
 
     def scale(label, song, track, db, first, last, _why):
@@ -228,18 +253,20 @@ class Event(NamedTuple):
     keysh: int
     tune: int
     key: int
+    velocity: int
 
 
 def simulate(data, start, limit=None):
     """The commands of a track as Events, without waits and jumps; `limit` as in play()."""
-    voice, keysh, tune, key = 0, 0, TUNE_CENTER, 60
+    voice, keysh, tune, key, velocity = 0, 0, TUNE_CENTER, 60, 127
     for tick, token in play(data, start, limit):
         if token.cmd in ONE_ARG or token.cmd >= EOT:
             voice = token.args[0] if token.cmd == VOICE else voice
             keysh = signed(token.args[0]) if token.cmd == KEYSH else keysh
             tune = token.args[0] if token.cmd == TUNE else tune
-            key = token.args[0] if token.args and token.cmd >= TIE else key
-            yield Event(tick, token.cmd, tuple(token.args), voice, keysh, tune, key)
+            key = token.args[0] if token.args and token.cmd >= EOT else key
+            velocity = token.args[1] if len(token.args) > 1 and token.cmd >= TIE else velocity
+            yield Event(tick, token.cmd, tuple(token.args), voice, keysh, tune, key, velocity)
 
 
 def loop_ticks(data, start):
@@ -580,6 +607,61 @@ def insert_steps(commands, cmd, values):
         last = value
 
 
+def spelled_out(commands):
+    """The commands with a key and a velocity on every note, so that a new note in front of one changes nothing."""
+    key, velocity, out = 60, 127, []
+    for tick, command in commands:
+        if command.cmd == EOT:
+            key = command.args[0] if command.args else key
+            command = Token(0, EOT, False, [key])
+        elif command.cmd >= TIE:
+            args = command.args + [key, velocity][len(command.args):]
+            key, velocity = args[:2]
+            command = Token(0, command.cmd, False, args)
+        out.append((tick, command))
+    return out
+
+
+def add_notes(commands, notes, loops):
+    """The track jumps back later if a row says so, and the new notes play next to its own."""
+    commands = spelled_out(commands)
+    for row in loops:
+        tick, jump = commands[-1]
+        assert (tick, jump.cmd) == (row.first, GOTO), "%s: the track ends or jumps back at tick %d" % (row.label, tick)
+        commands[-1] = row.last, jump
+    for row in notes:
+        assert row.last < commands[-1][0], "%s: the track ends at tick %d" % (row.label, commands[-1][0])
+        index = next(i for i, (tick, _) in enumerate(commands) if tick > row.first)
+        commands.insert(index, (row.first, Token(0, TIE + CLOCKS.index(row.length), False, [row.key, row.velocity])))
+    return commands
+
+
+def check_notes(old, old_start, new, new_start, notes, loops):
+    """Next to the new notes the track must play what it played before, in the loop too, and jump back to the same place."""
+    loop, end = loop_ticks(old, old_start)
+    new_end = loops[0].last if loops else end
+    assert loop_ticks(new, new_start) == (loop, new_end), "the track with added notes loops differently"
+
+    def played(data, start, end):
+        """The commands of two passes; the second one's ticks count from its start."""
+        for event in simulate(data, start, two_passes(data, start)):
+            values = event.args
+            if event.cmd >= TIE:
+                values = event.key, event.velocity, *event.args[2:]
+            elif event.cmd == EOT:
+                values = (event.key,)
+            second_pass = end is not None and event.tick >= end
+            yield second_pass, event.tick - (end if second_pass else 0), event.cmd, values
+
+    expected = list(played(old, old_start, end))
+    for row in notes:
+        note = TIE + CLOCKS.index(row.length), (row.key, row.velocity)
+        expected.append((False, row.first, *note))
+        if end is not None and row.first >= loop:
+            expected.append((True, row.first - loop, *note))
+    assert sorted(played(new, new_start, new_end)) == sorted(expected), "the track with added notes plays something else differently"
+
+
 def add_curves(commands, curves):
     """The curves take the place of the track's own commands of their kind in their ticks."""
     commands = [(t, c) for t, c in commands if not any(c.cmd == curve.cmd and curve.covers(t) for curve in curves)]
@@ -659,9 +741,38 @@ def check_added(old, old_start, new, new_start, rows):
 
 # Putting it together
 
+def check_voices_heard(data, start, voices):
+    """A VOICE row does nothing if the track sets its own voice again before the next note."""
+    loop, end = loop_ticks(data, start)
+    unheard, current = {row.label for row in voices}, None
+    for event in simulate(data, start, two_passes(data, start)):
+        if event.cmd == VOICE:
+            tick = event.tick - (end - loop) if end is not None and event.tick >= end else event.tick
+            current = next((row.label for row in voices if row.covers(tick)), None)
+        elif event.cmd >= TIE:
+            unheard.discard(current)
+    assert not unheard, "%s: no note plays with it, the track sets its voice again first" % min(unheard)
+
+
+def check_loops(rom, tracks, plan):
+    """The tracks of a song go round together, so a later loop has to be the same for all of them."""
+    loops = defaultdict(dict)  # song -> {track: its LOOP row}
+    for (song, track), rows in sorted(plan.items()):
+        for row in of_kind(rows, "LOOP"):
+            loops[song][track] = row
+    for (song, track), start in tracks.items():
+        if song not in loops:
+            continue
+        example = next(iter(loops[song].values()))
+        row = loops[song].get(track)
+        assert row or loop_ticks(rom, start)[1] is None, "%s: track %d has no such row and would drift away" % (example.label, track)
+        same_length = row is None or row.last - row.first == example.last - example.first
+        assert same_length, "%s: the loop grows by another length than in the song's other tracks" % row.label
+
+
 def move_track(rom, song, index, start, rows, cursor):
     """The bytes for the free ROM at `cursor` of a track with its key and command rows applied; `rom` has its other changes."""
-    keys, slides = of_kind(rows, "KEY"), of_kind(rows, "SLIDE")
+    keys, slides, notes, loops = (of_kind(rows, kind) for kind in ("KEY", "SLIDE", "NOTE", "LOOP"))
     curves = [row for row in rows if isinstance(row, Curve)]
     data = b""
     if keys:
@@ -671,9 +782,15 @@ def move_track(rom, song, index, start, rows, cursor):
         shifted = rom[:cursor] + data
         check_shifts(rom, start, shifted, cursor, keys)
         rom, start = shifted, cursor
+    if notes or loops:
+        data = assemble(add_notes(write_out(rom, start), notes, loops), cursor)
+        longer = rom[:cursor] + data
+        check_notes(rom, start, longer, cursor, notes, loops)
+        rom, start = longer, cursor
     if curves or slides:
         data = assemble(add_slides(add_curves(write_out(rom, start), curves), slides, curves), cursor)
         check_added(rom, start, rom[:cursor] + data, cursor, curves + slides)
+        check_voices_heard(rom[:cursor] + data, cursor, of_kind(curves, "VOICE"))
     return data + b"\xFF" * (-len(data) % 4)
 
 
@@ -688,6 +805,10 @@ def main():
     assert set(rom[FREE_BASE:FREE_END]) == {0xFF}, "the block for moved tracks is not empty"
     tracks = all_tracks(rom)
     plan, reverbs = read_tables(tracks)
+    try:
+        check_loops(rom, tracks, plan)
+    except AssertionError as err:
+        sys.exit("%s; nothing written" % err)
     lines, moved, failed = [], bytearray(), 0
     for (song, index), rows in sorted(plan.items()):
         name, start = "song %d track %d" % (song, index), tracks[song, index]
