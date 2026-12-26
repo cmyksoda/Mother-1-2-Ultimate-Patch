@@ -4,6 +4,36 @@
 # VELOCITY: song, track, VELOCITY, first tick, last tick, voice, old velocity, new velocity, why.
 # LENGTH: song, track, LENGTH, first tick, last tick, voice, old length in ticks, new length, why.
 # These rows change bytes in place, so notes that share a byte, as in a part that plays twice, have to change alike.
+27	0	VELOCITY	90	90	15	116	127	each key's level on the SNES, whose engine squares the velocities, so its keys differ twice as much
+27	0	VELOCITY	102	102	15	104	92	same
+27	0	VELOCITY	114	114	15	92	60	same
+27	0	VELOCITY	138	186	15	104	95	same
+27	0	VELOCITY	150	198	15	92	73	same
+27	0	VELOCITY	162	210	15	76	42	same
+27	0	VELOCITY	234	234	15	92	60	same
+27	3	VELOCITY	98	98	15	116	110	the same for the keys' soft second voice
+27	3	VELOCITY	110	110	15	104	88	same
+27	3	VELOCITY	122	122	15	92	76	same
+27	3	VELOCITY	146	194	15	104	81	same
+27	3	VELOCITY	158	206	15	92	61	same
+27	3	VELOCITY	170	242	15	76	58	same
+
+27	0	VELOCITY	394	610	10	60	96	the tune is equally loud on every note
+27	0	VELOCITY	394	610	10	68	96	same
+27	0	VELOCITY	394	610	10	88	96	same
+27	0	VELOCITY	424	640	10	32	0	a second hit that stands in for the SNES's fade; the voice fades by itself now
+27	2	VELOCITY	0	209	58	52	127	the opening's birds: SNES velocity 13; the wave channel only plays at 25, 50, 75 or 100 %, and this is 100
+27	2	VELOCITY	0	209	58	40	96	SNES velocity 11: 75 %
+27	2	VELOCITY	0	209	58	24	64	SNES velocity 9: 50 %
+27	2	VELOCITY	0	209	58	12	32	SNES velocity 7: 25 %
+27	2	LENGTH	0	209	58	4	3	the SNES holds them for 3 ticks, and their echo on track 7 starts in the fourth
+27	5	VELOCITY	442	642	58	8	20	these chirps faded out; on the SNES they are as loud as the next ones
+27	5	VELOCITY	442	642	58	4	20	same
+27	7	VELOCITY	4	213	58	44	64	echo of the opening's birds, SNES velocity 13: 50 %
+27	7	VELOCITY	4	213	58	32	64	SNES velocity 11, as loud as 13 there
+27	7	VELOCITY	4	213	58	20	32	SNES velocity 9: 25 %
+27	7	VELOCITY	4	213	58	8	0	SNES velocity 7: silent there
+27	7	LENGTH	4	213	58	4	3	as on track 2
 
 78	1	SHIFT	0	3552	30	-5	0	snare, 487 cents sharp of the SNES pitch
 78	6	SHIFT	0	96	2	12	0	the top line of the opening hits plays an octave flat (GBA 438 Hz, SNES 883 Hz); the voice's other notes are in tune

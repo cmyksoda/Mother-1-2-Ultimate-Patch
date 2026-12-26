@@ -25,5 +25,16 @@
 .org 0x8108530 :: .byte 255,0,206,127 //song 104 voice 35 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 0, 206, 127]
 .org 0x8108448 :: dw 0x8D104BC //song 104 voice 16: the wave of voice 20, 4000 to 7884 Hz at key 63, 808 samples
 .org 0x810846C :: dw 0x8D107F8 //song 104 voice 19: the wave of voice 20, 4000 to 7884 Hz at key 70, 808 samples
-.org 0x810A788 :: dw 0x8D10B34 //song 95 voice 7: SNES instrument 7, 288 samples, loop from 256, 17876 Hz
+.org 0x8107B44 :: .byte 0,60,0,0,224,51,17,8 //song 27 voice 83 becomes a copy of voice 10
+.org 0x8107B4C :: .byte 255,244,0,244 //song 27 voice 83 attack/decay/sustain/release [255, 0, 231, 127] -> [255, 244, 0, 244]
+.org 0x8107B50 :: .byte 0,60,0,0,44,59,17,8 //song 27 voice 84 becomes a copy of voice 15
+.org 0x8107B58 :: .byte 200,0,255,185 //song 27 voice 84 attack/decay/sustain/release [255, 0, 231, 127] -> [200, 0, 255, 185]
+.org 0x8107A1C :: dw 0x8D10B34 //song 27 voice 58: SNES instrument 34, note 65 sliding by -4 semitones in 85 ms at key 46, 2933 samples
+.org 0x8107A9C :: .byte 3,60,218,0 //song 27 voice 69 moves to the wave channel, notes end after 150 ms at most
+.org 0x8107AA0 :: dw 0x8D116BC //song 27 voice 69: two cycles of a sine from 0 to 10
+.org 0x8107AA4 :: .byte 0,0,15,0 //song 27 voice 69 attack/decay/sustain/release [0, 0, 13, 0] -> [0, 0, 15, 0]
+.org 0x8107AA8 :: .byte 3,60,218,0 //song 27 voice 70 moves to the wave channel, notes end after 150 ms at most
+.org 0x8107AAC :: dw 0x8D116CC //song 27 voice 70: two cycles of a sine from 0 to 4
+.org 0x8107AB0 :: .byte 0,0,15,0 //song 27 voice 70 attack/decay/sustain/release [0, 0, 13, 0] -> [0, 0, 15, 0]
+.org 0x810A788 :: dw 0x8D116DC //song 95 voice 7: SNES instrument 7, 288 samples, loop from 256, 17876 Hz
 .org 0x810A78C :: .byte 255,0,231,127 //song 95 voice 7 attack/decay/sustain/release [64, 0, 231, 127] -> [255, 0, 231, 127]

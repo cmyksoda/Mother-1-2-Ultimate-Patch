@@ -64,6 +64,17 @@ scale	104	4	10.4	2112	2112	the quick arpeggio was about 10 dB too quiet; VOL 16 
 scale	104	5	-2.8	1728	1728	the lower plucks were 3 to 6 dB too loud; VOL 37 -> 27
 scale	104	6	-5.3	2125	2125	their second voice was 6.4 to 8.5 dB too loud; VOL 37 -> 20
 
+scale	27	1	4.7	381	999999	loop: its notes fade now, so their starts come up to the SNES level; VOL 48 -> 82
+scale	27	2	4.7	381	999999	same
+scale	27	3	4.7	381	999999	same
+scale	27	4	4.7	381	999999	same
+scale	27	6	4.7	381	999999	same
+scale	27	1	-2.0	0	0	opening: 2 dB over its SNES level
+scale	27	0	1.1	0	0	opening: the first key was 4 dB under its SNES level; VOL 44 -> 50, and the new voice and velocity bring the rest
+scale	27	3	-7.3	0	0	opening: the keys' soft second voice was 9 dB over its SNES level; VOL 44 -> 19
+scale	27	6	5.3	0	0	opening: 5 dB under its SNES level
+scale	27	5	-3.4	441	441	loop: the birds' new wave was 1 dB over their SNES level; they stay 2 dB under it, because the mixer adds a mirror image of them at 10 kHz
+
 scale	173	0	5.8	0	382	intro: SNES track 60.5 dB, whole mix 70.4 dB
 scale	173	0	1.1	383	999999	loop: SNES track 63.1 dB, whole mix 65.2 dB
 scale	173	1	4.7	0	382	intro: SNES track 64.6 dB, whole mix 70.4 dB

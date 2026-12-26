@@ -42,6 +42,8 @@
 24	3	30	-12	-9	octave, SNES inst 33, 58 notes, 1214 cents sharp of the SNES pitch
 25	0	19	2	0	unlooped voice, real SNES recording confirms -190 cents (corr 0.80); semitones, SNES inst 19, 39 notes, 193 cents flat of the SNES pitch
 25	1	31	-8	0	unlooped voice, real SNES recording confirms +800 cents (corr 0.80); semitones, SNES inst 31, 48 notes, 808 cents sharp of the SNES pitch
+27	2	58	71	40	the opening's birds: SNES note 69, on the wave channel; it rounds its pitches down so high up, by 40/64 semitone on average
+27	7	58	71	40	their echo, as on track 2
 28	0	31	-3	13	unlooped voice, real SNES recording confirms +300 cents (corr 0.96); semitones, SNES inst 31, 81 notes, 295 cents sharp of the SNES pitch, lands 14 cents sharp with its song
 43	1	14	-12	-32	octave, SNES inst 14, 199 notes, 1250 cents sharp of the SNES pitch
 43	2	8	-12	-19	octave, SNES inst 8, 199 notes, 1229 cents sharp of the SNES pitch

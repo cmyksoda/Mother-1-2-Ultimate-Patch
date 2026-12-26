@@ -20,6 +20,7 @@ MIXER_RATE = 15768            # samples per second of the GBA mixer
 MIXER_LIMIT = MIXER_RATE / 2  # Hz; the mixer has no filter, so what lies above folds back down as wrong tones
 GLIDE_RATE = 2 * MIXER_RATE   # samples per second of a glide wave at its key; at the mixer's own rate the high end would get softer
 SNES_RATE = 32000             # samples per second of the SNES's DSP
+WAVE_CHANNEL = 3              # voice type of the GBA's own wave channel, which plays past the mixer
 
 
 def load_channels_tool():
@@ -121,6 +122,12 @@ def glide_wave(pcm, loop_start, pitch, semitones, seconds):
         while position >= len(pcm):
             position -= len(pcm) - loop_start
     return out
+
+
+def wave_channel_sine(top):
+    """The wave channel's 32 samples of 4 bits: two cycles of a sine between 0 and `top`, so that a note sounds at its key."""
+    samples = [round((1 - math.cos(math.pi * (i + 0.5) / 8) / math.cos(math.pi / 16)) * top / 2) for i in range(32)]
+    return bytes(16 * first + second for first, second in zip(samples[::2], samples[1::2]))
 
 
 def gba_wave(pcm, loop_start, rate_hz):
@@ -253,7 +260,18 @@ def main():
         add_wave(song, voice, samples, None, GLIDE_RATE * 2 ** ((60 - key) / 12),
                  f"SNES instrument {instrument}, note {note} sliding by {semitones:g} semitones in {milliseconds} ms at key {key}, {len(samples)} samples")
 
-    kinds = {"tempo": tempo, "envelope": envelope, "copy": copy, "wave": wave, "clean": clean, "glide": glide}
+    def sine(song, voice, top, milliseconds, *why):
+        top, length = int(top), round(int(milliseconds) * 256 / 1000)
+        assert 1 <= top <= 15, "the highest sample goes from 1 to 15"
+        assert 1 <= length <= 255, "the channel can end a note after 2 to 997 ms"
+        record = rewire(song, voice)
+        assert record not in played, f"a song plays voice {voice}, so it can't move to the wave channel"
+        write(record, ".byte", f"{WAVE_CHANNEL},60,{256 - length},0", song, f"voice {voice} moves to the wave channel, notes end after {milliseconds} ms at most")
+        write(record + 4, "dw", f"0x{ROM_BASE + WAVE_ROM + len(waves):X}", song, f"voice {voice}: two cycles of a sine from 0 to {top}")
+        waves.extend(wave_channel_sine(top))
+        envelope(song, voice, 0, 0, 15, 0, *why)
+
+    kinds = {"tempo": tempo, "envelope": envelope, "copy": copy, "wave": wave, "clean": clean, "glide": glide, "sine": sine}
 
     def restore_row(_label, kind, song, *columns):
         assert (int(song), 0) in tracks, "there is no such song"

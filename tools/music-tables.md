@@ -8,7 +8,7 @@ MOTHER 2's songs were ported from the SNES to the GBA, and some came out off key
 | the key, tuning, velocity or length of some of a voice's notes | `music-notes.tsv` | `SHIFT`, `VELOCITY`, `LENGTH` |
 | what a track does while it plays: slides, vibrato, fades, a new value at some tick, missing notes, a later loop | `music-commands.tsv` | `SLIDE`, `NOTE`, `LOOP`, and the engine's commands by name |
 | how loud a track is, which side it plays on, or a song's reverb | `music-mix.tsv` | `scale`, `mirror`, `reverb` |
-| a song's tempo, or an instrument's envelope or wave | `music-restore.tsv` | `tempo`, `envelope`, `copy`, `wave`, `clean`, `glide` |
+| a song's tempo, or an instrument's envelope or wave | `music-restore.tsv` | `tempo`, `envelope`, `copy`, `wave`, `clean`, `glide`, `sine` |
 
 The first four are read by `make-music-tracks.py`, the last one by `make-music-restore.py`. Whole parts that the port left out come from `make-music-channels.py`, which has no table.
 

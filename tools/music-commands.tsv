@@ -13,11 +13,76 @@
 # "SNES note 67 overflows": a slide went over the 14 bits of the SNES's pitch register, so the note falls to zero and climbs again.
 #   BEND rows play that, with KEYSH rows that lower the key while the bend goes further down than BENDR can.
 
-27	1	VOICE	384	384	79	79	voice 32 fades now (music-restore.tsv, song 173); this song keeps its sound by playing voice 79, which is voice 32 as it was
-27	2	VOICE	377	377	79	79	same
-27	3	VOICE	362	362	79	79	same
-27	4	VOICE	378	378	79	79	same
-27	6	VOICE	382	382	79	79	same
+27	0	LOOP	672	768	the port left out the loop's last bar, where the tune's low note echoes from side to side and the birds sing once more
+27	0	VOICE	0	0	84	84	the opening's keys flow into each other; the copy of voice 15 from music-restore.tsv
+27	0	VOICE	378	378	83	83	the same instrument with the SNES's fade
+27	0	LFODL	378	378	1	1	SNES vibrato (1, 48, 170); the port's waits longer than its notes last
+27	0	LFOS	378	378	48	48	SNES vibrato (1, 48, 170)
+27	0	MOD	378	393	11	11	SNES vibrato (1, 48, 170)
+27	0	PAN	384	681	63	63	the tune stays in the center
+27	0	NOTE	682	705	53	34	the bar after the port's loop
+27	0	PAN	682	682	114	114	SNES pan 18
+27	0	NOTE	706	729	53	18	the bar after the port's loop
+27	0	PAN	706	706	13	13	SNES pan 2
+27	0	NOTE	730	753	53	10	the bar after the port's loop
+27	0	PAN	730	730	114	114	SNES pan 18
+27	1	LOOP	672	768	the bar after the port's loop
+27	2	LOOP	672	768	the bar after the port's loop
+27	2	VOICE	0	0	69	69	the opening's birds: a sine on the wave channel, because the mixer adds a mirror image as loud as half the chirp
+27	2	VOL	0	0	127	127	the birds' velocities choose the channel's four levels
+27	2	BENDR	0	0	16	16	the birds slide by up to 14 semitones
+27	2	BENDR	377	377	6	6	as before, for the loop
+27	2	SLIDE	0	0	-2	-9	0	2	SNES slide by -14 semitones in 4 ticks; a row starts and ends in the middle of the first and the last tick that sounds
+27	2	SLIDE	8	8	-1	-4	0	2	SNES slide by -9 semitones in 6 ticks
+27	2	SLIDE	17	17	-1	-8	0	2	SNES slide by -9 semitones in 3 ticks
+27	2	SLIDE	25	25	-1	-4	0	2	SNES slide by -14 semitones in 8 ticks
+27	2	SLIDE	33	33	-2	-14	0	4	SNES slide by -14 semitones in 4 ticks
+27	2	SLIDE	45	45	-1	-7	0	2	SNES slide by -14 semitones in 5 ticks
+27	2	SLIDE	53	53	-1	-3	0	2	SNES slide by -5 semitones in 4 ticks
+27	2	SLIDE	61	61	-1	-6	0	4	SNES slide by -9 semitones in 7 ticks
+27	2	SLIDE	73	73	-1	-8	0	2	SNES slide by -9 semitones in 3 ticks
+27	2	SLIDE	81	81	-3	-9	0	2	SNES slide by -9 semitones in 2 ticks
+27	2	SLIDE	89	89	-1	-4	0	2	SNES slide by -14 semitones in 8 ticks
+27	2	SLIDE	97	97	-2	-9	0	2	SNES slide by -14 semitones in 4 ticks
+27	2	SLIDE	153	153	-1	-6	0	2	SNES slide by -14 semitones in 6 ticks
+27	2	SLIDE	161	161	0	-3	0	2	SNES slide by -5 semitones in 5 ticks
+27	2	SLIDE	169	169	-1	-4	0	2	SNES slide by -14 semitones in 8 ticks
+27	2	SLIDE	177	177	-1	-4	0	2	SNES slide by -7 semitones in 4 ticks
+27	2	SLIDE	185	185	-1	-7	0	2	SNES slide by -14 semitones in 5 ticks
+27	2	SLIDE	193	193	-1	-5	0	2	SNES slide by -5 semitones in 2 ticks
+27	2	SLIDE	201	201	-1	-4	0	2	SNES slide by -10 semitones in 7 ticks
+27	2	SLIDE	209	209	-1	-5	0	2	SNES slide by -10 semitones in 5 ticks
+27	3	LOOP	672	768	the bar after the port's loop
+27	3	VOICE	0	0	84	84	their soft second voice, as on track 0
+27	4	LOOP	672	768	the bar after the port's loop
+27	5	LOOP	672	768	the bar after the port's loop
+27	5	NOTE	682	685	46	32	the bar after the port's loop
+27	5	NOTE	690	693	46	32	the bar after the port's loop
+27	5	NOTE	698	701	46	25	the bar after the port's loop
+27	5	NOTE	706	709	46	20	the bar after the port's loop
+27	5	NOTE	714	717	46	20	the bar after the port's loop
+27	5	NOTE	722	725	46	20	the bar after the port's loop
+27	5	PAN	384	489	82	82	the birds change sides where they do on the SNES; pan 13
+27	5	PAN	490	585	25	25	SNES pan 4
+27	5	PAN	586	681	114	114	SNES pan 18
+27	5	PAN	682	682	25	25	SNES pan 4
+27	6	LOOP	672	768	the bar after the port's loop
+27	7	LOOP	672	768	the bar after the port's loop
+27	7	VOICE	0	0	70	70	the birds' echo: the softer sine
+27	7	VOL	0	0	127	127	as on track 2
+27	7	BENDR	0	0	16	16	as on track 2
+27	7	SLIDE	4	4	-2	-9	0	2	SNES slide by -14 semitones in 4 ticks
+27	7	SLIDE	29	29	-1	-4	0	2	SNES slide by -14 semitones in 8 ticks
+27	7	SLIDE	57	57	-1	-3	0	2	SNES slide by -5 semitones in 4 ticks
+27	7	SLIDE	77	77	-1	-8	0	2	SNES slide by -9 semitones in 3 ticks
+27	7	SLIDE	93	93	-1	-4	0	2	SNES slide by -14 semitones in 8 ticks
+27	7	SLIDE	101	101	-2	-9	0	2	SNES slide by -14 semitones in 4 ticks
+27	7	SLIDE	157	157	-1	-6	0	2	SNES slide by -14 semitones in 6 ticks
+27	7	SLIDE	173	173	-1	-4	0	2	SNES slide by -14 semitones in 8 ticks
+27	7	SLIDE	181	181	-1	-4	0	2	SNES slide by -7 semitones in 4 ticks
+27	7	SLIDE	189	189	-1	-7	0	2	SNES slide by -14 semitones in 5 ticks
+27	7	SLIDE	197	197	-1	-5	0	2	SNES slide by -5 semitones in 2 ticks
+27	7	SLIDE	205	205	-1	-4	0	2	SNES slide by -10 semitones in 7 ticks
 
 45,133	1	BENDR	455	1343	2	2	room for the slides, fine steps elsewhere
 45,133	1	SLIDE	455	599	-1	0	0	2	SNES pitch envelope
