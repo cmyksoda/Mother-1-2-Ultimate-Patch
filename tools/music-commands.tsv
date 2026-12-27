@@ -757,6 +757,7 @@
 
 170	3	TUNE	0	0	51	51	voice 30, 20 cents sharp of the SNES in the quiet opening; music-keys.tsv can't do it, because the loop brings another TUNE along
 
+173	0	VOICE	0	0	85	85	the opening's keys flow into each other; the copy of voice 15 from music-restore.tsv
 173	0	SLIDE	90	210	0	-2	3	12	SNES F1 (3, 12, -2) on ch 0, instrument 15, 9 notes
 173	0	SLIDE	234	234	0	-2	2	96	SNES F1 (2, 96, -2) on ch 0, instrument 15, 1 note
 173	0	LFODL	384	384	1	1	SNES vibrato (0, 3, 90)
@@ -796,6 +797,7 @@
 173	2	LFOS	384	384	4	4	SNES vibrato (0, 4, 190)
 173	2	MOD	0	0	0	0	the port's warble off: it stood in for the slides, the same on every note
 173	2	MOD	384	384	12	12	SNES vibrato (0, 4, 190)
+173	3	VOICE	0	0	85	85	their soft second voice, as on track 0
 173	3	BENDR	0	0	4	4	room for the slides
 173	3	SLIDE	242	242	0	-4	3	96	SNES F1 (3, 96, -4) on ch 3, instrument 15, 1 note
 173	3	SLIDE	396	612	0	-4	3	96	SNES F1 (3, 96, -4) on ch 3, instrument 32, 4 notes

@@ -83,12 +83,33 @@
 
 136	2	LENGTH	192	917	5	7	4	the SNES holds the bass's short notes for 4 of their 24 ticks
 
+144	2	LENGTH	0	2399	38	13	36	the SNES holds the bass up to the next note
+144	2	LENGTH	0	2399	38	14	24	same; where the next note comes later, this one has faded by then
+144	2	LENGTH	0	2399	38	20	36	same
+144	2	VELOCITY	96	192	38	76	51	key 52 was 4 dB over its SNES level; the other keys fit
+144	2	VELOCITY	864	960	38	76	51	same
+
 170	6	SHIFT	0	95	29	1	0	the bell, 93 cents flat of the SNES pitch here
 170	6	SHIFT	96	959	29	13	0	the bell, 1293 cents flat from here on, which made it clang; song 59 has the same row for it
 170	7	SHIFT	0	98	29	1	0	the bell's echo, like track 6
 170	7	SHIFT	99	959	29	13	0	the bell's echo, like track 6
 
-173	1	VELOCITY	420	564	32	48	62	loop: the SNES balance of the fading notes; the track's VOL is at 127 already
+173	0	VELOCITY	90	90	15	116	94	each key's level on the SNES, whose engine squares the velocities, so its keys differ more
+173	0	VELOCITY	102	102	15	104	74	same
+173	0	VELOCITY	114	114	15	92	64	same
+173	0	VELOCITY	138	186	15	104	71	same
+173	0	VELOCITY	150	198	15	92	58	same
+173	0	VELOCITY	162	210	15	76	45	same
+173	0	VELOCITY	234	234	15	92	75	same
+173	0	LENGTH	90	210	15	10	11	the SNES holds them for 10.7 of 12 ticks
+173	1	VELOCITY	420	564	32	48	62	loop: the SNES balance of the fading notes; the track has one VOL for intro and loop
+173	3	VELOCITY	98	98	15	116	110	the same for the keys' soft second voice
+173	3	VELOCITY	110	110	15	104	83	same
+173	3	VELOCITY	122	122	15	92	57	same
+173	3	VELOCITY	146	194	15	104	81	same
+173	3	VELOCITY	158	206	15	92	57	same
+173	3	VELOCITY	170	242	15	76	43	same
+173	3	LENGTH	98	218	15	10	11	same
 173	4	LENGTH	102	150	9	44	48	the SNES joins the opening's chords; the port left a hole of 70 ms in front of each
 173	4	LENGTH	198	198	9	32	36	same, a shorter chord
 173	5	LENGTH	104	152	9	44	48	same, second chord voice

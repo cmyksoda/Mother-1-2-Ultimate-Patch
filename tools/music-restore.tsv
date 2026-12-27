@@ -37,4 +37,6 @@ copy	27	84	15	200	0	255	185	the opening's keys: on the SNES the echo carries eac
 glide	27	58	34	46	65	-4	85	the loop's birds: the SNES whistle with the average of its slides; the port's chirp was 5 semitones lower and half as long. Only this song plays the voice
 sine	27	69	10	150	the opening's birds: no mirror image there, where nothing covers it; as loud as on the SNES
 sine	27	70	4	150	their echo on track 7, 14 dB softer
-wave	95	7	7	17876	255	0	231	127	The SNES brass organ (one 32-sample cycle) instead of a different 5,111-sample wave; the rate lands the port's note keys on the SNES pitch
+wave	95	7	7	17876	255	0	231	195	The SNES brass organ (one 32-sample cycle) instead of a different 5,111-sample wave; the rate lands the port's note keys on the SNES pitch; the release carries each note over to the next one, as the SNES's echo does
+copy	173	85	15	200	0	255	170	the opening's keys flow into each other, as in song 27; the SNES's echo is stronger here, so they are also held longer (LENGTH rows in music-notes.tsv)
+envelope	144	38	128	236	0	165	the bass: SNES inst 28 fades with sustain rate 18 (measured: 0.2 s); the port played it flat and stopped it halfway. The softer first frame hides the port's one-tick notes, which the SNES doesn't have. Only this song plays the voice
