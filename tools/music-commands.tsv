@@ -430,31 +430,31 @@
 92	7	BEND	473	479	3	43	SNES note 67 overflows
 92	7	BEND	480	488	43	43	SNES note 67 overflows
 
-104	1	VOL	2498	2498	80	80	the SNES turns the snare up when the bass comes in
-104	1	VOL	2886	2886	66	66	and down a little here
+104	1	VOL	2498	2498	72	72	the SNES turns the snare up when the bass comes in; the whole song is 0.9 dB softer
+104	1	VOL	2886	2886	60	60	and down a little here; the whole song is 0.9 dB softer
 104	2	TUNE	0	0	64	64	the first part has no TUNE of its own; the second one's would last past the loop
 104	2	VOICE	2498	2498	16	16	the closed hi-hat with a wave for its height
-104	2	VOL	2498	2498	43	43	as loud as on the SNES
+104	2	VOL	2498	2498	39	39	as loud as on the SNES; the whole song is 0.9 dB softer
 104	2	VOICE	2882	2882	20	20	a fill of lower notes with the plain wave
-104	2	VOL	2882	2882	49	49	the track's own volume
+104	2	VOL	2882	2882	44	44	the track's own volume
 104	2	VOICE	2896	2896	19	19	the closed hi-hat plays higher from here on, with the wave for that
-104	2	VOL	2896	2896	78	78	as loud as on the SNES; this wave is thinner
+104	2	VOL	2896	2896	70	70	as loud as on the SNES; this wave is thinner; the whole song is 0.9 dB softer
 104	2	VOICE	3283	3283	20	20	another fill of lower notes
-104	2	VOL	3283	3283	49	49	the track's own volume
+104	2	VOL	3283	3283	44	44	the track's own volume
 104	2	VOICE	3290	3290	19	19	back after the fill
-104	2	VOL	3290	3290	78	78	back after the fill
+104	2	VOL	3290	3290	70	70	back after the fill
 104	4	VOL	0	193	0	0	this copy of the riff is silent on the SNES until the beat comes in
-104	4	VOL	194	194	25	25	SNES volume 100; it was 2 to 5 dB too quiet
-104	4	VOL	386	386	36	36	SNES volume 120
-104	4	VOL	1154	1154	25	25	SNES volume 100
+104	4	VOL	194	194	23	23	SNES volume 100; it was 2 to 5 dB too quiet; the whole song is 0.9 dB softer
+104	4	VOL	386	386	32	32	SNES volume 120; the whole song is 0.9 dB softer
+104	4	VOL	1154	1154	23	23	SNES volume 100; the whole song is 0.9 dB softer
 104	4	TUNE	2114	2114	51	51	the quick arpeggio and the bass after it, 20 cents sharp of the SNES pitch
 104	4	TUNE	2896	2896	64	64	the open hi-hat is in tune
 104	5	TUNE	0	0	45	45	the bass, 29 cents sharp of the SNES pitch
 104	5	TUNE	2114	2114	34	34	the lower plucks, 47 cents sharp with their +24 semitones
-104	5	VOL	2498	2498	18	18	the SNES turns the lower plucks down here
+104	5	VOL	2498	2498	16	16	the SNES turns the lower plucks down here; the whole song is 0.9 dB softer
 104	5	TUNE	2896	2896	45	45	the bass again
 104	6	VOICE	2114	2125	26	26	these plucks play higher than track 5's and need a wave of their own
-104	6	VOL	2498	2498	16	16	the SNES turns the lower plucks down here
+104	6	VOL	2498	2498	14	14	the SNES turns the lower plucks down here; the whole song is 0.9 dB softer
 
 136	0	VOICE	0	0	1	1	the copy of voice 30 that fades, from music-restore.tsv
 136	3	LFODL	0	0	0	0	the wobble never waits

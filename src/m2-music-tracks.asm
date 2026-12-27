@@ -103,10 +103,15 @@
 .org 0x826ba1e :: .byte 20 //song 24 track 0: PAN 107 -> 20
 //song 24 track 3: voice 30 -12 st -9/64 (320 bytes)
 .org 0x826be9c :: dw 0x8d6230c
-//song 25 track 0: voice 19 +2 st +0/64 (148 bytes)
+//song 25 track 0: voice 19 +2 st +0/64, scale (148 bytes)
 .org 0x826c614 :: dw 0x8d6244c
-//song 25 track 1: voice 31 -8 st +0/64 (188 bytes)
+//song 25 track 1: voice 31 -8 st +0/64, scale (188 bytes)
 .org 0x826c618 :: dw 0x8d624e0
+.org 0x826bffb :: .byte 51 //song 25 track 2: VOL 59 -> 51
+.org 0x826c03b :: .byte 77 //song 25 track 3: VOL 89 -> 77
+.org 0x826c33d :: .byte 61 //song 25 track 4: VOL 71 -> 61
+.org 0x826c42f :: .byte 67 //song 25 track 5: VOL 78 -> 67
+.org 0x826c522 :: .byte 74 //song 25 track 6: VOL 86 -> 74
 //song 27 track 0: LFODL, LFOS, LOOP, MOD, NOTE, PAN, VELOCITY, VOICE, scale (140 bytes)
 .org 0x826cc74 :: dw 0x8d6259c
 //song 27 track 1: LOOP, scale (56 bytes)
@@ -165,21 +170,22 @@
 .org 0x826dcd9 :: .byte 108 //song 31 track 5: PAN 19 -> 108
 .org 0x826dcdf :: .byte 64 //song 31 track 5: PAN 63 -> 64
 .org 0x826dce8 :: .byte 20 //song 31 track 5: PAN 107 -> 20
-.org 0x826e8a4 :: .byte 91 //song 40 track 1: VOL 64 -> 91
-.org 0x826eb9b :: .byte 53 //song 40 track 2: VOL 95 -> 53
-.org 0x826ecab :: .byte 127 //song 40 track 3: VOL 69 -> 127
-.org 0x826ecc5 :: .byte 87 //song 40 track 3: VOL 47 -> 87
-.org 0x826edfb :: .byte 68 //song 40 track 4: VOL 95 -> 68
-.org 0x826ee60 :: .byte 62 //song 40 track 4: VOL 86 -> 62
-.org 0x826ee89 :: .byte 49 //song 40 track 4: VOL 69 -> 49
-.org 0x826eeda :: .byte 70 //song 40 track 5: VOL 95 -> 70
-.org 0x826ef43 :: .byte 63 //song 40 track 5: VOL 86 -> 63
-.org 0x826ef6d :: .byte 25 //song 40 track 5: VOL 34 -> 25
-.org 0x826efc1 :: .byte 111 //song 40 track 6: VOL 86 -> 111
-.org 0x826f022 :: .byte 55 //song 40 track 6: VOL 43 -> 55
-.org 0x826f049 :: .byte 22 //song 40 track 6: VOL 17 -> 22
-.org 0x826f091 :: .byte 127 //song 40 track 7: VOL 86 -> 127
-.org 0x826f0c4 :: .byte 64 //song 40 track 7: VOL 43 -> 64
+.org 0x826e78f :: .byte 90 //song 40 track 0: VOL 110 -> 90
+.org 0x826e8a4 :: .byte 75 //song 40 track 1: VOL 64 -> 75
+.org 0x826eb9b :: .byte 44 //song 40 track 2: VOL 95 -> 44
+.org 0x826ecab :: .byte 104 //song 40 track 3: VOL 69 -> 104
+.org 0x826ecc5 :: .byte 71 //song 40 track 3: VOL 47 -> 71
+.org 0x826edfb :: .byte 56 //song 40 track 4: VOL 95 -> 56
+.org 0x826ee60 :: .byte 51 //song 40 track 4: VOL 86 -> 51
+.org 0x826ee89 :: .byte 41 //song 40 track 4: VOL 69 -> 41
+.org 0x826eeda :: .byte 58 //song 40 track 5: VOL 95 -> 58
+.org 0x826ef43 :: .byte 52 //song 40 track 5: VOL 86 -> 52
+.org 0x826ef6d :: .byte 21 //song 40 track 5: VOL 34 -> 21
+.org 0x826efc1 :: .byte 90 //song 40 track 6: VOL 86 -> 90
+.org 0x826f022 :: .byte 45 //song 40 track 6: VOL 43 -> 45
+.org 0x826f049 :: .byte 18 //song 40 track 6: VOL 17 -> 18
+.org 0x826f091 :: .byte 105 //song 40 track 7: VOL 86 -> 105
+.org 0x826f0c4 :: .byte 52 //song 40 track 7: VOL 43 -> 52
 .org 0x827061a :: .byte 64 //song 42 track 5: PAN 63 -> 64
 .org 0x827066e :: .byte 96 //song 42 track 5: PAN 31 -> 96
 .org 0x827068e :: .byte 32 //song 42 track 5: PAN 95 -> 32
@@ -250,13 +256,21 @@
 .org 0x827bdd4 :: dw 0x8d64c08
 //song 62 track 6: voice 27 -10 st +23/64 (328 bytes)
 .org 0x827bdd8 :: dw 0x8d64d34
+.org 0x827bde3 :: .byte 75 //song 63 track 0: VOL 105 -> 75
+.org 0x827bf55 :: .byte 59 //song 63 track 1: VOL 82 -> 59
 .org 0x827bf57 :: .byte 115 //song 63 track 1: PAN 12 -> 115
 .org 0x827bfb3 :: .byte 115 //song 63 track 1: PAN 12 -> 115
+.org 0x827c01f :: .byte 35 //song 63 track 1: VOL 49 -> 35
 .org 0x827c059 :: .byte 115 //song 63 track 1: PAN 12 -> 115
-//song 63 track 3: voice 8 -12 st -13/64 (628 bytes)
+.org 0x827c08f :: .byte 75 //song 63 track 2: VOL 105 -> 75
+//song 63 track 3: voice 8 -12 st -13/64, scale (628 bytes)
 .org 0x827c8c4 :: dw 0x8d64e7c
-//song 63 track 5: voice 21 -12 st +0/64 (152 bytes)
+.org 0x827c505 :: .byte 59 //song 63 track 4: VOL 82 -> 59
+.org 0x827c5e0 :: .byte 59 //song 63 track 4: VOL 82 -> 59
+//song 63 track 5: voice 21 -12 st +0/64, scale (152 bytes)
 .org 0x827c8cc :: dw 0x8d650f0
+.org 0x827c6e5 :: .byte 35 //song 63 track 6: VOL 49 -> 35
+.org 0x827c7d6 :: .byte 64 //song 63 track 6: VOL 90 -> 64
 //song 64 track 0: voice 31 -1 st +0/64 (368 bytes)
 .org 0x827d544 :: dw 0x8d65188
 //song 64 track 6: voice 27 -5 st +25/64 (468 bytes)
@@ -275,13 +289,17 @@
 .org 0x827e8d0 :: dw 0x8d65794
 //song 67 track 6: voice 35 +2 st -8/64 (144 bytes)
 .org 0x827e8d4 :: dw 0x8d65818
-//song 68 track 0: voice 27 +13 st -30/64 (380 bytes)
+//song 68 track 0: voice 27 +13 st -30/64, scale (380 bytes)
 .org 0x827f678 :: dw 0x8d658a8
-//song 68 track 3: voice 15 -12 st +0/64 (512 bytes)
+.org 0x827ea54 :: .byte 95 //song 68 track 1: VOL 100 -> 95
+.org 0x827eb8b :: .byte 41 //song 68 track 1: VOL 43 -> 41
+.org 0x827ec32 :: .byte 95 //song 68 track 2: VOL 100 -> 95
+//song 68 track 3: voice 15 -12 st +0/64, scale (512 bytes)
 .org 0x827f684 :: dw 0x8d65a24
-//song 68 track 5: voice 15 -12 st +13/64, voice 30 +12 st +0/64 (380 bytes)
+.org 0x827ef38 :: .byte 95 //song 68 track 4: VOL 100 -> 95
+//song 68 track 5: voice 15 -12 st +13/64, voice 30 +12 st +0/64, scale (380 bytes)
 .org 0x827f68c :: dw 0x8d65c24
-//song 68 track 6: voice 15 -12 st +0/64 (520 bytes)
+//song 68 track 6: voice 15 -12 st +0/64, scale (520 bytes)
 .org 0x827f690 :: dw 0x8d65da0
 //song 71 track 0: voice 31 -4 st +0/64 (52 bytes)
 .org 0x827fab4 :: dw 0x8d65fa8
@@ -353,11 +371,14 @@
 .org 0x8280409 :: .byte 115 //song 74 track 3: PAN 12 -> 115
 .org 0x8280438 :: .byte 13 //song 74 track 3: PAN 114 -> 13
 .org 0x828043c :: .byte 115 //song 74 track 3: PAN 12 -> 115
-.org 0x82805cf :: .byte 62 //song 76 track 0: VOL 50 -> 62
-.org 0x828074f :: .byte 127 //song 76 track 1: VOL 70 -> 127
-.org 0x82809b0 :: .byte 70 //song 76 track 3: VOL 110 -> 70
-.org 0x8280cfb :: .byte 92 //song 76 track 6: VOL 75 -> 92
-.org 0x8280dfa :: .byte 99 //song 76 track 7: VOL 50 -> 99
+.org 0x82805cf :: .byte 55 //song 76 track 0: VOL 50 -> 55
+.org 0x828074f :: .byte 114 //song 76 track 1: VOL 70 -> 114
+.org 0x8280843 :: .byte 89 //song 76 track 2: VOL 100 -> 89
+.org 0x82809b0 :: .byte 62 //song 76 track 3: VOL 110 -> 62
+.org 0x8280b57 :: .byte 89 //song 76 track 4: VOL 100 -> 89
+.org 0x8280c34 :: .byte 89 //song 76 track 5: VOL 100 -> 89
+.org 0x8280cfb :: .byte 82 //song 76 track 6: VOL 75 -> 82
+.org 0x8280dfa :: .byte 88 //song 76 track 7: VOL 50 -> 88
 //song 77 track 1: voice 30 -5 st +9/64 (164 bytes)
 .org 0x828166c :: dw 0x8d66148
 //song 77 track 2: voice 29 -1 st +0/64 (172 bytes)
@@ -419,9 +440,19 @@
 .org 0x8286f18 :: dw 0x8d67528
 //song 86 track 4: voice 8 -12 st -8/64 (740 bytes)
 .org 0x8286f20 :: dw 0x8d678cc
-//song 87 track 3: voice 30 +0 st -9/64 (408 bytes)
+.org 0x8286f37 :: .byte 75 //song 87 track 0: VOL 85 -> 75
+.org 0x8286ffa :: .byte 106 //song 87 track 1: VOL 120 -> 106
+.org 0x82870a3 :: .byte 62 //song 87 track 2: VOL 70 -> 62
+//song 87 track 3: voice 30 +0 st -9/64, scale (408 bytes)
 .org 0x8287744 :: dw 0x8d67bb0
-//song 87 track 7: voice 27 -7 st +0/64 (324 bytes)
+.org 0x82872f5 :: .byte 58 //song 87 track 4: VOL 66 -> 58
+.org 0x8287304 :: .byte 58 //song 87 track 4: VOL 66 -> 58
+.org 0x828734f :: .byte 75 //song 87 track 4: VOL 85 -> 75
+.org 0x828746a :: .byte 58 //song 87 track 5: VOL 66 -> 58
+.org 0x828747c :: .byte 58 //song 87 track 5: VOL 66 -> 58
+.org 0x8287533 :: .byte 58 //song 87 track 6: VOL 66 -> 58
+.org 0x8287541 :: .byte 58 //song 87 track 6: VOL 66 -> 58
+//song 87 track 7: voice 27 -7 st +0/64, scale (324 bytes)
 .org 0x8287754 :: dw 0x8d67d48
 //song 89 track 6: voice 13 -1 st +0/64 (292 bytes)
 .org 0x8288368 :: dw 0x8d67e8c
@@ -473,13 +504,21 @@
 .org 0x828a33c :: dw 0x8d69204
 //song 92 track 7: voice 8 +4 st -13/64, BEND, BENDR, KEYSH, SLIDE, VOL (1652 bytes)
 .org 0x828a340 :: dw 0x8d69344
-//song 94 track 0: voice 2 +12 st +0/64, voice 31 -1 st +0/64 (1240 bytes)
+//song 94 track 0: voice 2 +12 st +0/64, voice 31 -1 st +0/64, scale (1240 bytes)
 .org 0x828dc6c :: dw 0x8d699b8
-//song 94 track 1: voice 30 -6 st +13/64 (1116 bytes)
+//song 94 track 1: voice 30 -6 st +13/64, scale (1116 bytes)
 .org 0x828dc70 :: dw 0x8d69e90
-//song 94 track 2: voice 29 -1 st +0/64 (1240 bytes)
+//song 94 track 2: voice 29 -1 st +0/64, scale (1240 bytes)
 .org 0x828dc74 :: dw 0x8d6a2ec
-//song 94 track 7: voice 29 -1 st +0/64, voice 4 -12 st +0/64 (1380 bytes)
+.org 0x828c211 :: .byte 95 //song 94 track 3: VOL 110 -> 95
+.org 0x828c93b :: .byte 82 //song 94 track 4: VOL 95 -> 82
+.org 0x828c98e :: .byte 52 //song 94 track 4: VOL 60 -> 52
+.org 0x828cadf :: .byte 37 //song 94 track 4: VOL 43 -> 37
+.org 0x828caf4 :: .byte 52 //song 94 track 4: VOL 60 -> 52
+.org 0x828cd52 :: .byte 74 //song 94 track 5: VOL 86 -> 74
+.org 0x828cdbc :: .byte 52 //song 94 track 5: VOL 60 -> 52
+.org 0x828d19f :: .byte 59 //song 94 track 6: VOL 69 -> 59
+//song 94 track 7: voice 29 -1 st +0/64, voice 4 -12 st +0/64, scale (1380 bytes)
 .org 0x828dc88 :: dw 0x8d6a7c4
 .org 0x828dffb :: .byte 81 //song 95 track 0: VOL 47 -> 81
 //song 96 track 3: voice 28 +1 st +0/64 (520 bytes)
@@ -512,9 +551,12 @@
 .org 0x82945ac :: dw 0x8d6be7c
 //song 102 track 6: voice 11 -1 st +0/64, mirror (68 bytes)
 .org 0x82945b4 :: dw 0x8d6bef0
-//song 104 track 1: SHIFT, VELOCITY, VOL (1404 bytes)
+.org 0x829562f :: .byte 81 //song 104 track 0: VOL 90 -> 81
+.org 0x8295688 :: .byte 18 //song 104 track 0: VOL 20 -> 18
+.org 0x82956af :: .byte 95 //song 104 track 0: VOL 105 -> 95
+//song 104 track 1: SHIFT, VELOCITY, VOL, scale (1404 bytes)
 .org 0x8296b98 :: dw 0x8d6bf34
-//song 104 track 2: SHIFT, TUNE, VELOCITY, VOICE, VOL (1056 bytes)
+//song 104 track 2: SHIFT, TUNE, VELOCITY, VOICE, VOL, scale (1056 bytes)
 .org 0x8296b9c :: dw 0x8d6c4b0
 //song 104 track 3: voice 30 -1 st +14/64, voice 31 -1 st +14/64, voice 32 -1 st +14/64, voice 33 -1 st +14/64, voice 34 -1 st +14/64, voice 36 -1 st +14/64, SHIFT, scale (2000 bytes)
 .org 0x8296ba0 :: dw 0x8d6c8d0
@@ -637,6 +679,12 @@
 .org 0x8299979 :: .byte 115 //song 109 track 6: PAN 12 -> 115
 .org 0x829997e :: .byte 64 //song 109 track 6: PAN 63 -> 64
 .org 0x8299983 :: .byte 26 //song 109 track 6: PAN 101 -> 26
+.org 0x82999b7 :: .byte 72 //song 110 track 0: VOL 100 -> 72
+.org 0x82999c3 :: .byte 25 //song 110 track 0: VOL 35 -> 25
+.org 0x82999ca :: .byte 14 //song 110 track 1: VOL 20 -> 14
+.org 0x82999e8 :: .byte 72 //song 110 track 3: VOL 100 -> 72
+.org 0x82999f7 :: .byte 86 //song 110 track 4: VOL 120 -> 86
+.org 0x8299a08 :: .byte 86 //song 110 track 5: VOL 120 -> 86
 .org 0x8299a0a :: .byte 13 //song 110 track 5: PAN 114 -> 13
 .org 0x8299a10 :: .byte 115 //song 110 track 5: PAN 12 -> 115
 .org 0x8299a15 :: .byte 13 //song 110 track 5: PAN 114 -> 13
@@ -656,6 +704,7 @@
 .org 0x8299a6c :: .byte 115 //song 110 track 5: PAN 12 -> 115
 .org 0x8299a71 :: .byte 64 //song 110 track 5: PAN 63 -> 64
 .org 0x8299a76 :: .byte 26 //song 110 track 5: PAN 101 -> 26
+.org 0x8299a84 :: .byte 54 //song 110 track 6: VOL 75 -> 54
 .org 0x8299a86 :: .byte 115 //song 110 track 6: PAN 12 -> 115
 .org 0x8299a8c :: .byte 13 //song 110 track 6: PAN 114 -> 13
 .org 0x8299a91 :: .byte 115 //song 110 track 6: PAN 12 -> 115
@@ -693,10 +742,18 @@
 .org 0x829ec99 :: .byte 64 //song 123 track 7: PAN 63 -> 64
 //song 128 track 2: voice 4 -12 st +0/64 (440 bytes)
 .org 0x82a0c6c :: dw 0x8d6f0c0
-//song 130 track 1: voice 30 -5 st +9/64 (148 bytes)
+.org 0x82a190f :: .byte 48 //song 130 track 0: VOL 54 -> 48
+//song 130 track 1: voice 30 -5 st +9/64, scale (148 bytes)
 .org 0x82a1e08 :: dw 0x8d6f278
-//song 130 track 2: voice 29 -1 st +0/64 (168 bytes)
+//song 130 track 2: voice 29 -1 st +0/64, scale (168 bytes)
 .org 0x82a1e0c :: dw 0x8d6f30c
+.org 0x82a1b39 :: .byte 101 //song 130 track 3: VOL 115 -> 101
+.org 0x82a1c42 :: .byte 48 //song 130 track 4: VOL 54 -> 48
+.org 0x82a1cc7 :: .byte 95 //song 130 track 5: VOL 108 -> 95
+.org 0x82a1cf5 :: .byte 95 //song 130 track 5: VOL 108 -> 95
+.org 0x82a1d11 :: .byte 48 //song 130 track 5: VOL 54 -> 48
+.org 0x82a1d94 :: .byte 56 //song 130 track 5: VOL 63 -> 56
+.org 0x82a1db4 :: .byte 79 //song 130 track 6: VOL 90 -> 79
 .org 0x82a1e27 :: .byte 50 //song 131 track 0: VOL 41 -> 50
 .org 0x82a1ef9 :: .byte 127 //song 131 track 1: VOL 105 -> 127
 .org 0x82a2040 :: .byte 75 //song 131 track 2: VOL 57 -> 75
@@ -919,14 +976,21 @@
 .org 0x82a5f2a :: .byte 77 //song 144 track 3: PAN 50 -> 77
 .org 0x82a5f85 :: .byte 45 //song 144 track 3: PAN 82 -> 45
 .org 0x82a5f8b :: .byte 64 //song 144 track 3: PAN 63 -> 64
+.org 0x82a6117 :: .byte 68 //song 145 track 0: VOL 86 -> 68
 .org 0x82a6119 :: .byte 64 //song 145 track 0: PAN 63 -> 64
 .org 0x82a6168 :: .byte 64 //song 145 track 0: PAN 63 -> 64
 .org 0x82a6171 :: .byte 96 //song 145 track 0: PAN 31 -> 96
 .org 0x82a6177 :: .byte 13 //song 145 track 0: PAN 114 -> 13
 .org 0x82a617e :: .byte 115 //song 145 track 0: PAN 12 -> 115
 .org 0x82a6185 :: .byte 45 //song 145 track 0: PAN 82 -> 45
-//song 145 track 2: voice 8 -12 st -10/64 (180 bytes)
+.org 0x82a6195 :: .byte 79 //song 145 track 1: VOL 100 -> 79
+//song 145 track 2: voice 8 -12 st -10/64, scale (180 bytes)
 .org 0x82a66d4 :: dw 0x8d70f4c
+.org 0x82a6330 :: .byte 74 //song 145 track 3: VOL 94 -> 74
+.org 0x82a6390 :: .byte 61 //song 145 track 4: VOL 78 -> 61
+.org 0x82a6556 :: .byte 55 //song 145 track 5: VOL 70 -> 55
+.org 0x82a65de :: .byte 24 //song 145 track 6: VOL 31 -> 24
+.org 0x82a6668 :: .byte 74 //song 145 track 7: VOL 94 -> 74
 .org 0x82a666a :: .byte 32 //song 145 track 7: PAN 95 -> 32
 .org 0x82a6670 :: .byte 96 //song 145 track 7: PAN 31 -> 96
 .org 0x82a6675 :: .byte 32 //song 145 track 7: PAN 95 -> 32
