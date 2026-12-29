@@ -124,14 +124,6 @@ scale	25	4	-1.3	0	999999	same
 scale	25	5	-1.3	0	999999	same
 scale	25	6	-1.3	0	999999	same
 
-scale	63	0	-2.9	0	999999	the whole song is 2.9 dB softer, so that the mixer doesn't overflow
-scale	63	1	-2.9	0	999999	same
-scale	63	2	-2.9	0	999999	same
-scale	63	3	-2.9	0	999999	same
-scale	63	4	-2.9	0	999999	same
-scale	63	5	-2.9	0	999999	same
-scale	63	6	-2.9	0	999999	same
-
 scale	68	0	-0.4	0	999999	the whole song is 0.4 dB softer, so that the mixer doesn't overflow
 scale	68	1	-0.4	0	999999	same
 scale	68	2	-0.4	0	999999	same

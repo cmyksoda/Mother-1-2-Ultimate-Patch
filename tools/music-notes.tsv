@@ -35,6 +35,23 @@
 27	7	VELOCITY	4	213	58	8	0	SNES velocity 7: silent there
 27	7	LENGTH	4	213	58	4	3	as on track 2
 
+63	0	VELOCITY	0	1445	29	116	105	the SNES squares its velocities, so its soft notes are softer
+63	0	VELOCITY	0	1445	29	104	83	the SNES squares its velocities, so its soft notes are softer
+63	0	VELOCITY	0	1445	29	92	63	the SNES squares its velocities, so its soft notes are softer
+63	0	VELOCITY	0	1445	29	64	32	the SNES squares its velocities, so its soft notes are softer
+63	1	VELOCITY	486	1445	31	48	31	a VOL under 10 could drop out of the mixer
+63	2	VELOCITY	0	293	0	12	6	the SNES squares its velocities, so its soft notes are softer
+63	3	VELOCITY	294	1445	8	56	105	louder than the track's VOL alone can make it
+63	3	VELOCITY	294	1445	8	32	63	the port wrote this part softer than the SNES's squared velocities
+63	4	VELOCITY	0	293	31	20	40	louder than the track's VOL alone can make it
+63	4	VELOCITY	0	293	31	16	24	the port wrote this part softer than the SNES's squared velocities
+63	5	VELOCITY	0	1445	21	116	105	the SNES squares its velocities, so its soft notes are softer
+63	5	VELOCITY	0	1445	21	76	46	the SNES squares its velocities, so its soft notes are softer
+63	5	VELOCITY	0	1445	21	28	5	the SNES squares its velocities, so its soft notes are softer
+63	5	VELOCITY	0	1445	21	12	1	the SNES squares its velocities, so its soft notes are softer
+63	6	VELOCITY	0	293	31	48	56	the SNES plays this note like the ones around it
+63	6	VELOCITY	486	1445	28	88	56	the SNES squares its velocities, so its soft notes are softer
+
 78	1	SHIFT	0	3552	30	-5	0	snare, 487 cents sharp of the SNES pitch
 78	6	SHIFT	0	96	2	12	0	the top line of the opening hits plays an octave flat (GBA 438 Hz, SNES 883 Hz); the voice's other notes are in tune
 78	6	SHIFT	2016	2280	2	12	0	five more notes of that line with the same octave missing
