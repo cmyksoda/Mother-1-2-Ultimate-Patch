@@ -1037,6 +1037,76 @@
 
 170	3	TUNE	0	0	51	51	voice 30, 20 cents sharp of the SNES in the quiet opening; music-keys.tsv can't do it, because the loop brings another TUNE along
 
+171	1	LFODL	84	84	2	2	SNES vibrato (2, 42, 120)
+171	1	LFOS	84	84	42	42	same
+171	1	MOD	84	84	8	8	same
+171	1	PAN	184	279	0	0	SNES pan 8; so soft that its other side rounds to nothing
+171	1	PAN	280	375	0	0	SNES pan 2
+171	1	PAN	376	471	127	127	SNES pan 15
+171	1	PAN	472	567	0	0	SNES pan 2
+171	1	PAN	568	663	32	32	SNES pan 8
+171	1	PAN	664	791	0	0	SNES pan 2
+171	1	PAN	792	1535	0	0	SNES pan 8; so soft that its other side rounds to nothing
+171	3	LFODL	0	0	6	6	SNES vibrato (6, 30, 60)
+171	3	LFOS	0	0	30	30	same
+171	3	MOD	0	0	4	4	same
+171	3	PAN	72	72	50	50	the track's own side, after the loop too; SNES pan 8
+171	3	PAN	444	647	127	127	the plucks, SNES pan 15; so soft that their other side rounds to nothing
+171	3	PAN	1080	1187	127	127	same
+171	3	SLIDE	72	1212	-0.5	0	0	1	SNES pitch envelope: every note slides up a semitone in 1 tick
+171	3	VOICE	72	72	2	2	the notes flow into each other; the copy of voice 27 from music-restore.tsv
+171	3	VOICE	168	168	27	27	a quick turn on the port's own voice: its notes are held almost up to the next one already, and the copy's longer release blurs them
+171	3	VOICE	180	180	2	2	back to the copy
+171	3	VOICE	312	312	27	27	a quick turn again
+171	3	VOICE	324	324	2	2	back to the copy
+171	3	VOICE	648	648	2	2	same, after the plucks on voice 8
+171	3	VOICE	744	744	27	27	a quick turn again
+171	3	VOICE	756	756	2	2	back to the copy
+171	3	VOICE	888	888	27	27	a quick turn again
+171	3	VOICE	900	900	2	2	back to the copy
+171	3	VOL	444	444	40	40	the plucks are all on one side now, which is louder; this keeps them just under their SNES level
+171	3	VOL	648	648	48	48	back for the tune
+171	3	VOL	1080	1080	40	40	the plucks again
+171	3	VOL	1188	1188	38	38	the last three low notes were 2 dB over their SNES level; they part there too, so they stay on the port's own voice
+171	4	LFODL	0	0	12	12	SNES vibrato (12, 28, 70)
+171	4	LFOS	0	0	28	28	same
+171	4	MOD	0	0	4	4	same
+171	4	SLIDE	72	1188	-0.75	0	0	1.5	SNES pitch envelope: every note slides up a semitone in 2 ticks
+171	4	VOICE	0	0	1	1	the lead's notes flow into each other; the copy of voice 0 from music-restore.tsv
+171	5	LFODL	0	0	3	3	SNES vibrato (3, 29, 80)
+171	5	LFOS	0	0	29	29	same
+171	5	MOD	0	0	5	5	same
+171	5	SLIDE	90	1230	-0.5	0	0	1	SNES pitch envelope, as on track 3
+171	5	VOICE	72	72	2	2	the echo of track 3, on the same voice
+171	5	VOICE	666	666	2	2	same
+171	6	LFODL	0	0	2	2	SNES vibrato (2, 42, 120)
+171	6	LFOS	0	0	42	42	same
+171	6	MOD	0	0	8	8	same
+171	6	PAN	72	167	64	64	SNES pan 10
+171	6	PAN	168	263	127	127	SNES pan 12; so soft that its other side rounds to nothing
+171	6	PAN	264	295	64	64	SNES pan 10
+171	6	PAN	296	359	1	1	its echo, SNES pan 2
+171	6	PAN	360	391	64	64	SNES pan 10
+171	6	PAN	392	455	127	127	its echo, SNES pan 18
+171	6	PAN	456	487	64	64	SNES pan 10
+171	6	PAN	488	551	1	1	its echo, SNES pan 2
+171	6	PAN	552	583	85	85	SNES pan 12
+171	6	PAN	584	647	127	127	its echo, SNES pan 18
+171	6	PAN	648	679	64	64	SNES pan 10
+171	6	PAN	680	775	127	127	its echo, SNES pan 18
+171	6	PAN	776	967	85	85	SNES pan 12
+171	6	PAN	968	1031	127	127	its echo, SNES pan 18
+171	6	PAN	1032	1063	64	64	SNES pan 10
+171	6	PAN	1064	1127	1	1	its echo, SNES pan 2
+171	6	PAN	1128	1159	64	64	SNES pan 10
+171	6	PAN	1160	1223	127	127	its echo, SNES pan 18
+171	6	PAN	1224	1255	64	64	SNES pan 10
+171	6	PAN	1256	1319	1	1	its echo, SNES pan 2
+171	6	PAN	1320	1351	85	85	SNES pan 12
+171	6	PAN	1352	1415	127	127	its echo, SNES pan 18
+171	6	PAN	1416	1447	64	64	SNES pan 10
+171	6	PAN	1448	1535	127	127	its echo, SNES pan 18
+
 173	0	VOICE	0	0	85	85	the opening's keys flow into each other; the copy of voice 15 from music-restore.tsv
 173	0	SLIDE	90	210	0	-2	3	12	SNES F1 (3, 12, -2) on ch 0, instrument 15, 9 notes
 173	0	SLIDE	234	234	0	-2	2	96	SNES F1 (2, 96, -2) on ch 0, instrument 15, 1 note

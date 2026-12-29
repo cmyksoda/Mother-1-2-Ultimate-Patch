@@ -142,6 +142,23 @@
 170	7	SHIFT	0	98	29	1	0	the bell's echo, like track 6
 170	7	SHIFT	99	959	29	13	0	the bell's echo, like track 6
 
+171	1	VELOCITY	88	824	45	8	1	this bell's last echo is silent on the SNES
+171	1	VELOCITY	88	824	45	20	1	its first echo too
+171	1	VELOCITY	88	824	45	96	76	the SNES plays low bells no louder than high ones
+171	1	VELOCITY	792	792	45	56	18	a soft bell at its SNES level
+171	3	SHIFT	1188	1212	27	-12	0	the last three notes, an octave over the SNES
+171	3	LENGTH	444	1176	8	6	5	the SNES holds the plucks for 5 ticks; with 6 each one ran into its echo on track 5, and that into the next pluck
+171	4	VELOCITY	72	1188	0	127	100	the lead has one velocity for all its notes, as on the SNES; the port made low notes louder. 100 is the SNES level with the new voice
+171	4	VELOCITY	72	1188	0	116	100	same
+171	4	VELOCITY	72	1188	0	96	100	same
+171	5	SHIFT	1206	1230	27	-12	0	their echo, as on track 3
+171	5	VELOCITY	90	1230	27	72	114	the tune's echo was 4 dB under its SNES level
+171	5	LENGTH	462	1194	8	6	5	the plucks' echo, as on track 3
+171	6	VELOCITY	108	1512	45	8	1	this bell's last echo is silent on the SNES
+171	6	VELOCITY	108	1512	45	96	76	the SNES plays low bells no louder than high ones
+171	6	VELOCITY	108	1512	45	20	12	the first echo is all on one side now, which is louder than the middle
+171	6	VELOCITY	776	776	45	56	37	a soft bell at its SNES level
+
 173	0	VELOCITY	90	90	15	116	94	each key's level on the SNES, whose engine squares the velocities, so its keys differ more
 173	0	VELOCITY	102	102	15	104	74	same
 173	0	VELOCITY	114	114	15	92	64	same

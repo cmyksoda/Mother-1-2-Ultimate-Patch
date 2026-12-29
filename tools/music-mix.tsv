@@ -113,6 +113,9 @@ scale	170	3	2.5	192	999999	its notes fade now, so their starts come up to the SN
 scale	170	6	-10.4	0	999999	the bell was 15 dB over its SNES level; VOL 54 -> 16
 scale	170	7	-7.2	0	999999	the bell's echo was 12 dB over its SNES level; VOL 37 -> 16
 reverb	170	60	chosen by ear next to the SNES; the SNES song plays with a strong echo: volume 126 of 128, feedback 60, every 48 ms
+scale	171	1	5	264	999999	the bells fade now, so their starts come up to the SNES level; VOL 27 -> 48
+scale	171	3	-1.2	0	999999	the second tune was 1 to 2 dB over its SNES level; VOL 55 -> 48
+scale	171	6	5	264	999999	the bells, as on track 1; VOL 43 -> 76
 
 scale	144	2	-2.0	0	999999	the bass was 2 dB over its SNES level; VOL 95 -> 75
 
@@ -230,7 +233,6 @@ mirror	164	1	7 of 8 clearly panned notes on the SNES side
 mirror	164	3	7 of 8 clearly panned notes on the SNES side
 mirror	166	1	55 of 88 clearly panned ticks on the SNES side
 mirror	166	3	7 of 8 clearly panned notes on the SNES side
-mirror	171	1	334 of 467 clearly panned ticks on the SNES side
 mirror	176	1	8 of 8 clearly panned notes on the SNES side
 mirror	181	1	362 of 365 clearly panned ticks on the SNES side
 mirror	181	3	1,848 of 2,692 clearly panned ticks on the SNES side
