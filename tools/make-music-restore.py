@@ -14,7 +14,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not look next to the script
 from song_tracks import REPO, ROM_BASE, SONG_TABLE, TEMPO, VOICE, all_tracks, play, read_rows, song_header, u32  # noqa: E402
 
-WAVE_ROM = 0xD10000    # unused ROM offsets 0xD10000-0xD5FFFF are left to music work; this tool takes the start
+WAVE_ROM = 0xD10000    # unused in the game; the moved tracks of make-music-tracks.py start at 0xD20000
 INST_TABLE, DIR_TABLE = 0x6E00, 0x6C00  # addresses in SPC RAM
 MIXER_RATE = 15768            # samples per second of the GBA mixer
 MIXER_LIMIT = MIXER_RATE / 2  # Hz; the mixer has no filter, so what lies above folds back down as wrong tones

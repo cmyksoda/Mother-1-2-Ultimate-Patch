@@ -6,11 +6,11 @@ MOTHER 2's songs were ported from the SNES to the GBA, and some came out off key
 |---|---|---|
 | the key or tuning of a voice, for all its notes in a track | `music-keys.tsv` | |
 | the key, tuning, velocity or length of some of a voice's notes | `music-notes.tsv` | `SHIFT`, `VELOCITY`, `LENGTH` |
-| what a track does while it plays: slides, vibrato, fades, a new value at some tick, missing notes, a later loop | `music-commands.tsv` | `SLIDE`, `NOTE`, `LOOP`, and the engine's commands by name |
+| what a track does while it plays: slides, vibrato, fades, a new value at some tick, missing notes, a later or shorter loop | `music-commands.tsv` | `SLIDE`, `NOTE`, `LOOP`, `RETURN`, and the engine's commands by name |
 | how loud a track is, which side it plays on, or a song's reverb | `music-mix.tsv` | `scale`, `mirror`, `reverb` |
 | a song's tempo, or an instrument's envelope or wave | `music-restore.tsv` | `tempo`, `envelope`, `copy`, `wave`, `clean`, `glide`, `sine` |
 
-The first four are read by `make-music-tracks.py`, the last one by `make-music-restore.py`. Whole parts that the port left out come from `make-music-channels.py`, which has no table.
+The first four are read by `make-music-tracks.py`, the last one by `make-music-restore.py`. Whole parts that the port left out come from `make-music-channels.py`, which has no table. The tables reach those parts too, as the last tracks of their songs; when that tool changes, run it first.
 
 ## Rules for all tables
 
@@ -23,7 +23,7 @@ The first four are read by `make-music-tracks.py`, the last one by `make-music-r
 
 ## Running the tools
 
-Both start from the unpatched game, `bin/m12fresh.gba`, so they can run in any order. Their output in `src/` is part of the repository.
+Both start from the unpatched game, `bin/m12fresh.gba` (the first one also adds the parts from `src/m2-music-channels.asm`), so they can run in any order. Their output in `src/` is part of the repository.
 
     python3 tools/make-music-tracks.py
     python3 tools/make-music-restore.py "Mother 2 (Japan).sfc"

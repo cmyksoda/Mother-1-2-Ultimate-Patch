@@ -11,6 +11,7 @@ $intended_layers =
     @{ Start = 0xBB05D8; End = 0xBB068C },  # the title text parameters (m2-hack.asm), whose pointers it patches in place
     @{ Start = 0x74D4BC; End = 0x74EA7C },  # the Runaway Five sprites (m2-localize.asm), retouched by m2-eb-sprites.asm
     @{ Start = 0x8906A0; End = 0x8912A0 },  # the Chaos Theater photo tiles (m2-localize.asm), retouched by m2-eb-sprites.asm
+    @{ Start = 0xD80000; End = 0xD81D84 },  # the restored song parts (m2-music-channels.asm), whose levels and headers m2-music-tracks.asm changes
     @{ Start = 0xB0F424; End = 0xB13424 }   # the emptied font 2 (m2-hack.asm), under the checkerboard table's tail
 
 # The stereo code (src/m2-stereo.asm) copies MOTHER 1's mixer from here at run time.

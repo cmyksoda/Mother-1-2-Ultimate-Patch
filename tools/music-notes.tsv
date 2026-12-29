@@ -43,6 +43,37 @@
 92	1	SHIFT	96	456	29	-1	0	the build-up's drums, 107 cents sharp of the SNES pitch
 92	1	SHIFT	675	2059	29	4	0	the kick, 393 cents flat of the SNES pitch from here on
 
+101	0	VELOCITY	0	1595	40	116	105	the SNES squares its velocities, so its soft notes are softer
+101	0	VELOCITY	0	1595	40	104	83	the SNES squares its velocities, so its soft notes are softer
+101	0	VELOCITY	0	1595	40	92	63	the SNES squares its velocities, so its soft notes are softer
+101	0	VELOCITY	0	1595	40	76	46	the SNES squares its velocities, so its soft notes are softer
+101	1	VELOCITY	0	1595	37	116	105	the SNES squares its velocities, so its soft notes are softer
+101	1	VELOCITY	0	1595	37	104	83	the SNES squares its velocities, so its soft notes are softer
+101	1	VELOCITY	0	1595	37	92	63	the SNES squares its velocities, so its soft notes are softer
+101	1	VELOCITY	0	1595	37	76	46	the SNES squares its velocities, so its soft notes are softer
+101	1	VELOCITY	0	1595	37	64	32	the SNES squares its velocities, so its soft notes are softer
+101	2	VELOCITY	0	1595	39	116	127	as loud as the SNES against the other parts
+101	3	VELOCITY	0	1595	38	116	105	the SNES squares its velocities, so its soft notes are softer
+101	3	VELOCITY	0	1595	38	92	63	the SNES squares its velocities, so its soft notes are softer
+101	3	VELOCITY	0	1595	38	64	32	the SNES squares its velocities, so its soft notes are softer
+101	3	VELOCITY	0	1595	38	52	20	the SNES squares its velocities, so its soft notes are softer
+101	4	VELOCITY	0	1595	38	116	105	the SNES squares its velocities, so its soft notes are softer
+101	4	VELOCITY	0	1595	38	104	83	the SNES squares its velocities, so its soft notes are softer
+101	4	VELOCITY	0	1595	38	92	63	the SNES squares its velocities, so its soft notes are softer
+101	5	VELOCITY	0	1595	41	116	105	the SNES squares its velocities, so its soft notes are softer
+101	5	VELOCITY	0	1595	41	104	83	the SNES squares its velocities, so its soft notes are softer
+101	5	VELOCITY	0	1595	41	92	63	the SNES squares its velocities, so its soft notes are softer
+101	5	VELOCITY	0	1595	41	64	32	the SNES squares its velocities, so its soft notes are softer
+101	5	VELOCITY	0	1595	41	52	20	the SNES squares its velocities, so its soft notes are softer
+101	6	VELOCITY	0	1595	11	113	98	the SNES squares its volumes, 60 to 100 here
+101	6	VELOCITY	0	1595	11	75	45	the SNES squares its volumes, 60 to 100 here
+101	6	VELOCITY	0	1595	11	70	32	the SNES squares its volumes, 60 to 100 here
+101	6	VELOCITY	0	1595	8	113	98	the SNES squares its volumes, 60 to 100 here
+101	7	VELOCITY	0	1595	8	76	46	the SNES squares its velocities, so its soft notes are softer
+101	7	VELOCITY	0	1595	8	64	32	the SNES squares its velocities, so its soft notes are softer
+101	7	VELOCITY	0	1595	8	51	20	the SNES squares its velocities, so its soft notes are softer
+101	7	VELOCITY	0	1595	8	38	12	the SNES squares its velocities, so its soft notes are softer
+
 104	1	SHIFT	2391	3673	22	5	0	the snare drops 5 semitones here and stays there; it is in tune before
 104	1	VELOCITY	194	3673	22	52	24	the snare's quiet notes were 5 to 16 dB too loud, because the SNES squares its volumes and the GBA doesn't
 104	1	VELOCITY	194	3673	22	40	18	same, quieter notes

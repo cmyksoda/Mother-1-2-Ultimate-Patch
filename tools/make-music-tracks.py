@@ -5,11 +5,13 @@ Reads music-keys.tsv, music-notes.tsv, music-commands.tsv and music-mix.tsv; too
 Writes src/m2-music-tracks.asm and src/data/m2-music-tracks.bin.
 
 Usage: make-music-tracks.py [GBA_ROM]; GBA_ROM defaults to bin/m12fresh.gba, the unpatched game.
+The parts from make-music-channels.py come on top of it, so run that tool first when it changes.
 
 SHIFT, VELOCITY, LENGTH, scale and mirror rows change bytes in place. Key rows and commands make a track longer,
 so those tracks move to free ROM with all their changes.
 """
 import math
+import re
 import struct
 import sys
 from collections import defaultdict
@@ -23,15 +25,16 @@ from song_tracks import (  # noqa: E402
     BEND, BENDR, CLOCKS, EOT, FINE, GOTO, KEYSH, LFODL, LFOS, MOD, ONE_ARG, PAN, PATT, PEND, REPO, REPT, ROM_BASE, TIE, TUNE,
     VOICE, VOL, WAIT, Token, all_tracks, play, read_rows, read_token, signed, song_header, u32)
 
-FREE_BASE, FREE_END = 0xD60000, 0xD80000  # 0xFF in the unpatched game; 0xD10000-0xD5FFFF is left to other music work
+FREE_BASE, FREE_END = 0xD20000, 0xD80000  # 0xFF in the unpatched game; the waves of make-music-restore.py start at 0xD10000, below
 VOL_MIN = 10   # a cut stops here, as a precaution: very quiet tracks can drop out of the mixer
 VOL_MAX = 127
 TUNE_CENTER = BEND_CENTER = 64
 LAST_TICK = 1 << 30  # after the end of every song
+LONGEST_TRACK = 0x10000  # bytes, more than any track has
 
 CURVE_COMMANDS = {"KEYSH": KEYSH, "VOICE": VOICE, "VOL": VOL, "PAN": PAN, "BEND": BEND, "BENDR": BENDR,
                   "LFOS": LFOS, "LFODL": LFODL, "MOD": MOD, "TUNE": TUNE}
-MOVING_KINDS = {"KEY", "SLIDE", "NOTE", "LOOP", *CURVE_COMMANDS}  # rows that make a track longer, so it needs a new place
+MOVING_KINDS = {"KEY", "SLIDE", "NOTE", "LOOP", "RETURN", *CURVE_COMMANDS}  # rows that make a track longer, so it needs a new place
 # commands that change what another one does: a bend goes as far as BENDR says, and a voice's key row is a KEYSH and a TUNE
 DEPENDS_ON = {BEND: {BENDR}, VOICE: {KEYSH, TUNE}}
 # values a track has before its first command
@@ -146,14 +149,15 @@ class Slide(Row):
     """The notes that start in the row's ticks go from `start` to `end` semitones off their key.
 
     Each note waits `delay` ticks and then moves for `length` ticks, like the notes under an SNES pitch envelope."""
-    start: int
-    end: int
-    delay: int
-    length: int
+    start: float
+    end: float
+    delay: float
+    length: float
     cmd = BEND
 
     def __post_init__(self):
         super().__post_init__()
+        assert all(map(math.isfinite, (self.start, self.end, self.delay, self.length))), "a slide needs plain numbers"
         assert self.delay >= 0 and self.length >= 0, "the delay or the length is negative"
 
     def semitones(self, age):
@@ -179,7 +183,7 @@ class Note(Row):
 
 @dataclass
 class LaterLoop(Row):
-    """The track jumps back at tick `last` instead of tick `first`."""
+    """The track jumps back at tick `last` instead of tick `first` (LOOP), or its loop starts at `last` instead (RETURN)."""
 
     def __post_init__(self):
         super().__post_init__()
@@ -215,10 +219,11 @@ def read_tables(tracks):
         row_type = {"SHIFT": Shift, "VELOCITY": Velocity, "LENGTH": Length}[kind]
         add(song, track, row_type(label, kind, *map(int, numbers)))
 
-    def command_row(label, song, track, kind, *numbers_and_why):
+    def command_row(label, song, track, kind, first, last, *numbers_and_why):
         *numbers, _why = numbers_and_why
-        row_type = {**dict.fromkeys(CURVE_COMMANDS, Curve), "SLIDE": Slide, "NOTE": Note, "LOOP": LaterLoop}[kind]
-        add(song, track, row_type(label, kind, *map(int, numbers)))
+        row_type = {**dict.fromkeys(CURVE_COMMANDS, Curve), "SLIDE": Slide, "NOTE": Note, "LOOP": LaterLoop, "RETURN": LaterLoop}[kind]
+        number = float if kind == "SLIDE" else int
+        add(song, track, row_type(label, kind, int(first), int(last), *map(number, numbers)))
 
     def scale(label, song, track, db, first, last, _why):
         add(song, track, Scale(label, "scale", int(first), int(last), float(db)))
@@ -240,6 +245,17 @@ def read_tables(tracks):
     read_rows("music-commands.tsv", command_row)
     read_rows("music-mix.tsv", mix_row, song_column=1)
     return plan, reverbs
+
+
+def with_restored_parts(rom):
+    """The game with the parts that make-music-channels.py adds: the tables reach them too, and their songs have new headers."""
+    rom = bytearray(rom)
+    asm = (REPO / "src" / "m2-music-channels.asm").read_text()
+    for address, block, word in re.findall(r'^\.org (\w+) :: (?:\.incbin "(.+)"|dw (\w+))', asm, re.M):
+        data = (REPO / "src" / block).read_bytes() if block else struct.pack("<I", int(word, 16))
+        offset = int(address, 16) - ROM_BASE
+        rom[offset:offset + len(data)] = data
+    return bytes(rom)
 
 
 # What a track plays
@@ -419,6 +435,7 @@ def parse_track(rom, song, index):
     starts = [u32(rom, header + 8 + 4 * i) - ROM_BASE for i in range(rom[header])]
     start = starts[index]
     end = min(offset for offset in [*starts, header] if offset > start)
+    assert end - start < LONGEST_TRACK, "can't tell where this track ends; use KEYSH and TUNE rows"
     tokens, status, position = [], None, start
     while position < end:
         # some tracks have padding before the next 4-aligned block
@@ -662,6 +679,38 @@ def check_notes(old, old_start, new, new_start, notes, loops):
     assert sorted(played(new, new_start, new_end)) == sorted(expected), "the track with added notes plays something else differently"
 
 
+def shorten_loop(commands, row):
+    """The track jumps back to the row's last tick, behind what should play only once."""
+    first = next((tick for tick, command in commands if command.cmd == LOOP), None)
+    assert first is not None, "%s: the track has no loop" % row.label
+    assert (first, commands[-1][1].cmd) == (row.first, GOTO), "%s: the track's loop starts at tick %d" % (row.label, first)
+    assert row.last < commands[-1][0], "%s: the track jumps back at tick %d" % (row.label, commands[-1][0])
+    commands = [(tick, command) for tick, command in commands if command.cmd != LOOP]
+    index = next(i for i, (tick, _) in enumerate(commands) if tick >= row.last)
+    commands.insert(index, (row.last, Token(0, LOOP, False)))
+    return commands
+
+
+def check_shorter_loop(old, old_start, new, new_start, row):
+    """The first pass must play as before, and every note must play the same after the jump back."""
+    _, end = loop_ticks(old, old_start)
+    assert loop_ticks(new, new_start) == (row.last, end), "%s: the loop is not where it should be" % row.label
+
+    def notes(data, start, limit):
+        """(tick, note, every setting the track has made by then)"""
+        settings = {}
+        for event in simulate(data, start, limit):
+            if event.cmd < EOT:
+                settings[event.cmd] = event.args
+            else:
+                yield event.tick, event.cmd, event.key, event.velocity, dict(settings)
+
+    first_pass = list(notes(old, old_start, end))
+    played = list(notes(new, new_start, two_passes(new, new_start)))
+    again = [(tick + end - row.last, *rest) for tick, *rest in first_pass if tick >= row.last]
+    assert played == first_pass + again, "%s: the notes after the jump back play differently" % row.label
+
+
 def add_curves(commands, curves):
     """The curves take the place of the track's own commands of their kind in their ticks."""
     commands = [(t, c) for t, c in commands if not any(c.cmd == curve.cmd and curve.covers(t) for curve in curves)]
@@ -756,27 +805,31 @@ def check_voices_heard(data, start, voices):
 
 def check_loops(rom, tracks, plan):
     """The tracks of a song go round together, so a later loop has to be the same for all of them."""
-    loops = defaultdict(dict)  # song -> {track: its LOOP row}
+    loops = defaultdict(dict)  # (song, LOOP or RETURN) -> {track: its row}
     for (song, track), rows in sorted(plan.items()):
-        for row in of_kind(rows, "LOOP"):
-            loops[song][track] = row
-    for (song, track), start in tracks.items():
-        if song not in loops:
-            continue
-        example = next(iter(loops[song].values()))
-        row = loops[song].get(track)
-        assert row or loop_ticks(rom, start)[1] is None, "%s: track %d has no such row and would drift away" % (example.label, track)
-        same_length = row is None or row.last - row.first == example.last - example.first
-        assert same_length, "%s: the loop grows by another length than in the song's other tracks" % row.label
+        for row in of_kind(rows, "LOOP", "RETURN"):
+            loops[song, row.kind][track] = row
+    for (song, _), changed in loops.items():
+        example = next(iter(changed.values()))
+        for track in [track for other, track in tracks if other == song]:
+            row = changed.get(track)
+            assert row or loop_ticks(rom, tracks[song, track])[1] is None, (
+                "%s: track %d has no such row and would drift away" % (example.label, track))
+            same_length = row is None or row.last - row.first == example.last - example.first
+            assert same_length, "%s: the loop changes by another length than in the song's other tracks" % row.label
 
 
 def move_track(rom, song, index, start, rows, cursor):
     """The bytes for the free ROM at `cursor` of a track with its key and command rows applied; `rom` has its other changes."""
-    keys, slides, notes, loops = (of_kind(rows, kind) for kind in ("KEY", "SLIDE", "NOTE", "LOOP"))
+    keys, slides, notes, loops, returns = (of_kind(rows, kind) for kind in ("KEY", "SLIDE", "NOTE", "LOOP", "RETURN"))
     curves = [row for row in rows if isinstance(row, Curve)]
     data = b""
     if keys:
-        tokens = shift_voices(parse_track(rom, song, index), start, {row.voice: (row.semitones, row.steps) for row in keys})
+        try:
+            tokens = parse_track(rom, song, index)
+        except AssertionError as err:
+            raise AssertionError("%s: %s" % (keys[0].label, err))
+        tokens = shift_voices(tokens, start, {row.voice: (row.semitones, row.steps) for row in keys})
         assert tokens is not None, "%s: the track's key rows change nothing" % keys[0].label
         data = encode(tokens, cursor, start)
         shifted = rom[:cursor] + data
@@ -790,7 +843,11 @@ def move_track(rom, song, index, start, rows, cursor):
     if curves or slides:
         data = assemble(add_slides(add_curves(write_out(rom, start), curves), slides, curves), cursor)
         check_added(rom, start, rom[:cursor] + data, cursor, curves + slides)
-        check_voices_heard(rom[:cursor] + data, cursor, of_kind(curves, "VOICE"))
+        rom, start = rom[:cursor] + data, cursor
+        check_voices_heard(rom, start, of_kind(curves, "VOICE"))
+    if returns:
+        data = assemble(shorten_loop(write_out(rom, start), returns[0]), cursor)
+        check_shorter_loop(rom, start, rom[:cursor] + data, cursor, returns[0])
     return data + b"\xFF" * (-len(data) % 4)
 
 
@@ -803,6 +860,7 @@ def summary(rows):
 def main():
     rom = Path(sys.argv[1] if len(sys.argv) > 1 else REPO / "bin" / "m12fresh.gba").read_bytes()
     assert set(rom[FREE_BASE:FREE_END]) == {0xFF}, "the block for moved tracks is not empty"
+    rom = with_restored_parts(rom)
     tracks = all_tracks(rom)
     plan, reverbs = read_tables(tracks)
     try:

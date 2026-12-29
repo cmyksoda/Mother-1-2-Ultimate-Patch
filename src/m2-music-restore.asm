@@ -41,3 +41,6 @@
 .org 0x8107B5C :: .byte 0,60,0,0,44,59,17,8 //song 173 voice 85 becomes a copy of voice 15
 .org 0x8107B64 :: .byte 200,0,255,170 //song 173 voice 85 attack/decay/sustain/release [255, 0, 231, 127] -> [200, 0, 255, 170]
 .org 0x8109448 :: .byte 128,236,0,165 //song 144 voice 38 attack/decay/sustain/release [255, 0, 154, 165] -> [128, 236, 0, 165]
+.org 0x810832C :: .byte 255,248,0,127 //song 101 voice 38 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 248, 0, 127]
+.org 0x81082D0 :: .byte 0,60,0,0,148,34,25,8 //song 101 voice 31 becomes a copy of voice 39
+.org 0x81082D8 :: .byte 255,243,0,127 //song 101 voice 31 attack/decay/sustain/release [255, 0, 231, 127] -> [255, 243, 0, 127]

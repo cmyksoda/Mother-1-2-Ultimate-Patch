@@ -138,6 +138,9 @@
 100	3	28	12	0	sibling, SNES inst 28, 71 notes, 1186 cents flat of the SNES pitch
 100	4	28	12	0	octave, SNES inst 28, 15 notes, 1186 cents flat of the SNES pitch
 100	6	28	12	0	sibling, SNES inst 28, 72 notes, 1186 cents flat of the SNES pitch
+101	1	37	3	-4	woodblock, SNES inst 30, 258 notes, 293 cents flat of the SNES pitch
+101	3	38	-3	17	chords, SNES inst 31, 170 notes, 274 cents sharp of the SNES pitch
+101	4	38	-3	17	chords, SNES inst 31, 155 notes, 274 cents sharp of the SNES pitch
 102	4	11	-13	0	octave, SNES inst 11, 3 notes, 1289 cents sharp of the SNES pitch
 102	6	11	-1	0	detuned, SNES inst 11, 5 notes, 90 cents sharp of the SNES pitch
 104	3	30	-1	14	the droning riff, 78 cents sharp of the SNES pitch

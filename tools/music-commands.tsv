@@ -5,10 +5,12 @@
 #   PAN 127 is left and 0 is right: src/m2-stereo.asm swaps the sides of the engine.
 # SLIDE: song, track, SLIDE, first tick, last tick, semitones at the start, semitones at the end, delay, length, why.
 #   Every note that starts in those ticks starts there against its key, waits `delay` ticks and gets to the end in `length` ticks; BENDR must reach that far.
+#   Decimals are fine: a bend moves only on a tick, so a slide of a tick or two comes closest with the values that the SNES has in the middle of each tick.
 #   An SNES F9 slide or F1 envelope goes from 0 to the semitones, an F2 envelope from minus the semitones to 0. The port let these bends run on into the next note.
 # NOTE: song, track, NOTE, first tick, last tick, key, velocity, why. Adds a note that the port left out, with the voice and volume the track has there.
 #   A row of music-keys.tsv for that voice moves its key too; the SHIFT rows of music-notes.tsv don't. The NOTE rows of a track can't overlap.
 # LOOP: song, track, LOOP, the tick where the track jumps back, the later tick where it should, why. Every looping track of the song needs the same.
+# RETURN: song, track, RETURN, the tick where the track's loop starts, the later tick where it should, why. For a fade-in that plays only once; also on every looping track.
 # An SNES vibrato (delay, rate, extent) becomes LFODL delay (at least 1, so each note starts the wave afresh), LFOS rate and MOD extent / 16.
 # "SNES note 67 overflows": a slide went over the 14 bits of the SNES's pitch register, so the note falls to zero and climbs again.
 #   BEND rows play that, with KEYSH rows that lower the key while the bend goes further down than BENDR can.
@@ -429,6 +431,142 @@
 92	7	BEND	472	472	122	122	SNES note 67 overflows
 92	7	BEND	473	479	3	43	SNES note 67 overflows
 92	7	BEND	480	488	43	43	SNES note 67 overflows
+
+101	0	KEYSH	0	0	0	0	the SNES's low drone of the opening, which the port left out
+101	0	TUNE	0	0	73	73	the SNES's low drone of the opening, which the port left out
+101	0	VOICE	0	0	11	11	the SNES's low drone of the opening, which the port left out
+101	0	VOL	0	0	18	18	the SNES's low drone of the opening, which the port left out; 1.2 dB softer, so that sound effects over it don't overload the mixer
+101	0	NOTE	0	75	15	105	the SNES's low drone of the opening, which the port left out
+101	0	NOTE	96	171	15	105	the SNES's low drone of the opening, which the port left out
+101	0	TUNE	213	213	60	60	the SNES's drum pitch
+101	0	VOICE	213	213	20	20	the SNES's hi-hat of the opening, which the port left out
+101	0	VOL	213	213	62	62	the SNES's hi-hat of the opening, which the port left out; 1.2 dB softer, so that sound effects over it don't overload the mixer
+101	0	NOTE	213	222	55	105	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	225	234	55	32	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	237	241	55	105	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	243	247	55	105	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	249	253	55	46	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	255	259	55	32	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	261	265	55	20	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	267	282	55	105	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	285	305	55	105	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	309	312	55	105	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	315	319	55	46	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	321	325	55	105	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	327	331	55	46	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	333	337	55	105	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	339	343	55	127	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	345	349	55	46	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	351	355	55	32	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	357	361	55	20	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	363	378	55	127	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	381	387	55	127	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	389	395	55	32	the SNES's hi-hat of the opening, which the port left out
+101	0	NOTE	397	403	55	20	the SNES's hi-hat of the opening, which the port left out
+101	0	KEYSH	421	421	4	4	snare, 393 cents flat of the SNES pitch
+101	0	VOICE	421	421	40	40	the port's snare from here on
+101	0	VOL	421	421	83	83	the port's snare from here on; 1.2 dB softer, so that sound effects over it don't overload the mixer
+101	1	VOL	0	0	21	21	SNES volume 80; the woodblock was 7 dB too loud; 1.2 dB softer, so that sound effects over it don't overload the mixer
+101	1	VOL	168	168	31	31	SNES volume 100; 1.2 dB softer, so that sound effects over it don't overload the mixer
+101	1	KEYSH	807	807	1	1	the SNES plays these bars a whole tone lower
+101	1	KEYSH	999	999	3	3	back up
+101	1	KEYSH	1191	1191	1	1	the SNES plays these bars a whole tone lower
+101	1	KEYSH	1383	1383	3	3	back up
+101	2	KEYSH	0	0	0	0	the SNES's hi-hat of the opening, which the port left out
+101	2	TUNE	0	0	60	60	the SNES's hi-hat of the opening, which the port left out
+101	2	VOICE	0	0	20	20	the SNES's hi-hat of the opening, which the port left out
+101	2	VOL	0	0	49	49	the SNES's hi-hat of the opening, which the port left out; it was 3 dB too loud; 1.2 dB softer, so that sound effects over it don't overload the mixer
+101	2	NOTE	0	9	55	105	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	12	21	55	32	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	24	28	55	105	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	30	34	55	105	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	36	40	55	46	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	42	46	55	32	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	48	52	55	20	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	54	69	55	105	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	72	92	55	105	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	96	99	55	105	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	102	106	55	46	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	108	112	55	105	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	114	118	55	46	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	120	124	55	105	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	126	130	55	127	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	132	136	55	46	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	138	142	55	32	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	144	148	55	20	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	150	165	55	127	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	168	174	55	127	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	176	182	55	32	the SNES's hi-hat of the opening, which the port left out
+101	2	NOTE	184	190	55	20	the SNES's hi-hat of the opening, which the port left out
+101	2	KEYSH	211	211	10	10	bass, 957 cents flat of the SNES pitch in the break
+101	2	TUNE	211	211	36	36	bass, 957 cents flat of the SNES pitch in the break
+101	2	VOICE	211	211	31	31	the bass with the SNES's fade; the copy of voice 39 from music-restore.tsv
+101	2	VOL	211	211	105	105	the port's bass from here on; 1.2 dB softer, so that sound effects over it don't overload the mixer
+101	2	KEYSH	421	421	-2	-2	bass, 243 cents sharp of the SNES pitch from here on
+101	2	KEYSH	807	807	-4	-4	the SNES plays these bars a whole tone lower
+101	2	KEYSH	999	999	-2	-2	back up
+101	2	KEYSH	1191	1191	-4	-4	the SNES plays these bars a whole tone lower
+101	2	KEYSH	1383	1383	-2	-2	back up
+101	3	VOL	0	0	29	29	SNES volume 100; 1.2 dB softer, so that sound effects over it don't overload the mixer
+101	3	VOL	181	181	82	82	SNES volume 170 from here on: as loud as track 4's; 1.2 dB softer, so that sound effects over it don't overload the mixer
+101	3	KEYSH	192	192	-74	-74	SNES note 55 overflows and comes out this much lower
+101	3	KEYSH	195	195	-3	-3	back to this voice's key
+101	3	KEYSH	202	202	-39	-39	SNES note 57 overflows and comes out this much lower
+101	3	KEYSH	203	203	-3	-3	back to this voice's key
+101	3	KEYSH	209	209	-21	-21	SNES note 62 overflows and comes out this much lower
+101	3	KEYSH	213	213	-3	-3	back to this voice's key
+101	3	KEYSH	807	807	-5	-5	the SNES plays these bars a whole tone lower
+101	3	KEYSH	999	999	-3	-3	back up
+101	3	KEYSH	1191	1191	-5	-5	the SNES plays these bars a whole tone lower
+101	3	KEYSH	1383	1383	-3	-3	back up
+101	4	VOL	0	0	82	82	1.8 dB up, to the level of the bass; 1.2 dB softer, so that sound effects over it don't overload the mixer
+101	4	KEYSH	807	807	-5	-5	the SNES plays these bars a whole tone lower
+101	4	KEYSH	999	999	-3	-3	back up
+101	4	KEYSH	1191	1191	-5	-5	the SNES plays these bars a whole tone lower
+101	4	KEYSH	1383	1383	-3	-3	back up
+101	5	KEYSH	0	0	0	0	the SNES's deep drum of the opening, which the port left out
+101	5	TUNE	0	0	60	60	the SNES's deep drum of the opening, which the port left out
+101	5	VOICE	0	0	22	22	the SNES's deep drum of the opening, which the port left out
+101	5	VOL	0	0	86	86	the SNES's deep drum of the opening, which the port left out; 1.2 dB softer, so that sound effects over it don't overload the mixer
+101	5	NOTE	0	22	36	127	the SNES's deep drum of the opening, which the port left out
+101	5	NOTE	24	46	36	105	the SNES's deep drum of the opening, which the port left out
+101	5	NOTE	54	70	36	105	the SNES's deep drum of the opening, which the port left out
+101	5	NOTE	72	94	31	105	the SNES's deep drum of the opening, which the port left out
+101	5	NOTE	96	106	36	105	the SNES's deep drum of the opening, which the port left out
+101	5	NOTE	108	118	36	20	the SNES's deep drum of the opening, which the port left out
+101	5	NOTE	120	142	31	105	the SNES's deep drum of the opening, which the port left out
+101	5	NOTE	150	154	48	127	the SNES's deep drum of the opening, which the port left out
+101	5	NOTE	156	160	48	46	the SNES's deep drum of the opening, which the port left out
+101	5	NOTE	162	166	48	32	the SNES's deep drum of the opening, which the port left out
+101	5	NOTE	168	172	48	32	the SNES's deep drum of the opening, which the port left out
+101	5	NOTE	174	178	48	20	the SNES's deep drum of the opening, which the port left out
+101	5	NOTE	180	184	48	20	the SNES's deep drum of the opening, which the port left out
+101	5	NOTE	186	190	48	12	the SNES's deep drum of the opening, which the port left out
+101	5	KEYSH	211	211	12	12	octave, SNES inst 29, 1193 cents flat of the SNES pitch
+101	5	VOICE	211	211	41	41	the port's bongos from here on
+101	5	VOL	211	211	70	70	the port's bongos from here on; 1.2 dB softer, so that sound effects over it don't overload the mixer
+101	5	KEYSH	1586	1586	-26	-26	SNES note 62 overflows and comes out this much lower
+101	6	BEND	261	278	64	76	SNES note 67 overflows
+101	6	BEND	279	291	77	86	SNES note 67 overflows
+101	6	KEYSH	292	292	-24	-24	room under the overflow
+101	6	BEND	292	296	0	0	SNES note 67 overflows
+101	6	KEYSH	297	297	0	0	back to this voice's key
+101	6	BEND	345	353	64	85	SNES note 67 overflows
+101	6	KEYSH	354	354	-24	-24	room under the overflow
+101	6	BEND	354	356	0	0	SNES note 67 overflows
+101	6	BEND	357	358	13	37	SNES note 67 overflows
+101	6	BEND	359	361	56	86	SNES note 67 overflows
+101	6	BEND	362	364	99	121	SNES note 67 overflows
+101	6	KEYSH	365	365	0	0	back to this voice's key
+101	6	BEND	365	369	3	35	SNES note 67 overflows
+101	6	BEND	370	380	35	35	SNES note 67 overflows
+101	6	BEND	555	572	64	110	SNES note 67 overflows
+101	6	KEYSH	573	573	-24	-24	room under the overflow
+101	6	BEND	573	575	0	0	SNES note 67 overflows
+101	6	BEND	576	577	32	57	SNES note 67 overflows
+101	6	BEND	578	579	77	94	SNES note 67 overflows
+101	6	BEND	580	590	94	94	SNES note 67 overflows
+101	6	KEYSH	591	591	0	0	back to this voice's key
 
 104	1	VOL	2498	2498	72	72	the SNES turns the snare up when the bass comes in; the whole song is 0.9 dB softer
 104	1	VOL	2886	2886	60	60	and down a little here; the whole song is 0.9 dB softer
