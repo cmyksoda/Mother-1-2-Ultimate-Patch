@@ -1,17 +1,23 @@
 # Commands added to song tracks. Read by tools/make-music-tracks.py; tools/music-tables.md has the rules that all music tables share.
-# KEYSH, VOICE, VOL, PAN, BEND, BENDR, LFOS, LFODL, MOD, TUNE: song, track, command, first tick, last tick, value at the first tick, value at the last tick, why.
+# KEYSH, VOICE, VOL, PAN, BEND, BENDR, LFOS, LFODL, MOD, MODT, TUNE, TEMPO: song, track, command, first tick, last tick, value at the first tick, value at the last tick, why.
 #   The track's own commands of that kind in those ticks go. A VOL fade moves like the SNES's, whose engine squares its volumes; the others move evenly.
 #   A KEYSH or TUNE value also replaces what music-keys.tsv does at those ticks, so it has to hold both shifts. A VOICE does not bring its shift from there along.
 #   PAN 127 is left and 0 is right: src/m2-stereo.asm swaps the sides of the engine.
+#   TEMPO is the SNES's tempo times 2.45, and counts for the whole song from any of its tracks.
+#   In a song with a ticks row (music-mix.tsv), TEMPO and LFODL are twice as high and LFOS half.
+#   MODT says what LFOS, LFODL and MOD move: 0 the pitch, 1 the volume, 2 the side.
 # SLIDE: song, track, SLIDE, first tick, last tick, semitones at the start, semitones at the end, delay, length, why.
 #   Every note that starts in those ticks starts there against its key, waits `delay` ticks and gets to the end in `length` ticks; BENDR must reach that far.
 #   Decimals are fine: a bend moves only on a tick, so a slide of a tick or two comes closest with the values that the SNES has in the middle of each tick.
 #   An SNES F9 slide or F1 envelope goes from 0 to the semitones, an F2 envelope from minus the semitones to 0. The port let these bends run on into the next note.
 # NOTE: song, track, NOTE, first tick, last tick, key, velocity, why. Adds a note that the port left out, with the voice and volume the track has there.
 #   A row of music-keys.tsv for that voice moves its key too; the SHIFT rows of music-notes.tsv don't. The NOTE rows of a track can't overlap.
+# EARLIER: song, track, EARLIER, first tick, last tick, ticks, why. The notes that start in those ticks start so many ticks earlier. KEY, SHIFT, VELOCITY, LENGTH, NOTE and LOOP rows count with their old places, all others with the new ones.
 # LOOP: song, track, LOOP, the tick where the track jumps back, the later tick where it should, why. Every looping track of the song needs the same.
 # RETURN: song, track, RETURN, the tick where the track's loop starts, the later tick where it should, why. For a fade-in that plays only once; also on every looping track.
+# REPEAT: song, track, REPEAT, the tick where the loop starts, the tick where the track jumps back, why. For a song that ends on the GBA and loops on the SNES, or that waits too long before it jumps back. Every track that plays in the loop needs the same.
 # An SNES vibrato (delay, rate, extent) becomes LFODL delay (at least 1, so each note starts the wave afresh), LFOS rate and MOD extent / 16.
+# An SNES tremolo becomes the same with MODT 1. Its softest moment is (1 - extent / 256) squared, call it s: MOD is 128 x (1 - s) / (1 + s), and VOL sits in the middle.
 # "SNES note 67 overflows": a slide went over the 14 bits of the SNES's pitch register, so the note falls to zero and climbs again.
 #   BEND rows play that, with KEYSH rows that lower the key while the bend goes further down than BENDR can.
 
@@ -1225,3 +1231,5 @@
 188	3	VOICE	0	0	79	79	same
 188	4	VOICE	0	0	79	79	same
 188	6	VOICE	0	0	79	79	same
+
+169	0	TEMPO	0	0	29	29	The SNES plays 2,340 ticks in 99.84 s; the GBA engine runs 1.25571 / TEMPO s per tick, so 29.43 is exact: 29 gives 101.3 s (+1.5 %), 30 gives 97.95 s (-1.9 %), and the GBA's loop repeats come about 0.17 s late, which favors 30; 29 is the closer byte for the first pass

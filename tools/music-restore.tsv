@@ -1,19 +1,27 @@
-# Tempo, instrument envelopes and instrument waves. Read by tools/make-music-restore.py; tools/music-tables.md has the rules that all music tables share.
-# tempo: tempo, song, -, old byte, new byte, why.
+# Instrument envelopes and instrument waves. Read by tools/make-music-restore.py; tools/music-tables.md has the rules that all music tables share.
 # envelope: envelope, song, voice, attack, decay, sustain, release, why.
 # copy: copy, song, voice, voice to copy, attack, decay, sustain, release, why. The voice's slot is overwritten with a copy that has its own envelope, so pick a slot that no song plays.
 # wave: wave, song, voice, SNES instrument, rate in Hz, attack, decay, sustain, release, why.
+# soft: soft, song, voice, SNES instrument, samples for each of its own (2, 4 or 8), attack, decay, sustain, release, why. For a sample that plays under 8000 samples a second:
+#   the mixer draws straight lines between samples, which adds hiss to such a slow one. This writes the SNES's softer curves out. It plays once, without the sample's loop.
+# noise: noise, song, voice, SNES instrument, attack, decay, sustain, release, why. For SNES noise, whose loop never settles, at 32000 Hz and as soft as the SNES plays it.
 # clean: clean, song, voice, voice whose wave it takes, key, lowest Hz, why.
 #   The mixer has no filter: what a wave holds over 7.9 kHz folds back down as wrong tones. This leaves that out, and what lies under the lowest Hz.
 #   The key says how high the voice plays, with its shifts. Two parts of a song far apart need a voice each; take one that no song plays. The wave is always the port's own, even if another row changes that voice.
 # glide: glide, song, voice, SNES instrument, key, SNES note, semitones, milliseconds, why.
 #   One SNES note that slides evenly, recorded as a wave without a loop. It sounds right at the key; the voice keeps its envelope.
+# warble: warble, song, voice, SNES instrument, key, SNES note, semitones, milliseconds, semitones of the vibrato up and down, vibratos a second, why.
+#   The same with an SNES vibrato over the slide. The engine moves its own vibrato only once a tick, so a fast and deep one jumps from pitch to pitch.
+# growl: growl, song, voice, SNES channel, tick, ticks, SNES tempo, attack, decay, sustain, release, why.
+#   One note of the SNES song, recorded for so many ticks with its slide and vibrato, for a vibrato so fast that it turns between two frames of the GBA.
+#   It sounds right at key 60. converted_songs.py says which notes play it (`recorded`).
 # sine: sine, song, voice, highest sample (1 to 15), milliseconds, why. For whistles over 5 kHz or so, where the mixer adds a mirror image of every wave.
 #   The voice moves to the GBA's own wave channel. Pick a slot that no song plays. The channel plays one note at a time, at 0, 25, 50, 75 or 100 % of the highest sample (under 4, 25 % is silent), on the left, on the right or on both sides.
 #   It ends a note by itself after the milliseconds, so that none can hang while the game is busy; take a little more than the longest note.
+# tone: tone, song, voice, levels of its harmonics in dB with spaces between, attack, decay, sustain, release, why. For a held note whose overtones the SNES's echo lifts and sinks.
+#   One cycle of a wave that sounds at the keys of voice 9. Pick a slot that no song plays. Rows with the same levels share their wave.
 # The voices are the ones the song plays (the VOICE numbers in its tracks); the tool finds their records through the song's voicegroup.
 # Decay is the per-frame multiplier /256 of the M4A envelope; the SNES envelope decays exponentially, so it is the time constant (decay 244 = 0.35 s).
-tempo	169	-	27	29	The SNES plays 2,340 ticks in 99.84 s; the GBA engine runs 1.25571 / TEMPO s per tick, so 29.43 is exact: 29 gives 101.3 s (+1.5 %), 30 gives 97.95 s (-1.9 %), and the GBA's loop repeats come about 0.17 s late, which favors 30; 29 is the closer byte for the first pass
 envelope	96	10	255	244	0	32	SNES inst 10 decays with sustain rate 17 (0.38 s); the GBA held it flat and rang on after the key-off
 envelope	96	44	255	244	0	32	Same SNES instrument 10, the long notes (the SNES is 13 dB down after 0.5 s and 35 dB after 1 s)
 envelope	87	29	255	242	0	32	SNES inst 29 decays with sustain rate 18 (0.32 s)

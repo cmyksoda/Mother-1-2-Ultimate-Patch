@@ -2,7 +2,6 @@
 // Tempo, envelope and wave fixes measured against the real SNES.
 
 .org 0x8D10000 :: .incbin "data/m2-music-restore.bin"
-.org 0x82ADD23 :: .byte 0x1D //song 169 TEMPO 27 -> 29
 .org 0x81081DC :: .byte 255,244,0,32 //song 96 voice 10 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 244, 0, 32]
 .org 0x8108374 :: .byte 255,244,0,32 //song 96 voice 44 attack/decay/sustain/release [255, 0, 231, 242] -> [255, 244, 0, 32]
 .org 0x8109244 :: .byte 255,242,0,32 //song 87 voice 29 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 242, 0, 32]

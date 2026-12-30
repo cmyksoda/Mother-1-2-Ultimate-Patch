@@ -1,4 +1,4 @@
-# Track volumes, track sides and song reverb. Read by tools/make-music-tracks.py; tools/music-tables.md has the rules that all music tables share.
+# Track volumes, track sides, and what counts for a whole song: its reverb, ticks and tuning. Read by tools/make-music-tracks.py; tools/music-tables.md has the rules that all music tables share.
 # scale: song, track, dB, first tick, last tick, why.
 #   Changes the track's own VOL commands in those ticks, not the ones music-commands.tsv adds; 999999 is the end of the track.
 #   A boost stops where the loudest VOL in its ticks reaches 127, so it can come out smaller than the row says.
@@ -6,7 +6,12 @@
 # mirror: song, track, why.
 #   The port kept the SNES's pan numbers, which run from right to left, so src/m2-stereo.asm swaps the sides of the whole game.
 #   A mirror row turns the PAN commands of a track that was on its SNES side before the swap, so it stays there.
-# reverb: song, value (0 to 127), why.
+# reverb: song, value (0 to 127), why. 0 switches it off.
+# ticks: song, why.
+#   The engine moves vibratos, slides and fades once per tick, so slow songs have them in steps that can be heard. This splits every tick into two, at twice the tempo.
+#   All rows keep counting in the song's old ticks, but the values of LFOS, LFODL and TEMPO rows count for the new ones: half the LFOS, twice the LFODL and TEMPO.
+# tune: song, cents (negative is lower), why.
+#   Moves every note of every track alike, on top of what the other rows do, in steps of 1.6 cents. All tracks of the song move to free ROM for it.
 
 scale	136	0	-2.2	0	999999	the SNES balance, measured over one loop; VOL 49 -> 38
 scale	136	1	1.5	0	999999	the SNES balance, measured over one loop; VOL 27 -> 32
@@ -152,6 +157,7 @@ scale	94	4	-1.3	0	999999	same
 scale	94	5	-1.3	0	999999	same
 scale	94	6	-1.3	0	999999	same
 scale	94	7	-1.3	0	999999	same
+
 scale	101	6	-6.9	0	999999	the whistle was 7 dB too loud against the SNES; 1.2 dB softer, so that sound effects over it don't overload the mixer
 scale	101	7	-3.8	0	999999	the level of the song's other parts; 1.2 dB softer, so that sound effects over it don't overload the mixer
 

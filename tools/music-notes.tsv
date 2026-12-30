@@ -4,6 +4,12 @@
 # VELOCITY: song, track, VELOCITY, first tick, last tick, voice, old velocity, new velocity, why.
 # LENGTH: song, track, LENGTH, first tick, last tick, voice, old length in ticks, new length, why.
 # These rows change bytes in place, so notes that share a byte, as in a part that plays twice, have to change alike.
+# PITCH: song, track, PITCH, first tick, last tick, voice, SNES note, multiplier, tune, why. Tunes a voice like its SNES instrument.
+#   The SNES's sound program lowers its notes under 19 a little more with each one, and cuts every pitch down to a whole number of steps, so low notes
+#   sit up to 35 cents flat, each by another amount. Every note gets the TUNE for its own.
+#   SNES note: the one that the voice plays at key 60, with the channel's fine tuning behind the point (tune / 256). Notes that slide lose that tuning.
+#   The multiplier is the SNES instrument's, and tune is in steps of 1/64 semitone for all the notes. The voice is the one that plays after the VOICE rows, and the row works on top of all others.
+
 27	0	VELOCITY	90	90	15	116	127	each key's level on the SNES, whose engine squares the velocities, so its keys differ twice as much
 27	0	VELOCITY	102	102	15	104	92	same
 27	0	VELOCITY	114	114	15	92	60	same

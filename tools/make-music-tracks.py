@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Changes MOTHER 2's song tracks: their notes, volumes, sides and added commands, all from the tables in tools/.
+"""Changes MOTHER 2's song tracks: their notes, volumes, sides, tuning and added commands, all from the tables in tools/.
 
 Reads music-keys.tsv, music-notes.tsv, music-commands.tsv and music-mix.tsv; tools/music-tables.md says what each is for.
 Writes src/m2-music-tracks.asm and src/data/m2-music-tracks.bin.
 
 Usage: make-music-tracks.py [GBA_ROM]; GBA_ROM defaults to bin/m12fresh.gba, the unpatched game.
-The parts from make-music-channels.py come on top of it, so run that tool first when it changes.
+The songs from make-music-channels.py come on top of it, so run that tool first when they change.
 
-SHIFT, VELOCITY, LENGTH, scale and mirror rows change bytes in place. Key rows and commands make a track longer,
+SHIFT, VELOCITY, LENGTH, scale and mirror rows change bytes in place. The other rows make a track longer,
 so those tracks move to free ROM with all their changes.
 """
 import math
@@ -15,30 +15,32 @@ import re
 import struct
 import sys
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import NamedTuple
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I does not look next to the script
+from snes_music import dsp_pitch  # noqa: E402
 from song_tracks import (  # noqa: E402
-    BEND, BENDR, CLOCKS, EOT, FINE, GOTO, KEYSH, LFODL, LFOS, MOD, ONE_ARG, PAN, PATT, PEND, REPO, REPT, ROM_BASE, TIE, TUNE,
-    VOICE, VOL, WAIT, Token, all_tracks, play, read_rows, read_token, signed, song_header, u32)
+    BEND, BENDR, CLOCKS, EOT, FINE, GOTO, KEYSH, LFODL, LFOS, MOD, MODT, ONE_ARG, PAN, PATT, PEND, REPO, REPT, ROM_BASE, TEMPO, TIE,
+    TUNE, VOICE, VOL, WAIT, Token, all_tracks, play, read_rows, read_token, signed, song_header, u32)
 
-FREE_BASE, FREE_END = 0xD20000, 0xD80000  # 0xFF in the unpatched game; the waves of make-music-restore.py start at 0xD10000, below
+FREE_BASE, FREE_END = 0xDE0000, 0xEE0000  # 0xFF in the unpatched game; the songs of make-music-channels.py lie below
 VOL_MIN = 10   # a cut stops here, as a precaution: very quiet tracks can drop out of the mixer
 VOL_MAX = 127
 TUNE_CENTER = BEND_CENTER = 64
 LAST_TICK = 1 << 30  # after the end of every song
+EVEN_PITCH = 2143     # the SNES's pitch steps for its note 60 at multiplier 1, from which its scale is even
 LONGEST_TRACK = 0x10000  # bytes, more than any track has
 
 CURVE_COMMANDS = {"KEYSH": KEYSH, "VOICE": VOICE, "VOL": VOL, "PAN": PAN, "BEND": BEND, "BENDR": BENDR,
-                  "LFOS": LFOS, "LFODL": LFODL, "MOD": MOD, "TUNE": TUNE}
-MOVING_KINDS = {"KEY", "SLIDE", "NOTE", "LOOP", "RETURN", *CURVE_COMMANDS}  # rows that make a track longer, so it needs a new place
+                  "LFOS": LFOS, "LFODL": LFODL, "MOD": MOD, "MODT": MODT, "TUNE": TUNE, "TEMPO": TEMPO}
+MOVING_KINDS = {"KEY", "SLIDE", "NOTE", "EARLIER", "LOOP", "RETURN", "REPEAT", "PITCH", "ticks", "tune", *CURVE_COMMANDS}  # rows that make a track longer, so it needs a new place
 # commands that change what another one does: a bend goes as far as BENDR says, and a voice's key row is a KEYSH and a TUNE
 DEPENDS_ON = {BEND: {BENDR}, VOICE: {KEYSH, TUNE}}
 # values a track has before its first command
-ENGINE_START = {KEYSH: 0, VOICE: 0, PAN: 64, BEND: BEND_CENTER, BENDR: 2, LFOS: 22, LFODL: 0, MOD: 0, TUNE: TUNE_CENTER}
+ENGINE_START = {KEYSH: 0, VOICE: 0, PAN: 64, BEND: BEND_CENTER, BENDR: 2, LFOS: 22, LFODL: 0, MOD: 0, MODT: 0, TUNE: TUNE_CENTER, TEMPO: 75}
 
 PREFIX = -2        # Token.off of commands put at the track start; jumps back to the start skip them
 BEFORE_VOICE = -1  # Token.off of commands put in front of a VOICE; jumps to the VOICE run them
@@ -110,6 +112,26 @@ class Length(Row):
 
 
 @dataclass
+class Pitch(Row):
+    """Tunes a voice, and each of its notes as flat as the SNES plays it: dsp_pitch() lowers notes under 19 and cuts every pitch down."""
+    voice: int
+    note: float  # the SNES note that sounds like the voice's key 60
+    multiplier: float
+    tune: float  # steps for all the notes
+
+    def subject(self):
+        return self.kind, self.voice
+
+    def steps(self, key):
+        """What the note of a key adds to TUNE."""
+        note = self.note + key - 60
+        pitch = dsp_pitch(note, self.multiplier)
+        assert pitch, "%s: the SNES can't play its note %g" % (self.label, note)
+        flat = 12 * 64 * math.log2(pitch / (EVEN_PITCH * self.multiplier * 2 ** (note / 12 - 5)))
+        return round(self.tune + flat)
+
+
+@dataclass
 class Scale(Row):
     """Changes the track's VOL commands by `db` decibels."""
     db: float
@@ -127,9 +149,10 @@ class Curve(Row):
 
     def __post_init__(self):
         super().__post_init__()
-        lowest = -128 if self.kind == "KEYSH" else 0
+        lowest = {"KEYSH": -128, "TEMPO": 1}.get(self.kind, 0)  # at tempo 0 the song would stand still
+        highest = {"MODT": 2, "TEMPO": 255}.get(self.kind, 127)
         for value in (self.start, self.end):
-            assert lowest <= value <= 127, "%s goes from %d to 127" % (self.kind, lowest)
+            assert lowest <= value <= highest, "%s goes from %d to %d" % (self.kind, lowest, highest)
         assert self.first < self.last or self.start == self.end, "one tick cannot have two values"
 
     @property
@@ -182,12 +205,42 @@ class Note(Row):
 
 
 @dataclass
+class Earlier(Row):
+    """The notes that start in the row's ticks start `ticks` earlier."""
+    ticks: int
+
+    def __post_init__(self):
+        super().__post_init__()
+        assert 0 < self.ticks <= self.first, "the notes can't start before the song does"
+
+
+@dataclass
 class LaterLoop(Row):
     """The track jumps back at tick `last` instead of tick `first` (LOOP), or its loop starts at `last` instead (RETURN)."""
 
     def __post_init__(self):
         super().__post_init__()
         assert self.first < self.last, "the loop would stay where it is"
+
+
+@dataclass
+class Repeat(Row):
+    """The track plays the ticks from `first` up to `last` over and over instead of ending."""
+
+    def __post_init__(self):
+        super().__post_init__()
+        assert self.first < self.last, "the loop has no length"
+
+
+@dataclass
+class Tune(Row):
+    """Moves every note of the track by the same steps of TUNE, on top of what the other rows do."""
+    steps: int
+
+    def __post_init__(self):
+        super().__post_init__()
+        assert self.steps, "less than half a step of TUNE, 1/64 semitone, changes nothing"
+        assert 0 <= TUNE_CENTER + self.steps <= 127, "a song can be tuned by -100 to 99 cents"
 
 
 def of_kind(rows, *kinds):
@@ -216,12 +269,15 @@ def read_tables(tracks):
 
     def note_row(label, song, track, kind, *numbers_and_why):
         *numbers, _why = numbers_and_why
-        row_type = {"SHIFT": Shift, "VELOCITY": Velocity, "LENGTH": Length}[kind]
-        add(song, track, row_type(label, kind, *map(int, numbers)))
+        row_type = {"SHIFT": Shift, "VELOCITY": Velocity, "LENGTH": Length, "PITCH": Pitch}[kind]
+        number = float if kind == "PITCH" else int
+        first, last, voice, *rest = numbers
+        add(song, track, row_type(label, kind, int(first), int(last), int(voice), *map(number, rest)))
 
     def command_row(label, song, track, kind, first, last, *numbers_and_why):
         *numbers, _why = numbers_and_why
-        row_type = {**dict.fromkeys(CURVE_COMMANDS, Curve), "SLIDE": Slide, "NOTE": Note, "LOOP": LaterLoop, "RETURN": LaterLoop}[kind]
+        row_type = {**dict.fromkeys(CURVE_COMMANDS, Curve), "SLIDE": Slide, "NOTE": Note, "EARLIER": Earlier,
+                    "LOOP": LaterLoop, "RETURN": LaterLoop, "REPEAT": Repeat}[kind]
         number = float if kind == "SLIDE" else int
         add(song, track, row_type(label, kind, int(first), int(last), *map(number, numbers)))
 
@@ -237,8 +293,19 @@ def read_tables(tracks):
         assert 0 <= int(value) <= 127, "a reverb goes from 0 to 127"
         reverbs[int(song)] = int(value)
 
+    def whole_song(song, row):
+        assert (int(song), 0) in tracks, "the game has no such song"
+        for track in [track for other, track in tracks if other == int(song)]:
+            add(song, track, row)
+
+    def ticks(label, song, _why):
+        whole_song(song, Row(label, "ticks", 0, LAST_TICK))
+
+    def tune(label, song, cents, _why):
+        whole_song(song, Tune(label, "tune", 0, LAST_TICK, round(float(cents) * 64 / 100)))
+
     def mix_row(label, kind, *columns):
-        {"scale": scale, "mirror": mirror, "reverb": reverb}[kind](label, *columns)
+        {"scale": scale, "mirror": mirror, "reverb": reverb, "ticks": ticks, "tune": tune}[kind](label, *columns)
 
     read_rows("music-keys.tsv", key_row)
     read_rows("music-notes.tsv", note_row)
@@ -350,7 +417,7 @@ def want_notes(rom, start, rows, wanted):
         elif token.cmd == TUNE:
             sources["TUNE"] = args_at, token.args[0]
         elif token.cmd == EOT and token.args:
-            tied = [row.label for row in rows if row.voice == voice]
+            tied = [row.label for row in of_kind(rows, "SHIFT") if row.voice == voice]
             assert not tied, "%s: the tied note that ends at tick %d names its key again, which the row can't change" % (tied[0], tick)
             sources["key"] = None, token.args[0]
         if token.cmd < TIE:
@@ -436,6 +503,10 @@ def parse_track(rom, song, index):
     start = starts[index]
     end = min(offset for offset in [*starts, header] if offset > start)
     assert end - start < LONGEST_TRACK, "can't tell where this track ends; use KEYSH and TUNE rows"
+    return read_tokens(rom, start, end)
+
+
+def read_tokens(rom, start, end):
     tokens, status, position = [], None, start
     while position < end:
         # some tracks have padding before the next 4-aligned block
@@ -570,6 +641,23 @@ def check_shifts(rom, start, new_data, new_start, rows):
         assert (b.keysh - a.keysh, b.tune - a.tune) == shifts.get(a.voice, (0, 0)), "tick %d: wrong shift" % a.tick
 
 
+def tune_track(tokens, row):
+    """Every TUNE gets the row's steps, and the track starts with one for the notes before its first."""
+    for token in tokens:
+        if token.cmd == TUNE:
+            token.args = [token.args[0] + row.steps]
+            assert 0 <= token.args[0] <= 127, "%s: a TUNE becomes %d; it goes from 0 to 127" % (row.label, token.args[0])
+    return [Token(PREFIX, TUNE, False, [TUNE_CENTER + row.steps]), *tokens]
+
+
+def check_tune(old, old_start, new, new_start, row):
+    """The same commands at the same ticks, in both passes of the loop, and every note moved by the row's steps."""
+    def played(data, start, steps):
+        return [event._replace(tune=event.tune + steps) for event in simulate(data, start, two_passes(old, old_start)) if event.cmd != TUNE]
+
+    assert played(old, old_start, row.steps) == played(new, new_start, 0), "%s: the tuned track plays something else" % row.label
+
+
 # Command rows: the track is written out without patterns and repeats, so each command has one tick of its own
 
 def write_out(data, start):
@@ -679,35 +767,227 @@ def check_notes(old, old_start, new, new_start, notes, loops):
     assert sorted(played(new, new_start, new_end)) == sorted(expected), "the track with added notes plays something else differently"
 
 
+def start_earlier(commands, row):
+    """The notes of the row's ticks, each with its release, at their new places."""
+    out, held = [], set()
+    for tick, command in spelled_out(commands):
+        moves = command.cmd >= TIE and row.covers(tick) or command.cmd == EOT and command.args[0] in held
+        if command.cmd == TIE and moves:
+            held.add(command.args[0])
+        elif command.cmd == EOT:
+            held.discard(command.args[0])
+        out.append((tick - row.ticks * moves, command))
+    return sorted(out, key=lambda pair: pair[0])
+
+
+def check_earlier(old, old_start, new, new_start, row):
+    """Each note has to sound as it did, only earlier, and nothing else may move."""
+    def others(data, start):
+        return [event[:3] for event in simulate(data, start, two_passes(old, old_start)) if event.cmd < EOT]
+
+    loop, end = loop_ticks(old, old_start)
+    assert loop_ticks(new, new_start) == (loop, end), "%s: the track loops differently" % row.label
+    changes = {event.tick for event in simulate(old, old_start) if event.cmd < EOT}
+    assert others(old, old_start) == others(new, new_start), "%s: the track plays something else" % row.label
+    before, after = sounding(old, old_start), sounding(new, new_start)
+    moved = {(tick - row.ticks * row.covers(tick), key): note for (tick, key), note in before.items()}
+    assert len(moved) == len(before) and moved == after, "%s: a note gets another voice, key or length" % row.label
+    assert any(row.covers(tick) for tick, _ in before), "%s: no note starts there" % row.label
+    for (tick, _), (*_, length) in before.items():
+        if row.covers(tick):
+            assert length is not None, "%s: a note is held over the jump back" % row.label
+            assert not changes & set(range(tick - row.ticks + 1, tick + 1)), "%s: a note would start before its commands" % row.label
+    assert loop is None or not any(tick - row.ticks < loop <= tick for tick, _ in before if row.covers(tick)), (
+        "%s: a note would leave the loop" % row.label)
+
+
+def split_ticks(commands):
+    """Every tick becomes two at twice the tempo, so that what moves tick by tick moves in smaller steps."""
+    out, releases = [], []
+    for tick, command in spelled_out(commands):
+        cmd, args = command.cmd, command.args
+        if cmd in (TEMPO, LFODL):
+            args = [2 * args[0]]
+        elif cmd == LFOS:
+            args = [args[0] // 2]
+        elif cmd > TIE:
+            length = 2 * (CLOCKS[cmd - TIE] + sum(args[2:]))
+            step = max(clock for clock in CLOCKS if clock <= length)
+            cmd, args = TIE + CLOCKS.index(step), args[:2] + [length - step] * (step < length)
+            if length - step > 3:  # too long for a note command: a tie that ends there
+                cmd, args = TIE, args[:2]
+                releases.append((2 * tick + length, args[0]))
+        assert max(args, default=0) <= 255, "tick %d: the tempo or the vibrato's delay is too high to double" % tick
+        out.append((2 * tick, Token(0, cmd, False, args)))
+    for tick, key in releases:
+        index = next((i for i, (t, _) in enumerate(out) if t >= tick), None)
+        if index is not None:
+            out.insert(index, (tick, Token(0, EOT, False, [key])))
+    return out
+
+
+def sounding(data, start):
+    """{(tick, key): (what a note plays with, its length)} of a track's notes; the length is None if it is still held at the end."""
+    notes, held = {}, {}
+    for event in simulate(data, start):
+        place = event.tick, event.key
+        if event.cmd == EOT:
+            first = held.pop(event.key, None)
+            if first is not None:
+                notes[first, event.key] = *notes[first, event.key][:-1], event.tick - first
+        elif event.cmd >= TIE:
+            assert event.key not in held, "two notes of the key %d overlap at tick %d" % (event.key, event.tick)
+            length = None if event.cmd == TIE else CLOCKS[event.cmd - TIE] + sum(event.args[2:])
+            notes[place] = event.keysh, event.velocity, event.voice, event.tune, length
+            if event.cmd == TIE:
+                held[event.key] = event.tick
+    return notes
+
+
+def check_split_ticks(old, old_start, new, new_start):
+    """The same notes must sound for the same time, two ticks for each one, and nothing else may move.
+
+    Returns {tick: length} of the notes that go on after the track's end, for check_held_over()."""
+    def others(data, start, factor):
+        return [(event.tick * factor, event.cmd, event.args) for event in simulate(data, start)
+                if event.cmd < EOT and event.cmd not in (TEMPO, LFOS, LFODL)]
+
+    loop, end = loop_ticks(old, old_start)
+    assert loop_ticks(new, new_start) == ((None, None) if end is None else (2 * loop, 2 * end)), "the split track loops differently"
+    assert others(old, old_start, 2) == others(new, new_start, 1), "the split track plays something else"
+    before, after, held_over = sounding(old, old_start), sounding(new, new_start), {}
+    assert [(2 * tick, key) for tick, key in before] == list(after), "the split track has other notes"
+    for (tick, key), (*values, length) in before.items():
+        *new_values, new_length = after[2 * tick, key]
+        if length and new_length is None:
+            held_over[2 * tick] = 2 * length
+            new_length = 2 * length
+        assert (new_values, new_length) == (values, length and 2 * length), "the split track changes the note at tick %d" % tick
+    return held_over
+
+
+def check_held_over(data, start, held_over):
+    """A tie that goes on after the jump back ends with the release that the loop has for its key, which has to be in the right place."""
+    held = {}
+    for event in simulate(data, start, two_passes(data, start)):
+        if event.cmd == EOT and event.key in held:
+            tick = held.pop(event.key)
+            assert event.tick == tick + held_over[tick], "the note at tick %d goes on after the track's end; make it end there" % (tick // 2)
+        elif event.cmd == TIE and event.tick in held_over:
+            held[event.key] = event.tick
+    assert not held, "the note at tick %d never ends" % (min(held.values()) // 2)
+
+
+def split_row(row):
+    """A command row in the ticks that split_ticks() leaves."""
+    row = replace(row, first=2 * row.first, last=2 * row.last)
+    return replace(row, delay=2 * row.delay, length=2 * row.length) if row.kind == "SLIDE" else row
+
+
+def tune_notes(commands, rows):
+    """A TUNE in front of each note that needs another one than the track has; `rows` are the PITCH rows."""
+    out, voice, keysh, key, base, extra = [], 0, 0, 60, TUNE_CENTER, 0
+    for tick, command in commands:
+        if command.cmd == VOICE:
+            voice = command.args[0]
+        elif command.cmd == KEYSH:
+            keysh = signed(command.args[0])
+        elif command.cmd == TUNE:
+            base = command.args[0]
+            command = Token(0, TUNE, False, [base + (extra or 0)])
+        elif command.cmd == LOOP:
+            extra = None  # the track comes back here with the last note's tuning
+        elif command.cmd >= EOT and command.args:
+            key = command.args[0]
+        if command.cmd >= TIE:
+            wanted = sum(row.steps(key + keysh) for row in rows if row.voice == voice and row.covers(tick))
+            if wanted != extra:
+                assert 0 <= base + wanted <= 127, "tick %d: a TUNE becomes %d; it goes from 0 to 127" % (tick, base + wanted)
+                out.append((tick, Token(0, TUNE, False, [base + wanted])))
+                extra = wanted
+        out.append((tick, command))
+    return out
+
+
+def check_tuned_notes(old, old_start, new, new_start, rows):
+    """Nothing but the tuning may change, each note of the rows' voices has to get its own, and keep it while it sounds."""
+    def played(data, start):
+        return [event for event in simulate(data, start, two_passes(old, old_start)) if event.cmd != TUNE]
+
+    before, after = played(old, old_start), played(new, new_start)
+    assert [event._replace(tune=0) for event in before] == [event._replace(tune=0) for event in after], "the tuned track plays something else"
+    loop, end = loop_ticks(old, old_start)
+    unused, moved = {row.label for row in rows}, {}
+    for a, b in zip(before, after):
+        if a.cmd >= TIE:
+            tick = a.tick if end is None or a.tick < end else a.tick - end + loop
+            applied = [row for row in rows if row.voice == a.voice and row.covers(tick)]
+            unused -= {row.label for row in applied}
+            moved[tick] = b.tune - a.tune
+            assert moved[tick] == sum(row.steps(a.key + a.keysh) for row in applied), "tick %d: wrong tuning" % a.tick
+    assert not unused, "%s: no note there to tune" % min(unused, default="")
+    for (first, _), (*_, length) in sounding(new, new_start).items():
+        bent = [tick for tick, steps in moved.items() if length and first < tick < first + length and steps != moved[first]]
+        assert not bent, "the note at tick %d still sounds when the one at tick %d is tuned" % (first, bent[0])
+
+
 def shorten_loop(commands, row):
     """The track jumps back to the row's last tick, behind what should play only once."""
     first = next((tick for tick, command in commands if command.cmd == LOOP), None)
     assert first is not None, "%s: the track has no loop" % row.label
     assert (first, commands[-1][1].cmd) == (row.first, GOTO), "%s: the track's loop starts at tick %d" % (row.label, first)
     assert row.last < commands[-1][0], "%s: the track jumps back at tick %d" % (row.label, commands[-1][0])
-    commands = [(tick, command) for tick, command in commands if command.cmd != LOOP]
-    index = next(i for i, (tick, _) in enumerate(commands) if tick >= row.last)
-    commands.insert(index, (row.last, Token(0, LOOP, False)))
-    return commands
+    # a tie that ends right where the loop starts belongs to the notes before it
+    before = [(tick, command) for tick, command in commands
+              if command.cmd != LOOP and (tick < row.last or tick == row.last and command.cmd == EOT)]
+    after = [(tick, command) for tick, command in commands
+             if command.cmd != LOOP and (tick > row.last or tick == row.last and command.cmd != EOT)]
+    return [*before, (row.last, Token(0, LOOP, False)), *after]
 
 
-def check_shorter_loop(old, old_start, new, new_start, row):
+def repeat_end(commands, row):
+    """The track plays the row's ticks over and over instead of ending, or instead of a longer loop."""
+    end, last = commands[-1]
+    assert last.cmd == FINE or row.last < end, "%s: the track loops at tick %d already; a LOOP row can make that later" % (row.label, end)
+    assert row.first < end, "%s: the track ends at tick %d, before the loop" % (row.label, end)
+    # after the jump back the loop's first note comes after another one than before, so it can't leave anything out
+    played = [(tick, command) for tick, command in spelled_out(commands[:-1]) if command.cmd != LOOP]
+    commands = [*played, (LAST_TICK, Token(0, GOTO, False))]
+    for tick, command in commands:
+        if command.cmd >= TIE:
+            assert release_tick(commands, tick) <= row.last, "%s: the note at tick %d goes on after the loop's end" % (row.label, tick)
+    # what comes after the last note changes nothing that is heard
+    commands = [(tick, command) for tick, command in commands if tick < row.last or tick == row.last and command.cmd == EOT]
+    index = next(i for i, (tick, _) in enumerate(commands) if tick >= row.first)
+    commands.insert(index, (row.first, Token(0, LOOP, False)))
+    return [*commands, (row.last, Token(0, GOTO, False))]
+
+
+def check_new_loop(old, old_start, new, new_start, row, loop, end):
     """The first pass must play as before, and every note must play the same after the jump back."""
-    _, end = loop_ticks(old, old_start)
-    assert loop_ticks(new, new_start) == (row.last, end), "%s: the loop is not where it should be" % row.label
+    assert loop_ticks(new, new_start) == (loop, end), "%s: the loop is not where it should be" % row.label
+    names = {cmd: name for name, cmd in CURVE_COMMANDS.items()}
 
-    def notes(data, start, limit):
-        """(tick, note, every setting the track has made by then)"""
+    def notes(data, start, last):
+        """(tick, note, every setting the track has made by then) up to the tick `last`, where only a tie may still end"""
         settings = {}
-        for event in simulate(data, start, limit):
+        for event in simulate(data, start, last + 1):
             if event.cmd < EOT:
                 settings[event.cmd] = event.args
-            else:
-                yield event.tick, event.cmd, event.key, event.velocity, dict(settings)
+            elif event.cmd == EOT:
+                yield event.tick, (event.cmd, event.key), {}
+            elif event.tick < last:
+                yield event.tick, (event.cmd, event.key, event.velocity), dict(settings)
 
     first_pass = list(notes(old, old_start, end))
-    played = list(notes(new, new_start, two_passes(new, new_start)))
-    again = [(tick + end - row.last, *rest) for tick, *rest in first_pass if tick >= row.last]
+    played = list(notes(new, new_start, 2 * end - loop))
+    again = [(tick + end - loop, note, settings) for tick, note, settings in first_pass
+             if tick > loop or tick == loop and note[0] != EOT]
+    for (tick, _, before), (_, _, after) in zip(again, played[len(first_pass):]):
+        for cmd in before.keys() | after.keys():
+            assert before.get(cmd) == after.get(cmd), (
+                "%s: the note at tick %d starts with another %s after the jump back; add a row for it at tick %d"
+                % (row.label, tick - end + loop, names.get(cmd, "command %#x" % cmd), loop))
     assert played == first_pass + again, "%s: the notes after the jump back play differently" % row.label
 
 
@@ -803,6 +1083,14 @@ def check_voices_heard(data, start, voices):
     assert not unheard, "%s: no note plays with it, the track sets its voice again first" % min(unheard)
 
 
+def check_vibrato_set(data, start):
+    """The engine's own vibrato speed, which a track has before its first LFOS, would be twice as fast with split ticks."""
+    for event in simulate(data, start):
+        if event.cmd == LFOS:
+            return
+        assert event.cmd != MOD or not event.args[0], "tick %d: a track with split ticks needs an LFOS before its MOD" % event.tick
+
+
 def check_loops(rom, tracks, plan):
     """The tracks of a song go round together, so a later loop has to be the same for all of them."""
     loops = defaultdict(dict)  # (song, LOOP or RETURN) -> {track: its row}
@@ -819,10 +1107,27 @@ def check_loops(rom, tracks, plan):
             assert same_length, "%s: the loop changes by another length than in the song's other tracks" % row.label
 
 
+def check_repeats(rom, tracks, plan):
+    """A song that ended gets the same loop in all tracks; those that are over before it may still end."""
+    repeats = {place: row for place, rows in sorted(plan.items()) for row in of_kind(rows, "REPEAT")}
+    for (song, _), example in repeats.items():
+        for track in [track for other, track in tracks if other == song]:
+            row = repeats.get((song, track))
+            if row:
+                same = (row.first, row.last) == (example.first, example.last)
+                assert same, "%s: the song's other tracks have another loop" % row.label
+            else:
+                *_, (end, last) = play(rom, tracks[song, track])
+                over = last.cmd == FINE and end <= example.first
+                assert over, "%s: track %d has no such row, but it plays in the loop" % (example.label, track)
+
+
 def move_track(rom, song, index, start, rows, cursor):
     """The bytes for the free ROM at `cursor` of a track with its key and command rows applied; `rom` has its other changes."""
-    keys, slides, notes, loops, returns = (of_kind(rows, kind) for kind in ("KEY", "SLIDE", "NOTE", "LOOP", "RETURN"))
+    keys, slides, notes, loops, returns, repeats, pitches = (
+        of_kind(rows, kind) for kind in ("KEY", "SLIDE", "NOTE", "LOOP", "RETURN", "REPEAT", "PITCH"))
     curves = [row for row in rows if isinstance(row, Curve)]
+    split = of_kind(rows, "ticks")
     data = b""
     if keys:
         try:
@@ -840,14 +1145,48 @@ def move_track(rom, song, index, start, rows, cursor):
         longer = rom[:cursor] + data
         check_notes(rom, start, longer, cursor, notes, loops)
         rom, start = longer, cursor
+    for row in of_kind(rows, "EARLIER"):
+        data = assemble(start_earlier(write_out(rom, start), row), cursor)
+        check_earlier(rom, start, rom[:cursor] + data, cursor, row)
+        rom, start = rom[:cursor] + data, cursor
+    if split:
+        data = assemble(split_ticks(write_out(rom, start)), cursor)
+        held_over = check_split_ticks(rom, start, rom[:cursor] + data, cursor)
+        rom, start = rom[:cursor] + data, cursor
+        curves, slides, returns, repeats, pitches = (
+            list(map(split_row, changed)) for changed in (curves, slides, returns, repeats, pitches))
     if curves or slides:
         data = assemble(add_slides(add_curves(write_out(rom, start), curves), slides, curves), cursor)
         check_added(rom, start, rom[:cursor] + data, cursor, curves + slides)
         rom, start = rom[:cursor] + data, cursor
         check_voices_heard(rom, start, of_kind(curves, "VOICE"))
-    if returns:
-        data = assemble(shorten_loop(write_out(rom, start), returns[0]), cursor)
-        check_shorter_loop(rom, start, rom[:cursor] + data, cursor, returns[0])
+    for row in returns:
+        _, end = loop_ticks(rom, start)
+        data = assemble(shorten_loop(write_out(rom, start), row), cursor)
+        check_new_loop(rom, start, rom[:cursor] + data, cursor, row, row.last, end)
+        rom, start = rom[:cursor] + data, cursor
+    for row in repeats:
+        data = assemble(repeat_end(write_out(rom, start), row), cursor)
+        check_new_loop(rom, start, rom[:cursor] + data, cursor, row, row.first, row.last)
+        rom, start = rom[:cursor] + data, cursor
+    if pitches:
+        data = assemble(tune_notes(write_out(rom, start), pitches), cursor)
+        check_tuned_notes(rom, start, rom[:cursor] + data, cursor, pitches)
+        rom, start = rom[:cursor] + data, cursor
+    if split:
+        check_vibrato_set(rom, start)
+        check_held_over(rom, start, held_over)
+    for row in of_kind(rows, "tune"):
+        if not data:
+            try:
+                tokens = parse_track(rom, song, index)
+            except AssertionError:  # its end is not in sight, so it moves without its patterns
+                data = assemble(write_out(rom, start), cursor)
+                rom, start = rom[:cursor] + data, cursor
+        if data:
+            tokens = read_tokens(rom, start, start + len(data))
+        data = encode(tune_track(tokens, row), cursor, start)
+        check_tune(rom, start, rom[:cursor] + data, cursor, row)
     return data + b"\xFF" * (-len(data) % 4)
 
 
@@ -865,6 +1204,7 @@ def main():
     plan, reverbs = read_tables(tracks)
     try:
         check_loops(rom, tracks, plan)
+        check_repeats(rom, tracks, plan)
     except AssertionError as err:
         sys.exit("%s; nothing written" % err)
     lines, moved, failed = [], bytearray(), 0
@@ -894,7 +1234,9 @@ def main():
             failed += 1
     if failed:
         sys.exit("%d of %d tracks failed; nothing written" % (failed, len(plan)))
-    assert FREE_BASE + len(moved) <= FREE_END, "moved tracks do not fit the block"
+    left = FREE_END - FREE_BASE - len(moved)
+    if left < 0:
+        sys.exit("the moved tracks are %d bytes too long for their block; nothing written" % -left)
     for song, reverb in sorted(reverbs.items()):
         at = song_header(rom, song) + 3
         change = "reverb %d -> %d" % (rom[at] & 0x7F, reverb)
@@ -904,7 +1246,7 @@ def main():
             ".org %#x :: .incbin \"data/m2-music-tracks.bin\"" % (ROM_BASE + FREE_BASE)]
     (REPO / "src" / "data" / "m2-music-tracks.bin").write_bytes(moved)
     (REPO / "src" / "m2-music-tracks.asm").write_text("\n".join(head + lines) + "\n")
-    print("%d tracks changed, %d bytes of moved tracks" % (len(plan), len(moved)))
+    print("%d tracks changed, %d bytes of moved tracks, %d left in the block" % (len(plan), len(moved), left))
 
 
 if __name__ == "__main__":
