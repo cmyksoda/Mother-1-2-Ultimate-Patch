@@ -51,5 +51,6 @@ copy	171	1	0	255	0	255	205	the lead: on the SNES the echo carries each note over
 copy	171	2	27	255	0	206	190	the second tune and its echo: the same, only the release changes. A copy, because song 125 plays voice 27
 copy	173	85	15	200	0	255	170	the opening's keys flow into each other, as in song 27; the SNES's echo is stronger here, so they are also held longer (LENGTH rows in music-notes.tsv)
 envelope	144	38	128	236	0	165	the bass: SNES inst 28 fades with sustain rate 18 (measured: 0.2 s); the port played it flat and stopped it halfway. The softer first frame hides the port's one-tick notes, which the SNES doesn't have. Only this song plays the voice
+envelope	30	47	255	244	0	32	the pad of songs 30 and 31, which no other song plays: SNES inst 10 decays with sustain rate 17 (0.38 s), as in song 96; the port held it
 envelope	101	38	255	248	0	127	SNES inst 31 decays with sustain rate 16 (0.51 s)
 copy	101	31	39	255	243	0	127	SNES inst 32 decays with sustain rate 18 (0.32 s); a copy, because song 102 plays voice 39 too

@@ -184,6 +184,12 @@ scale	145	4	-2.1	0	999999	same
 scale	145	5	-2.1	0	999999	same
 scale	145	6	-2.1	0	999999	same
 scale	145	7	-2.1	0	999999	same
+scale	30	1	-1.1	0	999999	the drone's notes as loud as each other, like on the SNES; the parts of song 30 sit 3 dB under the SNES's, as most of the port does; VOL 62 -> 55
+scale	30	2	1.5	0	999999	same; VOL 62 -> 74
+scale	30	3	-7.0	0	999999	the pad, 4 dB over the SNES's at its start; VOL 94 -> 42
+scale	30	4	-3.9	0	999999	the pad's echo; VOL 39 -> 25
+scale	30	5	2.3	0	999999	the high bells, 5 dB under the SNES's; VOL 39 -> 51
+scale	30	6	3.2	0	999999	the bells' echo, 7 dB under the SNES's; VOL 23 -> 33
 
 mirror	6	1	13 of 13 clearly panned notes on the SNES side
 mirror	18	0	251 of 402 clearly panned ticks on the SNES side
@@ -247,3 +253,7 @@ mirror	188	4	142 of 142 clearly panned ticks on the SNES side
 mirror	194	3	477 of 498 clearly panned ticks on the SNES side (SNES song 114)
 mirror	196	3	7 of 8 clearly panned notes on the SNES side
 mirror	203	1	8 of 8 clearly panned notes on the SNES side
+
+reverb	30	0	the SNES plays songs 30 and 32 to 39 dry; the reverb mixed in the melody of 0.1 s before, at another point of its vibrato, and the two beat
+ticks	30	the engine moves a vibrato once per tick, in jumps of up to 60 cents; the SNES glides
+tune	30	-18.75	the port wrote these songs 18.5 cents sharp, all parts alike
