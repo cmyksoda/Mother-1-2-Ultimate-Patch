@@ -46,6 +46,17 @@
 .org 0x8107B64 :: .byte 200,0,255,170 //song 173 voice 85 attack/decay/sustain/release [255, 0, 231, 127] -> [200, 0, 255, 170]
 .org 0x8109448 :: .byte 128,236,0,165 //song 144 voice 38 attack/decay/sustain/release [255, 0, 154, 165] -> [128, 236, 0, 165]
 .org 0x810799C :: .byte 255,244,0,32 //song 30 voice 47 attack/decay/sustain/release [255, 127, 231, 226] -> [255, 244, 0, 32]
+.org 0x8107B68 :: .byte 0,60,0,0,224,51,17,8 //song 31 voice 86 becomes a copy of voice 47
+.org 0x8107B70 :: .byte 255,244,0,205 //song 31 voice 86 attack/decay/sustain/release [255, 0, 231, 127] -> [255, 244, 0, 205]
 .org 0x810832C :: .byte 255,248,0,127 //song 101 voice 38 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 248, 0, 127]
 .org 0x81082D0 :: .byte 0,60,0,0,148,34,25,8 //song 101 voice 31 becomes a copy of voice 39
 .org 0x81082D8 :: .byte 255,243,0,127 //song 101 voice 31 attack/decay/sustain/release [255, 0, 231, 127] -> [255, 243, 0, 127]
+.org 0x810776C :: .byte 0,60,0,0 //song 31 voice 1 becomes a tone
+.org 0x8107770 :: dw 0x8D11810 //song 31 voice 1: harmonics of 0, -13, -21, -26, -30, -32, -48 dB
+.org 0x8107774 :: .byte 255,0,255,200 //song 31 voice 1 attack/decay/sustain/release [255, 0, 231, 127] -> [255, 0, 255, 200]
+.org 0x8107784 :: .byte 0,60,0,0 //song 31 voice 3 becomes a tone
+.org 0x8107788 :: dw 0x8D11864 //song 31 voice 3: harmonics of -2, -6, -9, -24, -19, -25, -40 dB
+.org 0x810778C :: .byte 255,0,255,200 //song 31 voice 3 attack/decay/sustain/release [255, 0, 231, 127] -> [255, 0, 255, 200]
+.org 0x81077A8 :: .byte 0,60,0,0 //song 31 voice 6 becomes a tone
+.org 0x81077AC :: dw 0x8D118B8 //song 31 voice 6: harmonics of -5, -2, -17, -17, -23, -26, -39 dB
+.org 0x81077B0 :: .byte 255,0,255,200 //song 31 voice 6 attack/decay/sustain/release [255, 0, 231, 127] -> [255, 0, 255, 200]

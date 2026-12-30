@@ -52,6 +52,14 @@
 30	5	8	0	7	the bells, 8 cents flat of the other parts, and the same
 30	6	8	0	7	same
 30	7	10	0	1	the pad's second echo, as on track 3
+31	0	9	1	-10	the port wrote the song a semitone low; song 30 has these instruments in key
+31	1	9	1	-11	same, SNES inst 9
+31	2	9	1	-10	same, SNES inst 9
+31	3	9	1	-10	same, SNES inst 9
+31	4	47	1	-10	same, SNES inst 10
+31	5	20	0	-18	the drum, 25 to 33 cents sharp in its low hits, which ring; the high ones last 0.05 s
+31	6	47	1	-10	same, SNES inst 10
+31	7	47	1	-9	same, SNES inst 10
 43	1	14	-12	-32	octave, SNES inst 14, 199 notes, 1250 cents sharp of the SNES pitch
 43	2	8	-12	-19	octave, SNES inst 8, 199 notes, 1229 cents sharp of the SNES pitch
 45,133	1	18	-8	-10	the rising line, about 810 cents sharp of the SNES pitch

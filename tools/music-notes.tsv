@@ -41,6 +41,28 @@
 27	7	VELOCITY	4	213	58	8	0	SNES velocity 7: silent there
 27	7	LENGTH	4	213	58	4	3	as on track 2
 
+31	1	LENGTH	0	673	9	92	96	the drone's notes touch; the port left a hole before each one
+31	2	LENGTH	0	673	9	92	96	same
+31	5	VELOCITY	0	756	20	76	30	the soft hits, 6 dB too loud
+31	5	VELOCITY	0	756	20	92	43	the highest hits, up to 13 dB too loud
+31	6	VELOCITY	0	756	47	8	5	the SNES's own steps between loud and soft notes; the port squeezed them
+31	6	VELOCITY	0	756	47	24	14	same
+31	6	VELOCITY	0	756	47	48	44	same
+31	6	VELOCITY	0	756	47	52	14	same
+31	6	VELOCITY	0	756	47	76	44	same
+31	6	VELOCITY	0	756	47	96	100	same
+31	6	VELOCITY	0	756	47	104	85	same
+31	6	VELOCITY	0	756	47	108	102	same
+31	6	VELOCITY	0	756	47	116	105	same
+31	6	VELOCITY	0	0	47	92	105	same
+31	6	VELOCITY	108	732	47	92	62	same
+31	7	VELOCITY	0	668	47	8	0	so soft that the SNES rounds it to silence
+31	7	VELOCITY	0	668	47	24	0	so soft that the SNES rounds it to silence
+31	7	VELOCITY	0	668	47	48	42	same as on track 6
+31	7	VELOCITY	0	668	47	92	100	same as on track 6
+31	7	VELOCITY	0	668	47	96	100	same as on track 6
+31	7	VELOCITY	0	668	47	108	100	same as on track 6
+31	7	VELOCITY	0	668	47	116	102	same as on track 6
 63	0	VELOCITY	0	1445	29	116	105	the SNES squares its velocities, so its soft notes are softer
 63	0	VELOCITY	0	1445	29	104	83	the SNES squares its velocities, so its soft notes are softer
 63	0	VELOCITY	0	1445	29	92	63	the SNES squares its velocities, so its soft notes are softer
