@@ -228,3 +228,5 @@
 173	5	LENGTH	200	200	9	32	36	same, a shorter chord
 173	6	LENGTH	106	154	9	44	48	same, third chord voice
 173	6	LENGTH	202	202	9	32	36	same, a shorter chord
+
+181	2	VELOCITY	1345	1441	9	32	64	as loud as the notes before, as on the SNES

@@ -270,7 +270,13 @@
 175	3	0	-7	0	unlooped voice, real SNES recording confirms +710 cents (corr 0.55); semitones, SNES inst 0, 16 notes, 711 cents sharp of the SNES pitch
 175	5	14	-12	0	octave, SNES inst 14, 16 notes, 1195 cents sharp of the SNES pitch, lands 6 cents flat with its song
 178	0	28	-1	10	unlooped voice, real SNES recording confirms +100 cents (corr 0.80); detuned, SNES inst 28, 84 notes, 104 cents sharp of the SNES pitch, lands 19 cents sharp with its song
-181	5	9	-12	0	octave, SNES inst 9, 24 notes, 1230 cents sharp of the SNES pitch, lands 20 cents sharp with its song
+181	0	9	0	-10	15 cents sharp of the SNES pitch, like the whole song
+181	1	9	0	-10	19 cents sharp like the whole song; the vibrato takes the last 3
+181	2	9	0	-10	19 cents sharp like the whole song; the vibrato takes the last 3
+181	3	9	0	-12	18 cents sharp of the SNES pitch, like the whole song
+181	4	9	0	-12	21 cents sharp of the SNES pitch, like the whole song
+181	5	9	-12	-19	octave, SNES inst 9, 24 notes, 1230 cents sharp of the SNES pitch
+181	6	9	0	-12	21 cents sharp of the SNES pitch, like the whole song
 192	4	4	-12	10	octave, SNES inst 4, 20 notes, 1185 cents sharp of the SNES pitch
 196	1	10	-12	0	octave, SNES inst 10, 5 notes, 1122 cents sharp of the SNES pitch, lands 84 cents flat with its song
 196	2	10	-12	0	octave, SNES inst 10, 5 notes, 1122 cents sharp of the SNES pitch, lands 84 cents flat with its song

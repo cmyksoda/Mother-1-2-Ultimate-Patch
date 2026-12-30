@@ -44,6 +44,10 @@
 .org 0x8107558 :: .byte 255,0,206,190 //song 171 voice 2 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 0, 206, 190]
 .org 0x8107B5C :: .byte 0,60,0,0,44,59,17,8 //song 173 voice 85 becomes a copy of voice 15
 .org 0x8107B64 :: .byte 200,0,255,170 //song 173 voice 85 attack/decay/sustain/release [255, 0, 231, 127] -> [200, 0, 255, 170]
+.org 0x810A1F0 :: .byte 0,60,0,0,140,51,17,8 //song 181 voice 1 becomes a copy of voice 9
+.org 0x810A1F8 :: .byte 255,0,206,200 //song 181 voice 1 attack/decay/sustain/release [255, 0, 231, 127] -> [255, 0, 206, 200]
+.org 0x810A1FC :: .byte 0,60,0,0,140,51,17,8 //song 181 voice 2 becomes a copy of voice 9
+.org 0x810A204 :: .byte 255,0,206,150 //song 181 voice 2 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 0, 206, 150]
 .org 0x8109448 :: .byte 128,236,0,165 //song 144 voice 38 attack/decay/sustain/release [255, 0, 154, 165] -> [128, 236, 0, 165]
 .org 0x810799C :: .byte 255,244,0,32 //song 30 voice 47 attack/decay/sustain/release [255, 127, 231, 226] -> [255, 244, 0, 32]
 .org 0x8107B68 :: .byte 0,60,0,0,224,51,17,8 //song 31 voice 86 becomes a copy of voice 47
@@ -65,3 +69,9 @@
 .org 0x81077A8 :: .byte 0,60,0,0 //song 31 voice 6 becomes a tone
 .org 0x81077AC :: dw 0x8D118B8 //song 31 voice 6: harmonics of -5, -2, -17, -17, -23, -26, -39 dB
 .org 0x81077B0 :: .byte 255,0,255,200 //song 31 voice 6 attack/decay/sustain/release [255, 0, 231, 127] -> [255, 0, 255, 200]
+.org 0x810A208 :: .byte 0,60,0,0 //song 181 voice 3 becomes a tone
+.org 0x810A20C :: dw 0x8D11810 //song 181 voice 3: harmonics of 0, -13, -21, -26, -30, -32, -48 dB
+.org 0x810A210 :: .byte 255,0,255,200 //song 181 voice 3 attack/decay/sustain/release [255, 0, 231, 127] -> [255, 0, 255, 200]
+.org 0x810A214 :: .byte 0,60,0,0 //song 181 voice 4 becomes a tone
+.org 0x810A218 :: dw 0x8D11864 //song 181 voice 4: harmonics of -2, -6, -9, -24, -19, -25, -40 dB
+.org 0x810A21C :: .byte 255,0,255,200 //song 181 voice 4 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 0, 255, 200]

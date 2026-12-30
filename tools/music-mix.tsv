@@ -121,6 +121,8 @@ reverb	170	60	chosen by ear next to the SNES; the SNES song plays with a strong 
 scale	171	1	5	264	999999	the bells fade now, so their starts come up to the SNES level; VOL 27 -> 48
 scale	171	3	-1.2	0	999999	the second tune was 1 to 2 dB over its SNES level; VOL 55 -> 48
 scale	171	6	5	264	999999	the bells, as on track 1; VOL 43 -> 76
+scale	181	1	2.5	0	999999	the SNES's balance, both sides together; VOL 18 -> 24
+scale	181	5	-4.5	0	999999	the bass, whose tone has stronger low overtones now; VOL 120 -> 71
 
 scale	144	2	-2.0	0	999999	the bass was 2 dB over its SNES level; VOL 95 -> 75
 
@@ -272,5 +274,5 @@ reverb	36	0	same
 reverb	37	0	same
 reverb	38	0	same
 reverb	39	0	same
-ticks	30,31,32,33,34,35,36,37,38,39	the engine moves a vibrato once per tick, in jumps of up to 60 cents; the SNES glides
+ticks	30,31,32,33,34,35,36,37,38,39,181	the engine moves a vibrato once per tick, in jumps of up to 60 cents; the SNES glides
 tune	30,32,33,34,35,36,37,38,39	-18.75	the port wrote these songs 18.5 cents sharp, all parts alike

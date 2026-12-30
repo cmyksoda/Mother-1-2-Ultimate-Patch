@@ -1369,6 +1369,126 @@
 173	7	SLIDE	213	213	0	14	0	5	SNES F9 on ch 7: note 45 slides to 59
 173	7	MOD	0	0	0	0	the port's warble off: it stood in for the slides, the same on every note
 
+181	0	TEMPO	0	0	78	78	the SNES's tempo of 16; the port's 40 was 2 % fast
+181	0	VOICE	0	0	3	3	voice 9 with the overtones that the SNES's echo leaves it, like song 31's drones
+181	0	LFODL	0	0	4	4	the held drone: SNES vibrato (2, 22, 20); the port's is half as fast and wider
+181	0	LFOS	0	0	11	11	SNES vibrato (2, 22, 20)
+181	0	MOD	0	0	1	1	SNES vibrato (2, 22, 20)
+181	0	VOL	0	45	55	64	a phone adds both sides up: on the SNES the drone is 2 dB louder in the middle, on the GBA it isn't
+181	0	VOL	46	90	64	55	same
+181	0	PAN	0	91	3	124	SNES pan 2 to 18: it drifts from side to side, the port left it on one
+181	0	VOL	97	142	55	64	same
+181	0	VOL	143	187	64	55	same
+181	0	PAN	97	187	124	3	SNES pan 18 to 2
+181	0	VOL	193	238	55	64	same
+181	0	VOL	239	283	64	55	same
+181	0	PAN	193	283	3	124	SNES pan 2 to 18
+181	0	VOL	289	334	55	64	same
+181	0	VOL	335	379	64	55	same
+181	0	PAN	289	379	124	3	SNES pan 18 to 2
+181	0	VOL	385	430	55	64	same
+181	0	VOL	431	475	64	55	same
+181	0	PAN	385	475	3	124	SNES pan 2 to 18
+181	0	VOL	481	526	55	64	same
+181	0	VOL	527	571	64	55	same
+181	0	PAN	481	571	124	3	SNES pan 18 to 2
+181	0	VOL	577	622	55	64	same
+181	0	VOL	623	667	64	55	same
+181	0	PAN	577	667	3	124	SNES pan 2 to 18
+181	0	VOL	673	718	55	64	same
+181	0	VOL	719	763	64	55	same
+181	0	PAN	673	763	124	3	SNES pan 18 to 2
+181	0	VOL	769	814	55	64	same
+181	0	VOL	815	859	64	55	same
+181	0	PAN	769	859	3	124	SNES pan 2 to 18
+181	0	VOL	865	910	55	64	same
+181	0	VOL	911	955	64	55	same
+181	0	PAN	865	955	124	3	SNES pan 18 to 2
+181	0	VOL	961	1006	55	64	same
+181	0	VOL	1007	1051	64	55	same
+181	0	PAN	961	1051	3	124	SNES pan 2 to 18
+181	0	VOL	1057	1102	55	64	same
+181	0	VOL	1103	1147	64	55	same
+181	0	PAN	1057	1147	124	3	SNES pan 18 to 2
+181	0	VOL	1153	1198	55	64	same
+181	0	VOL	1199	1243	64	55	same
+181	0	PAN	1153	1243	3	124	SNES pan 2 to 18
+181	0	VOL	1249	1294	55	64	same
+181	0	VOL	1295	1339	64	55	same
+181	0	PAN	1249	1339	124	3	SNES pan 18 to 2
+181	0	VOL	1345	1390	55	64	same
+181	0	VOL	1391	1435	64	55	same
+181	0	PAN	1345	1435	3	124	SNES pan 2 to 18
+181	0	VOL	1441	1486	55	64	same
+181	0	VOL	1487	1531	64	55	same
+181	0	PAN	1441	1531	124	3	SNES pan 18 to 2
+181	1	VOICE	0	0	1	1	the notes flow into each other; the copy of voice 9 from music-restore.tsv
+181	1	LFODL	0	0	4	4	SNES vibrato (2, 20, 20)
+181	1	LFOS	0	0	10	10	SNES vibrato (2, 20, 20)
+181	1	MOD	0	0	1	1	SNES vibrato (2, 20, 20)
+181	2	VOICE	0	0	3	3	voice 9 with the overtones that the SNES's echo leaves it, like song 31's drones
+181	2	LFODL	0	0	4	4	SNES vibrato (2, 24, 30)
+181	2	LFOS	0	0	12	12	SNES vibrato (2, 24, 30)
+181	2	MOD	0	0	2	2	SNES vibrato (2, 24, 30)
+181	2	PAN	0	91	124	3	SNES pan 18 to 2: it drifts from side to side, the port left it on one
+181	2	PAN	97	187	3	124	SNES pan 2 to 18
+181	2	PAN	289	379	124	3	SNES pan 18 to 2
+181	2	PAN	385	475	3	124	SNES pan 2 to 18
+181	2	PAN	481	571	124	3	SNES pan 18 to 2
+181	2	PAN	577	667	3	124	SNES pan 2 to 18
+181	2	PAN	673	763	124	3	SNES pan 18 to 2
+181	2	PAN	769	859	124	3	SNES pan 18 to 2
+181	2	PAN	865	955	3	124	SNES pan 2 to 18
+181	2	PAN	1057	1147	124	3	SNES pan 18 to 2
+181	2	PAN	1153	1243	3	124	SNES pan 2 to 18
+181	2	PAN	1249	1339	124	3	SNES pan 18 to 2
+181	2	PAN	1345	1435	3	124	SNES pan 2 to 18
+181	2	PAN	1441	1531	124	3	SNES pan 18 to 2
+181	3	LFODL	0	0	4	4	SNES vibrato (2, 23, 20)
+181	3	LFOS	0	0	11	11	SNES vibrato (2, 23, 20)
+181	3	MOD	0	0	1	1	SNES vibrato (2, 23, 20)
+181	4	VOICE	0	0	1	1	same
+181	4	VOICE	49	49	2	2	short notes: their own copy of voice 9, which rings on less
+181	4	VOICE	97	97	1	1	back to the long notes' copy
+181	4	VOICE	145	145	2	2	short notes again
+181	4	VOICE	193	193	1	1	back to the long notes' copy
+181	4	VOICE	325	325	2	2	short notes again
+181	4	VOICE	337	337	1	1	back to the long notes' copy
+181	4	VOICE	553	553	2	2	short notes again
+181	4	VOICE	577	577	1	1	back to the long notes' copy
+181	4	VOICE	817	817	2	2	short notes again
+181	4	VOICE	961	961	1	1	back to the long notes' copy
+181	4	VOICE	1321	1321	2	2	short notes again
+181	4	VOICE	1345	1345	1	1	back to the long notes' copy
+181	4	VOICE	1393	1393	2	2	short notes again
+181	4	VOICE	1441	1441	1	1	back to the long notes' copy
+181	4	VOICE	1489	1489	2	2	short notes again
+181	4	LFODL	0	0	36	36	SNES vibrato (18, 29, 60); the port's starts when most notes end
+181	4	LFOS	0	0	14	14	SNES vibrato (18, 29, 60)
+181	4	MOD	0	0	3	3	SNES vibrato (18, 29, 60); a step less, as its echo softens it there
+181	4	VOL	0	576	54	54	SNES volume 110
+181	4	VOL	577	617	16	44	SNES volume 60 to 100: the note swells
+181	4	VOL	649	659	16	44	same
+181	4	VOL	661	671	16	44	same
+181	4	VOL	673	733	16	44	same
+181	4	VOL	769	769	64	64	SNES volume 120
+181	4	VOL	1249	1269	16	64	SNES volume 60 to 120: the note swells
+181	4	VOL	1345	1365	16	64	same
+181	5	VOICE	0	0	4	4	same, with stronger low overtones
+181	5	BENDR	0	0	5	5	room for the slides below
+181	5	SLIDE	1393	1441	0	-5	36	48	SNES pitch envelope (36, 48, -5): these two notes bend down as they end
+181	6	VOICE	0	0	1	1	same
+181	6	LFODL	0	0	36	36	SNES vibrato (18, 31, 80)
+181	6	LFOS	0	0	15	15	SNES vibrato (18, 31, 80)
+181	6	MOD	0	0	4	4	SNES vibrato (18, 31, 80); a step less, as its echo softens it there
+181	6	VOL	0	588	34	34	the echo, SNES volume 70
+181	6	VOL	589	629	11	34	SNES volume 40 to 70: the note swells
+181	6	VOL	661	671	11	34	same
+181	6	VOL	685	745	25	34	SNES volume 60 to 70
+181	6	VOL	769	769	45	45	SNES volume 80
+181	6	VOL	1261	1281	18	45	SNES volume 50 to 80: the note swells
+181	6	VOL	1357	1377	18	45	same
+181	7	VOL	0	0	0	0	a held hiss that is silent on the SNES (volume 1)
 188	1	VOICE	0	0	79	79	voice 32 fades now, as song 173's SNES instrument does; the SNES holds this song's notes, and voice 79 is voice 32 as it was
 188	2	VOICE	0	0	79	79	same
 188	3	VOICE	0	0	79	79	same
