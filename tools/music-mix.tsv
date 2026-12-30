@@ -190,6 +190,15 @@ scale	30	3	-7.0	0	999999	the pad, 4 dB over the SNES's at its start; VOL 94 -> 4
 scale	30	4	-3.9	0	999999	the pad's echo; VOL 39 -> 25
 scale	30	5	2.3	0	999999	the high bells, 5 dB under the SNES's; VOL 39 -> 51
 scale	30	6	3.2	0	999999	the bells' echo, 7 dB under the SNES's; VOL 23 -> 33
+scale	32,33,34,35,36,37,38,39	0	3.0	0	999999	the drone, 8 dB under the SNES's; the parts of songs 32 to 39 sit 3 dB under the SNES's, as most of the port does; VOL 15 -> 21
+scale	32,33,34,35,36,37,38,39	1	-1.2	0	999999	same, 1 dB over; VOL 15 -> 13
+scale	32,33,34,35,36,37,38	3	-16.3	0	999999	the pad, 14 dB over the SNES's at its start; VOL 78 -> 12
+scale	39	3	-14.6	0	999999	same; VOL 59 -> 11
+scale	32,33,34,35,36,37,38,39	4	5.9	0	999999	the melody's echo, 9 dB under the SNES's; VOL 23 -> 45
+scale	32,33,34,35,36,37,38,39	5	-3.6	0	999999	the echo's second voice; VOL 23 -> 15
+scale	32,33,34,35,37,38,39	6	2.0	0	999999	the melody's second voice; VOL 59 -> 74
+scale	36	6	4.0	0	999999	same; VOL 47 -> 74
+scale	32,33,34,35,36,37,38,39	7	1.2	0	999999	the melody, 11 dB under the SNES's, together with its louder notes in music-notes.tsv; VOL 78 -> 90
 
 mirror	6	1	13 of 13 clearly panned notes on the SNES side
 mirror	18	0	251 of 402 clearly panned ticks on the SNES side
@@ -255,5 +264,13 @@ mirror	196	3	7 of 8 clearly panned notes on the SNES side
 mirror	203	1	8 of 8 clearly panned notes on the SNES side
 
 reverb	30	0	the SNES plays songs 30 and 32 to 39 dry; the reverb mixed in the melody of 0.1 s before, at another point of its vibrato, and the two beat
-ticks	30,31	the engine moves a vibrato once per tick, in jumps of up to 60 cents; the SNES glides
-tune	30	-18.75	the port wrote these songs 18.5 cents sharp, all parts alike
+reverb	32	0	same
+reverb	33	0	same
+reverb	34	0	same
+reverb	35	0	same
+reverb	36	0	same
+reverb	37	0	same
+reverb	38	0	same
+reverb	39	0	same
+ticks	30,31,32,33,34,35,36,37,38,39	the engine moves a vibrato once per tick, in jumps of up to 60 cents; the SNES glides
+tune	30,32,33,34,35,36,37,38,39	-18.75	the port wrote these songs 18.5 cents sharp, all parts alike

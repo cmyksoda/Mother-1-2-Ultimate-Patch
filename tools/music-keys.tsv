@@ -60,6 +60,13 @@
 31	5	20	0	-18	the drum, 25 to 33 cents sharp in its low hits, which ring; the high ones last 0.05 s
 31	6	47	1	-10	same, SNES inst 10
 31	7	47	1	-9	same, SNES inst 10
+32,33,34,35,36,37,38,39	1	9	0	2	a vibrato rounds down and sits 3 cents low, as in song 30
+32,33,34,35,36,37,38,39	2	9	0	2	same
+32,33,34,35,36,37,38,39	3	36	0	1	same
+32,33,34,35,36,37,38,39	4	8	0	1	same, the melody's echo; its notes slide in, and on the SNES a slide ends on the plain key, without the channel's fine tuning
+32,33,34,35,36,37,38,39	5	30	0	4	the second voices, 3 cents flat of the other parts, and the vibrato's 3
+32,33,34,35,36,37,38,39	6	30	0	3	same
+32,33,34,35,36,37,38,39	7	8	0	1	same, the melody
 43	1	14	-12	-32	octave, SNES inst 14, 199 notes, 1250 cents sharp of the SNES pitch
 43	2	8	-12	-19	octave, SNES inst 8, 199 notes, 1229 cents sharp of the SNES pitch
 45,133	1	18	-8	-10	the rising line, about 810 cents sharp of the SNES pitch

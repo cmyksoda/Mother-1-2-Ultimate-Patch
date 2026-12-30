@@ -92,7 +92,7 @@
 27	7	SLIDE	197	197	-1	-5	0	2	SNES slide by -5 semitones in 2 ticks
 27	7	SLIDE	205	205	-1	-4	0	2	SNES slide by -10 semitones in 7 ticks
 
-30	0	TEMPO	0	0	69	69	the SNES's tempo of 14; the port's 35 was 2 % fast
+30,32,33,34,35,36,37,38,39	0	TEMPO	0	0	69	69	the SNES's tempo of 14; the port's 35 was 2 % fast
 30	0	MOD	0	0	0	0	the SNES holds this note of the drone straight
 30	0	NOTE	1141	1152	44	44	the drone lasts until its next note; the port left 12 ticks of silence
 30	0	NOTE	2293	2303	44	44	the drone lasts until its next note; the port left 12 ticks of silence
@@ -205,6 +205,35 @@
 31	7	MOD	0	0	12	12	SNES vibrato (1, 50, 200)
 31	7	PAN	384	384	50	50	the side it has here the first time; the loop comes back from the other one
 31	7	RETURN	0	384	same
+32,33,34,35,36,37,38,39	1	LFODL	0	0	4	4	SNES vibrato (2, 20, 50)
+32,33,34,35,36,37,38,39	1	LFOS	0	0	10	10	SNES vibrato (2, 20, 50)
+32,33,34,35,36,37,38,39	1	MOD	0	0	3	3	SNES vibrato (2, 20, 50)
+32,33,34,35,36,37,38,39	2	LFODL	0	0	4	4	SNES vibrato (2, 24, 40)
+32,33,34,35,36,37,38,39	2	LFOS	0	0	12	12	SNES vibrato (2, 24, 40)
+32,33,34,35,36,37,38,39	2	MOD	0	0	2	2	SNES vibrato (2, 24, 40)
+32,33,34,35,36,37,38,39	3	LFODL	0	0	2	2	SNES vibrato (1, 28, 30)
+32,33,34,35,36,37,38,39	3	LFOS	0	0	14	14	SNES vibrato (1, 28, 30)
+32,33,34,35,36,37,38,39	3	MOD	0	0	2	2	SNES vibrato (1, 28, 30)
+32,33,34,35,36,37,38,39	4	VOICE	0	0	5	5	voice 8 with the SNES's short ends
+32,33,34,35,36,37,38,39	4	BENDR	0	0	3	3	room for the slides
+32,33,34,35,36,37,38,39	4	SLIDE	0	288	1.75	0	0	1.75	SNES F2 (0, 2, -2) on every note of the bells, instrument 8
+32,33,34,35,36,37,38,39	4	LFODL	0	0	4	4	SNES vibrato (2, 37, 70)
+32,33,34,35,36,37,38,39	4	LFOS	0	0	18	18	SNES vibrato (2, 37, 70)
+32,33,34,35,36,37,38,39	4	MOD	0	0	4	4	SNES vibrato (2, 37, 70)
+32,33,34,35,36,37,38,39	5	VOICE	0	0	12	12	voice 30 with the decay of SNES inst 30
+32,33,34,35,36,37,38,39	5	LFODL	0	0	4	4	SNES vibrato (2, 45, 80)
+32,33,34,35,36,37,38,39	5	LFOS	0	0	22	22	SNES vibrato (2, 45, 80)
+32,33,34,35,36,37,38,39	5	MOD	0	0	5	5	SNES vibrato (2, 45, 80)
+32,33,34,35,36,37,38,39	6	VOICE	0	0	12	12	voice 30 with the decay of SNES inst 30
+32,33,34,35,36,37,38,39	6	LFODL	0	0	16	16	SNES vibrato (8, 50, 20)
+32,33,34,35,36,37,38,39	6	LFOS	0	0	25	25	SNES vibrato (8, 50, 20)
+32,33,34,35,36,37,38,39	6	MOD	0	0	1	1	SNES vibrato (8, 50, 20)
+32,33,34,35,36,37,38,39	7	VOICE	0	0	5	5	voice 8 with the SNES's short ends
+32,33,34,35,36,37,38,39	7	BENDR	0	0	3	3	room for the slides
+32,33,34,35,36,37,38,39	7	SLIDE	0	288	1.75	0	0	1.75	SNES F2 (0, 2, -2) on every note of the bells, instrument 8
+32,33,34,35,36,37,38,39	7	LFODL	0	0	8	8	SNES vibrato (4, 35, 130)
+32,33,34,35,36,37,38,39	7	LFOS	0	0	17	17	SNES vibrato (4, 35, 130)
+32,33,34,35,36,37,38,39	7	MOD	0	0	8	8	SNES vibrato (4, 35, 130)
 
 45,133	1	BENDR	455	1343	2	2	room for the slides, fine steps elsewhere
 45,133	1	SLIDE	455	599	-1	0	0	2	SNES pitch envelope

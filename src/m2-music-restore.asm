@@ -48,6 +48,11 @@
 .org 0x810799C :: .byte 255,244,0,32 //song 30 voice 47 attack/decay/sustain/release [255, 127, 231, 226] -> [255, 244, 0, 32]
 .org 0x8107B68 :: .byte 0,60,0,0,224,51,17,8 //song 31 voice 86 becomes a copy of voice 47
 .org 0x8107B70 :: .byte 255,244,0,205 //song 31 voice 86 attack/decay/sustain/release [255, 0, 231, 127] -> [255, 244, 0, 205]
+.org 0x810A39C :: .byte 255,244,0,32 //song 32 voice 36 attack/decay/sustain/release [255, 235, 231, 249] -> [255, 244, 0, 32]
+.org 0x810A274 :: .byte 0,60,0,0,248,237,33,8 //song 32 voice 12 becomes a copy of voice 30
+.org 0x810A27C :: .byte 255,246,0,90 //song 32 voice 12 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 246, 0, 90]
+.org 0x810A220 :: .byte 0,60,0,0,248,50,17,8 //song 32 voice 5 becomes a copy of voice 8
+.org 0x810A228 :: .byte 255,0,206,90 //song 32 voice 5 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 0, 206, 90]
 .org 0x810832C :: .byte 255,248,0,127 //song 101 voice 38 attack/decay/sustain/release [255, 0, 206, 127] -> [255, 248, 0, 127]
 .org 0x81082D0 :: .byte 0,60,0,0,148,34,25,8 //song 101 voice 31 becomes a copy of voice 39
 .org 0x81082D8 :: .byte 255,243,0,127 //song 101 voice 31 attack/decay/sustain/release [255, 0, 231, 127] -> [255, 243, 0, 127]

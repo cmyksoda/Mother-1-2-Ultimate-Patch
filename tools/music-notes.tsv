@@ -63,6 +63,25 @@
 31	7	VELOCITY	0	668	47	96	100	same as on track 6
 31	7	VELOCITY	0	668	47	108	100	same as on track 6
 31	7	VELOCITY	0	668	47	116	102	same as on track 6
+32,33,34,35,36,37,38,39	3	LENGTH	97	121	36	5	10	the SNES plays 10 of these 12 ticks; the port relied on the ringing
+32,33,34,35,36,37,38	4	LENGTH	0	288	8	11	10	the SNES leaves 2 ticks before the next note
+32,34,36,38	4	LENGTH	0	288	8	23	22	same
+32,33,34,35,36,37,38	4	VELOCITY	0	288	8	4	0	these echoes are so soft that the SNES rounds them to silence
+32,33,34,35,36,37,38	4	VELOCITY	0	288	8	12	14	the echoes before them, at the SNES's steps
+32	4	VELOCITY	0	288	8	24	19	same
+33,34,35,36,37,38	4	VELOCITY	0	288	8	24	22	same
+35	4	VELOCITY	0	288	8	52	44	the one note that the SNES plays softer, at its steps
+35	5	VELOCITY	0	288	30	52	40	same
+35	6	VELOCITY	0	288	30	52	46	same
+35	7	VELOCITY	0	288	8	32	62	same; it was 6 dB too soft in the melody
+32,33,34,35,36,37,38	5	LENGTH	0	288	30	11	10	same
+32,34,36,38	5	LENGTH	0	288	30	23	22	same
+32,33,34,35,36,37,38	5	VELOCITY	185	281	30	24	0	these echoes are so soft that the SNES rounds them to silence
+32,33,34,35,36,37,38	6	LENGTH	0	288	30	11	10	same
+32,34,36,38	6	LENGTH	0	288	30	23	22	same
+32,33,34,35,36,37,38,39	7	VELOCITY	0	288	8	56	112	the melody at its SNES level, for which the track's VOL alone doesn't reach
+32,33,34,35,36,37,38	7	LENGTH	0	288	8	11	10	same
+32,34,36,38	7	LENGTH	0	288	8	23	22	same
 63	0	VELOCITY	0	1445	29	116	105	the SNES squares its velocities, so its soft notes are softer
 63	0	VELOCITY	0	1445	29	104	83	the SNES squares its velocities, so its soft notes are softer
 63	0	VELOCITY	0	1445	29	92	63	the SNES squares its velocities, so its soft notes are softer
